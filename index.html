@@ -2182,6 +2182,573 @@ LOS['1F'] = [
   'اختيار أسلوب العرض البصري المناسب لكل نوع من البيانات.'
 ];
 
+/* ================= 2A: تحليل القوائم المالية ================= */
+CONTENT['2A'] = {
+detailed: `
+<div class="toc">
+  <a href="javascript:void(0)" onclick="jump('g1')">1. أدوات التحليل</a>
+  <a href="javascript:void(0)" onclick="jump('g2')">2. السيولة</a>
+  <a href="javascript:void(0)" onclick="jump('g3')">3. الرافعة والملاءة</a>
+  <a href="javascript:void(0)" onclick="jump('g4')">4. النشاط</a>
+  <a href="javascript:void(0)" onclick="jump('g5')">5. الربحية</a>
+  <a href="javascript:void(0)" onclick="jump('g6')">6. مقاييس السوق</a>
+  <a href="javascript:void(0)" onclick="jump('g7')">7. أثر المعاملات</a>
+  <a href="javascript:void(0)" onclick="jump('g8')">8. موضوعات خاصة</a>
+</div>
+<div class="callout tip">${ic('info','sm')}<div><b>عن هذا الموضوع:</b> وزنه 20% من الجزء الثاني. ستحتاج إلى حفظ النسب المالية جيدًا، والأهم أن تفهم <b>ماذا تعني كل نسبة</b> و<b>كيف تتغير</b> عند حدوث معاملة معينة. معظم النسب تُحسب بمتوسط الرصيد (أول المدة + آخر المدة ÷ 2) إذا توفر.</div></div>
+
+<h3 id="g1">1. أدوات التحليل الأساسية</h3>
+<table class="t">
+  <tr><th>الأداة</th><th>الفكرة</th></tr>
+  <tr><td>التحليل الأفقي <span class="term">Horizontal Analysis</span></td><td>مقارنة كل بند بنفسه عبر السنوات (التغير بالمبلغ وبالنسبة)</td></tr>
+  <tr><td>التحليل الرأسي <span class="term">Vertical / Common-size</span></td><td>كل بند كنسبة من رقم أساس في نفس السنة: من <b>صافي المبيعات</b> في قائمة الدخل، ومن <b>إجمالي الأصول</b> في الميزانية</td></tr>
+  <tr><td>تحليل الاتجاه <span class="term">Trend Analysis</span></td><td>تتبع البنود عدة سنوات بالنسبة لسنة أساس (= 100)</td></tr>
+  <tr><td>تحليل النسب <span class="term">Ratio Analysis</span></td><td>علاقات بين بنود القوائم، تُقارَن بالسنوات السابقة وبمتوسط الصناعة</td></tr>
+</table>
+<p>والقوائم بالنسب (Common-size) تسمح بمقارنة شركات مختلفة الحجم.</p>
+<h4>حدود تحليل النسب</h4>
+<ul>
+  <li>اختلاف الطرق المحاسبية بين الشركات (FIFO وLIFO، طرق الإهلاك).</li>
+  <li>أثر التضخم على الأرقام التاريخية.</li>
+  <li><b>تجميل الأرقام</b> <span class="term">Window Dressing</span> في تاريخ الميزانية.</li>
+  <li>صعوبة إيجاد شركات مماثلة للمقارنة، واختلاف المواسم.</li>
+</ul>
+
+<h3 id="g2">2. نسب السيولة <span class="term">Liquidity Ratios</span></h3>
+<p>تقيس قدرة الشركة على سداد التزاماتها <b>قصيرة الأجل</b>.</p>
+<table class="t">
+  <tr><th>النسبة</th><th>القانون</th></tr>
+  <tr><td>رأس المال العامل <span class="term">Net Working Capital</span></td><td class="en">Current assets − Current liabilities</td></tr>
+  <tr><td>النسبة الجارية <span class="term">Current Ratio</span></td><td class="en">Current assets ÷ Current liabilities</td></tr>
+  <tr><td>النسبة السريعة <span class="term">Quick / Acid-test</span></td><td class="en">(Cash + Marketable securities + Receivables) ÷ CL</td></tr>
+  <tr><td>النسبة النقدية <span class="term">Cash Ratio</span></td><td class="en">(Cash + Marketable securities) ÷ CL</td></tr>
+  <tr><td>التدفق النقدي التشغيلي <span class="term">Cash Flow Ratio</span></td><td class="en">Cash flow from operations ÷ CL</td></tr>
+</table>
+<div class="callout trap"><b class="lbl">فخ</b><div>النسبة السريعة تستبعد <b>المخزون والمصروفات المدفوعة مقدمًا</b> لأنها لا تتحول إلى نقد بسرعة. والنسبة الجارية العالية جدًا ليست دائمًا جيدة، فقد تعني نقدًا أو مخزونًا معطلًا.</div></div>
+
+<h3 id="g3">3. نسب الرافعة والملاءة <span class="term">Leverage &amp; Solvency</span></h3>
+<p>تقيس قدرة الشركة على سداد التزاماتها <b>طويلة الأجل</b>، ومدى اعتمادها على الديون.</p>
+<table class="t">
+  <tr><th>النسبة</th><th>القانون</th></tr>
+  <tr><td>الدين إلى حقوق الملكية <span class="term">Debt-to-Equity</span></td><td class="en">Total liabilities ÷ Total equity</td></tr>
+  <tr><td>نسبة الدين <span class="term">Debt Ratio</span></td><td class="en">Total liabilities ÷ Total assets</td></tr>
+  <tr><td>الدين إلى رأس المال <span class="term">Debt-to-Total Capital</span></td><td class="en">Total debt ÷ (Total debt + Equity)</td></tr>
+  <tr><td>مضاعف حقوق الملكية <span class="term">Equity Multiplier</span></td><td class="en">Total assets ÷ Total equity</td></tr>
+  <tr><td>تغطية الفوائد <span class="term">Times Interest Earned</span></td><td class="en">EBIT ÷ Interest expense</td></tr>
+  <tr><td>تغطية الأعباء الثابتة <span class="term">Fixed Charge Coverage</span></td><td class="en">(EBIT + Lease payments) ÷ (Interest + Lease payments)</td></tr>
+</table>
+<h4>درجات الرافعة <span class="term">Degrees of Leverage</span></h4>
+<table class="t">
+  <tr><th>الرافعة</th><th>القانون</th><th>المعنى</th></tr>
+  <tr><td>التشغيلية <span class="term">DOL</span></td><td class="en">Contribution margin ÷ EBIT</td><td>% تغير EBIT لكل 1% تغير في المبيعات. سببها التكاليف التشغيلية الثابتة</td></tr>
+  <tr><td>المالية <span class="term">DFL</span></td><td class="en">EBIT ÷ (EBIT − Interest)</td><td>% تغير ربحية السهم لكل 1% تغير في EBIT. سببها الفوائد الثابتة</td></tr>
+  <tr><td>الكلية <span class="term">DTL</span></td><td class="en">DOL × DFL</td><td>% تغير ربحية السهم لكل 1% تغير في المبيعات</td></tr>
+</table>
+
+<h3 id="g4">4. نسب النشاط <span class="term">Activity Ratios</span></h3>
+<p>تقيس كفاءة استخدام الأصول.</p>
+<table class="t">
+  <tr><th>النسبة</th><th>القانون</th></tr>
+  <tr><td>دوران الذمم المدينة</td><td class="en">Net credit sales ÷ Average AR</td></tr>
+  <tr><td>فترة التحصيل <span class="term">DSO</span></td><td class="en">365 ÷ AR turnover</td></tr>
+  <tr><td>دوران المخزون</td><td class="en">COGS ÷ Average inventory</td></tr>
+  <tr><td>فترة بقاء المخزون <span class="term">DIO</span></td><td class="en">365 ÷ Inventory turnover</td></tr>
+  <tr><td>دوران الدائنين</td><td class="en">Purchases (or COGS) ÷ Average AP</td></tr>
+  <tr><td>فترة السداد <span class="term">DPO</span></td><td class="en">365 ÷ AP turnover</td></tr>
+  <tr><td>الدورة التشغيلية <span class="term">Operating Cycle</span></td><td class="en">DIO + DSO</td></tr>
+  <tr><td>دورة التحويل النقدي <span class="term">Cash Conversion Cycle</span></td><td class="en">DIO + DSO − DPO</td></tr>
+  <tr><td>دوران الأصول <span class="term">Total Asset Turnover</span></td><td class="en">Sales ÷ Average total assets</td></tr>
+</table>
+<div class="callout trap"><b class="lbl">فخ</b><div>دوران المخزون يستخدم <b>تكلفة المبيعات</b> وليس المبيعات، لأن المخزون مسجل بالتكلفة. ودوران الذمم يستخدم <b>المبيعات الآجلة</b>.</div></div>
+
+<h3 id="g5">5. نسب الربحية <span class="term">Profitability Ratios</span></h3>
+<table class="t">
+  <tr><th>النسبة</th><th>القانون</th></tr>
+  <tr><td>هامش مجمل الربح</td><td class="en">Gross profit ÷ Net sales</td></tr>
+  <tr><td>هامش الربح التشغيلي</td><td class="en">Operating income ÷ Net sales</td></tr>
+  <tr><td>هامش صافي الربح</td><td class="en">Net income ÷ Net sales</td></tr>
+  <tr><td>هامش EBITDA</td><td class="en">EBITDA ÷ Net sales</td></tr>
+  <tr><td>العائد على الأصول <span class="term">ROA</span></td><td class="en">Net income ÷ Average total assets</td></tr>
+  <tr><td>العائد على حقوق الملكية <span class="term">ROE</span></td><td class="en">Net income ÷ Average equity</td></tr>
+</table>
+<div class="callout key"><b class="lbl">DuPont</b><div><span class="fx-inline">ROE = Net margin × Asset turnover × Equity multiplier</span><br>= (صافي الربح ÷ المبيعات) × (المبيعات ÷ الأصول) × (الأصول ÷ حقوق الملكية). ويكشف هل ROE المرتفع سببه الربحية، أم كفاءة الأصول، أم الاعتماد على الديون.</div></div>
+
+<h3 id="g6">6. مقاييس السوق <span class="term">Market Measures</span></h3>
+<table class="t">
+  <tr><th>المقياس</th><th>القانون</th></tr>
+  <tr><td>ربحية السهم الأساسية <span class="term">Basic EPS</span></td><td class="en">(Net income − Preferred dividends) ÷ Weighted avg common shares</td></tr>
+  <tr><td>ربحية السهم المخفّضة <span class="term">Diluted EPS</span></td><td>تفترض تحويل الأوراق القابلة للتحويل وممارسة الخيارات إذا كانت <b>تخفّض</b> ربحية السهم</td></tr>
+  <tr><td>مضاعف الربحية <span class="term">P/E</span></td><td class="en">Market price per share ÷ EPS</td></tr>
+  <tr><td>القيمة الدفترية للسهم <span class="term">BVPS</span></td><td class="en">(Equity − Preferred equity) ÷ Common shares outstanding</td></tr>
+  <tr><td>السوقية إلى الدفترية <span class="term">Market-to-Book</span></td><td class="en">Market price ÷ BVPS</td></tr>
+  <tr><td>عائد التوزيعات <span class="term">Dividend Yield</span></td><td class="en">Dividends per share ÷ Market price</td></tr>
+  <tr><td>نسبة التوزيع <span class="term">Payout Ratio</span></td><td class="en">Dividends per share ÷ EPS</td></tr>
+</table>
+<p>الأسهم المصدرة خلال السنة تُرجَّح بالمدة التي كانت فيها قائمة. أما <b>توزيعات الأسهم والتجزئة</b> فتُطبَّق بأثر رجعي كأنها حدثت في بداية الفترة.</p>
+
+<h3 id="g7">7. أثر المعاملات على النسب</h3>
+<div class="callout key"><b class="lbl">قاعدة النسبة الجارية</b><div>إذا أضفت <b>نفس المبلغ</b> للبسط والمقام أو طرحته منهما:<br>• النسبة أكبر من 1: الإضافة <b>تخفضها</b>، والطرح <b>يرفعها</b>.<br>• النسبة أقل من 1: العكس.</div></div>
+<table class="t">
+  <tr><th>المعاملة (النسبة الجارية = 2)</th><th>الأثر</th></tr>
+  <tr><td>سداد دائنين نقدًا</td><td>ترتفع (طرح من الطرفين)</td></tr>
+  <tr><td>شراء مخزون على الحساب</td><td>تنخفض (إضافة للطرفين)</td></tr>
+  <tr><td>تحصيل ذمم مدينة</td><td>لا تتغير (أصل متداول مقابل أصل متداول)</td></tr>
+  <tr><td>شراء أصل ثابت نقدًا</td><td>تنخفض (نقص أصل متداول فقط)</td></tr>
+  <tr><td>اقتراض طويل الأجل نقدًا</td><td>ترتفع (زيادة أصل متداول فقط)</td></tr>
+</table>
+
+<h3 id="g8">8. موضوعات خاصة</h3>
+<ul>
+  <li><b>جودة الأرباح</b> <span class="term">Quality of Earnings</span>: تكون عالية إذا كانت الأرباح مدعومة بتدفقات نقدية تشغيلية، ومتكررة، ومبنية على سياسات محاسبية متحفظة.</li>
+  <li><b>إدارة الأرباح</b> <span class="term">Earnings Management</span>: التلاعب بالتقديرات والتوقيت لإظهار أرباح أكثر سلاسة أو تحقيق هدف معين.</li>
+  <li><b>التمويل خارج الميزانية</b> <span class="term">Off-Balance-Sheet Financing</span>: التزامات لا تظهر في الميزانية، فتجعل الرافعة المالية تبدو أقل من حقيقتها.</li>
+  <li><b>أثر التضخم</b>: الأصول المسجلة بالتكلفة التاريخية تُظهر عائدًا مبالغًا فيه. ومع ارتفاع الأسعار تعطي FIFO أرباحًا أعلى من LIFO.</li>
+  <li><b>العملات الأجنبية</b>: ترجمة قوائم التابعة الأجنبية تؤثر على النسب، وفروقات الترجمة تذهب إلى OCI.</li>
+  <li><b>تحليل الإيرادات وتكلفة المبيعات</b>: فصل أثر تغير السعر عن أثر تغير الكمية والمزيج.</li>
+</ul>
+`,
+summary: `
+<div class="sum-grid">
+  <div class="sum-box"><h4>الأدوات</h4><ul><li>أفقي عبر السنوات، رأسي كنسبة من أساس.</li><li>الدخل نسبة من المبيعات، والميزانية من الأصول.</li><li>حدود: طرق مختلفة، تضخم، تجميل.</li></ul></div>
+  <div class="sum-box"><h4>السيولة</h4><ul><li>الجارية = أصول متداولة ÷ التزامات متداولة.</li><li>السريعة بلا مخزون ولا مدفوع مقدمًا.</li><li>النقدية: النقد والأوراق المالية فقط.</li></ul></div>
+  <div class="sum-box"><h4>الرافعة</h4><ul><li>D/E = الالتزامات ÷ حقوق الملكية.</li><li>TIE = EBIT ÷ الفوائد.</li><li>DOL = CM ÷ EBIT، وDFL = EBIT ÷ (EBIT − الفوائد).</li></ul></div>
+  <div class="sum-box"><h4>النشاط</h4><ul><li>دوران المخزون بتكلفة المبيعات.</li><li>دوران الذمم بالمبيعات الآجلة.</li><li>CCC = DIO + DSO − DPO.</li></ul></div>
+  <div class="sum-box"><h4>الربحية</h4><ul><li>ROA = صافي الربح ÷ الأصول.</li><li>ROE = صافي الربح ÷ حقوق الملكية.</li><li>DuPont: الهامش × الدوران × المضاعف.</li></ul></div>
+  <div class="sum-box"><h4>السوق</h4><ul><li>EPS = (الربح − توزيعات الممتاز) ÷ متوسط الأسهم المرجّح.</li><li>P/E = السعر ÷ EPS.</li><li>نسبة التوزيع = التوزيعات ÷ EPS.</li></ul></div>
+  <div class="sum-box"><h4>أثر المعاملات</h4><ul><li>نسبة أكبر من 1: الإضافة للطرفين تخفضها.</li><li>سداد الدائنين نقدًا يرفعها.</li><li>تحصيل الذمم لا يغيرها.</li></ul></div>
+  <div class="sum-box"><h4>موضوعات خاصة</h4><ul><li>جودة الأرباح: مدعومة بالنقد.</li><li>خارج الميزانية يخفي الرافعة.</li><li>التضخم يضخم العوائد التاريخية.</li></ul></div>
+</div>`,
+cards: [
+  {f:'Common-size Income Statement', b:'كل بند كنسبة من صافي المبيعات'},
+  {f:'Common-size Balance Sheet', b:'كل بند كنسبة من إجمالي الأصول'},
+  {f:'Current Ratio', b:'الأصول المتداولة ÷ الالتزامات المتداولة'},
+  {f:'Quick Ratio', b:'(النقد + الأوراق المالية + الذمم) ÷ الالتزامات المتداولة'},
+  {f:'Debt-to-Equity', b:'إجمالي الالتزامات ÷ إجمالي حقوق الملكية'},
+  {f:'Times Interest Earned', b:'الربح قبل الفوائد والضريبة ÷ مصروف الفوائد'},
+  {f:'DOL', b:'هامش المساهمة ÷ EBIT: نسبة تغير EBIT لكل 1% تغير في المبيعات'},
+  {f:'DFL', b:'EBIT ÷ (EBIT − الفوائد): نسبة تغير EPS لكل 1% تغير في EBIT'},
+  {f:'Inventory Turnover', b:'تكلفة المبيعات ÷ متوسط المخزون'},
+  {f:'Receivables Turnover', b:'صافي المبيعات الآجلة ÷ متوسط الذمم المدينة'},
+  {f:'Days Sales Outstanding', b:'365 ÷ معدل دوران الذمم'},
+  {f:'Cash Conversion Cycle', b:'فترة المخزون + فترة التحصيل − فترة السداد'},
+  {f:'Operating Cycle', b:'فترة المخزون + فترة التحصيل'},
+  {f:'ROA', b:'صافي الربح ÷ متوسط إجمالي الأصول'},
+  {f:'ROE', b:'صافي الربح ÷ متوسط حقوق الملكية'},
+  {f:'DuPont (ROE)', b:'هامش صافي الربح × دوران الأصول × مضاعف حقوق الملكية'},
+  {f:'Equity Multiplier', b:'إجمالي الأصول ÷ إجمالي حقوق الملكية'},
+  {f:'Basic EPS', b:'(صافي الربح − توزيعات الأسهم الممتازة) ÷ المتوسط المرجّح للأسهم العادية'},
+  {f:'P/E Ratio', b:'سعر السهم السوقي ÷ ربحية السهم'},
+  {f:'Dividend Payout Ratio', b:'التوزيعات للسهم ÷ ربحية السهم'},
+  {f:'Dividend Yield', b:'التوزيعات للسهم ÷ سعر السهم السوقي'},
+  {f:'سداد الدائنين نقدًا والنسبة الجارية 2', b:'ترتفع النسبة، لأننا طرحنا نفس المبلغ من الطرفين والنسبة أكبر من 1'},
+  {f:'Quality of Earnings', b:'عالية عندما تكون الأرباح مدعومة بتدفقات نقدية تشغيلية ومتكررة ومتحفظة'},
+  {f:'Off-Balance-Sheet Financing', b:'التزامات لا تظهر في الميزانية، فتبدو الرافعة المالية أقل من حقيقتها'}
+],
+map: {center:'تحليل القوائم المالية', en:'Financial Statement Analysis', branches:[
+  {t:'الأدوات', c:'#1e40af', items:['الأفقي','الرأسي','الاتجاه','حدود التحليل']},
+  {t:'السيولة', c:'#0f766e', items:['رأس المال العامل','الجارية','السريعة','النقدية','التدفق النقدي']},
+  {t:'الرافعة', c:'#7c3aed', items:['D/E','نسبة الدين','TIE','DOL','DFL و DTL']},
+  {t:'النشاط', c:'#b45309', items:['دوران الذمم و DSO','دوران المخزون و DIO','DPO','CCC','دوران الأصول']},
+  {t:'الربحية', c:'#be123c', items:['الهوامش','EBITDA','ROA','ROE','DuPont']},
+  {t:'السوق', c:'#0369a1', items:['EPS','P/E','BVPS','عائد التوزيعات','نسبة التوزيع']},
+  {t:'موضوعات خاصة', c:'#15803d', items:['جودة الأرباح','إدارة الأرباح','خارج الميزانية','التضخم','العملات']}
+]},
+examples: [
+  {t:'حساب النسب الرئيسية', tag:'Ratios',
+   q:`<p>بيانات شركة (بآلاف الدولارات): النقد 50، الذمم 150، المخزون 200، مدفوع مقدمًا 20، صافي الأصول الثابتة 580. الالتزامات المتداولة 210، والديون طويلة الأجل 290، وحقوق الملكية 500. المبيعات (كلها آجلة) 1,200، وتكلفة المبيعات 720، والمصروفات التشغيلية 280، والفوائد 25، والضريبة 20%. عدد الأسهم 50 ألفًا، وسعر السهم 28$. احسب النسب الرئيسية باستخدام أرصدة آخر المدة.</p>`,
+   s:`<p>إجمالي الأصول = 1,000. EBIT = 1,200 − 720 − 280 = 200. الربح قبل الضريبة = 175. صافي الربح = 140.</p>
+      <table class="t"><tr><td>الجارية</td><td class="en">420 ÷ 210 = 2.0</td></tr><tr><td>السريعة</td><td class="en">200 ÷ 210 = 0.95</td></tr>
+      <tr><td>D/E</td><td class="en">500 ÷ 500 = 1.0</td></tr><tr><td>TIE</td><td class="en">200 ÷ 25 = 8×</td></tr>
+      <tr><td>دوران الذمم / DSO</td><td class="en">1,200 ÷ 150 = 8 → 45.6 days</td></tr><tr><td>دوران المخزون / DIO</td><td class="en">720 ÷ 200 = 3.6 → 101.4 days</td></tr>
+      <tr><td>هامش مجمل الربح</td><td class="en">480 ÷ 1,200 = 40%</td></tr><tr><td>هامش صافي الربح</td><td class="en">140 ÷ 1,200 = 11.67%</td></tr>
+      <tr><td>ROA</td><td class="en">140 ÷ 1,000 = 14%</td></tr><tr><td>ROE</td><td class="en">140 ÷ 500 = 28%</td></tr>
+      <tr><td>EPS / P/E</td><td class="en">140 ÷ 50 = $2.80 → 28 ÷ 2.80 = 10×</td></tr></table>
+      <p>التحقق بـ DuPont: <span class="en">11.67% × 1.2 × 2.0 = 28%</span></p>`},
+  {t:'أثر المعاملات على النسبة الجارية', tag:'Transactions',
+   q:`<p>الأصول المتداولة 400,000$ والالتزامات المتداولة 200,000$. ما أثر سداد 50,000$ من الدائنين نقدًا؟ وما أثر شراء مخزون بـ 50,000$ على الحساب؟</p>`,
+   s:`<p>النسبة الحالية = 2.0.</p><p>السداد: <span class="en">350,000 ÷ 150,000 = 2.33</span>، ارتفعت.</p><p>الشراء على الحساب: <span class="en">450,000 ÷ 250,000 = 1.8</span>، انخفضت.</p>
+      <p>ورأس المال العامل في الحالتين لم يتغير (200,000)، لأن الطرفين تغيرا بنفس المبلغ.</p>`},
+  {t:'دورة التحويل النقدي', tag:'CCC',
+   q:`<p>فترة بقاء المخزون 60 يومًا، وفترة التحصيل 45 يومًا، وفترة السداد للموردين 30 يومًا. احسب الدورة التشغيلية ودورة التحويل النقدي. وكيف تُقصّر الدورة؟</p>`,
+   s:`<p>الدورة التشغيلية = <span class="en">60 + 45 = 105</span> أيام. دورة التحويل النقدي = <span class="en">105 − 30 = 75</span> يومًا.</p>
+      <p>لتقصيرها: تقليل المخزون، أو تسريع التحصيل، أو تأخير السداد للموردين دون خسارة الخصومات أو الإضرار بالعلاقة.</p>`},
+  {t:'ربحية السهم الأساسية', tag:'EPS',
+   q:`<p>صافي الربح 500,000$، وتوزيعات الأسهم الممتازة 50,000$. كان لدى الشركة 100,000 سهم عادي في 1 يناير، وأصدرت 20,000 سهم في 1 يوليو. احسب ربحية السهم الأساسية.</p>`,
+   s:`<p>المتوسط المرجّح = <span class="en">100,000 + 20,000 × 6/12 = 110,000</span> سهم</p><p>EPS = <span class="en">(500,000 − 50,000) ÷ 110,000 = $4.09</span></p>`},
+  {t:'التحليل الأفقي والرأسي', tag:'Horizontal / Vertical',
+   q:`<p>المبيعات ارتفعت من 1,000,000$ إلى 1,150,000$، وتكلفة المبيعات من 600,000$ إلى 724,500$. ماذا يكشف التحليل؟</p>`,
+   s:`<p><b>أفقي:</b> المبيعات +15%، وتكلفة المبيعات +20.75%.</p><p><b>رأسي:</b> هامش مجمل الربح انخفض من 40% إلى 37%.</p>
+      <p>التكاليف تنمو أسرع من المبيعات، فيجب البحث عن السبب: ارتفاع أسعار المواد؟ خصومات على البيع؟ تغير في مزيج المنتجات؟</p>`},
+  {t:'درجات الرافعة', tag:'DOL / DFL',
+   q:`<p>هامش المساهمة 400,000$، وEBIT 100,000$، والفوائد 20,000$. إذا زادت المبيعات 10%، كم يزيد EBIT وربحية السهم؟</p>`,
+   s:`<p>DOL = <span class="en">400,000 ÷ 100,000 = 4</span>، فيزيد EBIT بنسبة <b>40%</b>.</p>
+      <p>DFL = <span class="en">100,000 ÷ 80,000 = 1.25</span>، وDTL = <span class="en">4 × 1.25 = 5</span>، فتزيد ربحية السهم <b>50%</b>.</p>
+      <p>والرافعة تعمل في الاتجاهين: انخفاض المبيعات 10% يخفض ربحية السهم 50%.</p>`}
+],
+practice: true,
+qs: [
+  {id:'g1',q:'A company has a current ratio of 2.0. Which of the following transactions will decrease the current ratio?',qAr:'شركة نسبتها الجارية 2.0. أي المعاملات التالية يخفض النسبة الجارية؟',
+   o:['Paying accounts payable with cash','Purchasing inventory on account','Collecting accounts receivable','Issuing long-term bonds for cash'],a:1,
+   ex:'شراء مخزون على الحساب يضيف نفس المبلغ للأصول والالتزامات المتداولة، ومع نسبة أكبر من 1 تنخفض النسبة. السداد نقدًا يرفعها، والتحصيل لا يغيرها، والسندات طويلة الأجل ترفعها.'},
+  {id:'g2',q:'Net credit sales are $730,000 and average accounts receivable are $100,000. Using a 365-day year, what is the average collection period (DSO)?',qAr:'صافي المبيعات الآجلة 730,000$، ومتوسط الذمم المدينة 100,000$. باستخدام سنة 365 يومًا، كم متوسط فترة التحصيل؟',
+   o:['7.3 days','50 days','36.5 days','73 days'],a:1,
+   ex:'دوران الذمم = 730,000 ÷ 100,000 = 7.3. فترة التحصيل = 365 ÷ 7.3 = 50 يومًا.'},
+  {id:'g3',q:'Cost of goods sold is $600,000, sales are $900,000, and average inventory is $150,000. What is the inventory turnover?',qAr:'تكلفة المبيعات 600,000$، والمبيعات 900,000$، ومتوسط المخزون 150,000$. كم معدل دوران المخزون؟',
+   o:['6.0 times','4.0 times','1.5 times','0.25 times'],a:1,
+   ex:'دوران المخزون = تكلفة المبيعات ÷ متوسط المخزون = 600,000 ÷ 150,000 = 4 مرات. الفخ: استخدام المبيعات يعطي 6.'},
+  {id:'g4',q:'Days inventory outstanding is 50, days sales outstanding is 40, and days payables outstanding is 35. What is the cash conversion cycle?',qAr:'فترة المخزون 50 يومًا، وفترة التحصيل 40 يومًا، وفترة السداد 35 يومًا. كم دورة التحويل النقدي؟',
+   o:['125 days','90 days','55 days','45 days'],a:2,
+   ex:'CCC = 50 + 40 − 35 = 55 يومًا. أما 90 فهي الدورة التشغيلية.'},
+  {id:'g5',q:'A company has a net profit margin of 8%, total asset turnover of 1.5, and an equity multiplier of 2.0. What is its return on equity?',qAr:'شركة هامش صافي ربحها 8%، ودوران أصولها 1.5، ومضاعف حقوق ملكيتها 2.0. كم العائد على حقوق الملكية؟',
+   o:['12%','16%','24%','11.5%'],a:2,
+   ex:'DuPont: ROE = 8% × 1.5 × 2.0 = 24%. أما 12% فهو ROA (الهامش × الدوران).'},
+  {id:'g6',q:'Earnings before interest and taxes are $500,000 and interest expense is $100,000. What is the times-interest-earned ratio?',qAr:'الربح قبل الفوائد والضريبة 500,000$، ومصروف الفوائد 100,000$. كم نسبة تغطية الفوائد؟',
+   o:['4 times','5 times','6 times','0.2 times'],a:1,
+   ex:'TIE = EBIT ÷ الفوائد = 500,000 ÷ 100,000 = 5 مرات.'},
+  {id:'g7',q:'Net income is $900,000, preferred dividends are $100,000, and the weighted-average number of common shares outstanding is 200,000. What is basic EPS?',qAr:'صافي الربح 900,000$، وتوزيعات الأسهم الممتازة 100,000$، والمتوسط المرجّح للأسهم العادية 200,000 سهم. كم ربحية السهم الأساسية؟',
+   o:['$4.50','$4.00','$5.00','$3.50'],a:1,
+   ex:'EPS = (900,000 − 100,000) ÷ 200,000 = 4.00$. الفخ: نسيان طرح توزيعات الممتاز يعطي 4.50.'},
+  {id:'g8',q:'A stock sells for $60 per share and its EPS is $4. What is the price-earnings ratio?',qAr:'سعر السهم 60$ وربحيته 4$. كم مضاعف الربحية؟',
+   o:['6.7%','15','240','24'],a:1,
+   ex:'P/E = 60 ÷ 4 = 15. أي أن المستثمرين يدفعون 15 دولارًا مقابل كل دولار ربح.'},
+  {id:'g9',q:'A company pays dividends of $1.50 per share and has EPS of $5.00. Its market price is $50. What is the dividend payout ratio?',qAr:'شركة توزع 1.50$ للسهم، وربحية السهم 5.00$، وسعره السوقي 50$. كم نسبة التوزيع؟',
+   o:['3%','10%','30%','33%'],a:2,
+   ex:'نسبة التوزيع = 1.50 ÷ 5.00 = 30%. أما 3% فهو عائد التوزيعات (1.50 ÷ 50).'},
+  {id:'g10',q:'In a common-size income statement, each item is expressed as a percentage of:',qAr:'في قائمة الدخل بالنسب (Common-size)، يُعبَّر عن كل بند كنسبة من:',
+   o:['Total assets','Net income','Net sales','Total equity'],a:2,
+   ex:'قائمة الدخل بالنسب تستخدم صافي المبيعات أساسًا (= 100%)، والميزانية بالنسب تستخدم إجمالي الأصول.'},
+  {id:'g11',q:'A company has a contribution margin of $300,000 and operating income (EBIT) of $60,000. If sales increase by 10%, operating income will increase by:',qAr:'شركة هامش مساهمتها 300,000$ وربحها التشغيلي 60,000$. إذا زادت المبيعات 10%، بكم يزيد الربح التشغيلي؟',
+   o:['10%','20%','50%','5%'],a:2,
+   ex:'DOL = 300,000 ÷ 60,000 = 5. زيادة المبيعات 10% تزيد EBIT بنسبة 5 × 10% = 50%.'},
+  {id:'g12',q:'High-quality earnings are best characterized by:',qAr:'ما أفضل وصف للأرباح عالية الجودة؟',
+   o:['Large one-time gains','Earnings supported by operating cash flows and conservative accounting policies','Frequent changes in accounting estimates','Rapidly growing receivables relative to sales'],a:1,
+   ex:'الأرباح عالية الجودة متكررة ومدعومة بالنقد ومبنية على سياسات متحفظة. ونمو الذمم أسرع من المبيعات علامة تحذير.'},
+  {id:'g13',q:'Off-balance-sheet financing generally causes a company\'s:',qAr:'التمويل خارج الميزانية يجعل عادةً:',
+   o:['Debt ratios to appear lower than its true leverage','Current ratio to decrease','Net income to be overstated','Inventory turnover to increase'],a:0,
+   ex:'الالتزامات التي لا تظهر في الميزانية تجعل نسب المديونية تبدو أقل من الحقيقة، لذلك يجب على المحلل قراءة الإيضاحات وتعديل النسب.'},
+  {id:'g14',q:'Which ratio excludes inventory and prepaid expenses from current assets?',qAr:'أي نسبة تستبعد المخزون والمصروفات المدفوعة مقدمًا من الأصول المتداولة؟',
+   o:['Current ratio','Quick (acid-test) ratio','Debt ratio','Working capital'],a:1,
+   ex:'النسبة السريعة تستخدم الأصول سريعة التحول إلى نقد فقط: النقد والأوراق المالية والذمم.'}
+]
+};
+LOS['2A'] = [
+  'إعداد وتفسير التحليل الأفقي والرأسي وتحليل الاتجاه.',
+  'معرفة حدود تحليل النسب المالية.',
+  'حساب وتفسير نسب السيولة.',
+  'حساب وتفسير نسب الرافعة والملاءة وتغطية الفوائد.',
+  'حساب وتفسير درجات الرافعة التشغيلية والمالية والكلية.',
+  'حساب وتفسير نسب النشاط ودورة التحويل النقدي.',
+  'حساب وتفسير نسب الربحية وتحليل DuPont.',
+  'حساب ربحية السهم الأساسية والمخفّضة ومقاييس السوق.',
+  'تحديد أثر المعاملات على النسب المالية.',
+  'تقييم جودة الأرباح واكتشاف إدارة الأرباح.',
+  'معرفة أثر التمويل خارج الميزانية والتضخم والعملات الأجنبية على التحليل.',
+  'تحليل الإيرادات وتكلفة المبيعات والربحية.'
+];
+
+/* ================= 2B: تمويل الشركات ================= */
+CONTENT['2B'] = {
+detailed: `
+<div class="toc">
+  <a href="javascript:void(0)" onclick="jump('h1')">1. المخاطر والعائد</a>
+  <a href="javascript:void(0)" onclick="jump('h2')">2. الأوراق المالية</a>
+  <a href="javascript:void(0)" onclick="jump('h3')">3. التقييم والمشتقات</a>
+  <a href="javascript:void(0)" onclick="jump('h4')">4. تكلفة رأس المال</a>
+  <a href="javascript:void(0)" onclick="jump('h5')">5. رفع رأس المال والتوزيعات</a>
+  <a href="javascript:void(0)" onclick="jump('h6')">6. رأس المال العامل</a>
+  <a href="javascript:void(0)" onclick="jump('h7')">7. إعادة الهيكلة</a>
+  <a href="javascript:void(0)" onclick="jump('h8')">8. التمويل الدولي</a>
+</div>
+<div class="callout tip">${ic('info','sm')}<div><b>عن هذا الموضوع:</b> وزنه 20% من الجزء الثاني، وهو أوسع مواضيع الامتحان. أكثر ما يُسأل عنه: CAPM، وWACC، وتقييم السندات والأسهم، وتكلفة التنازل عن الخصم، وإدارة النقد والمخزون، ومخاطر العملات.</div></div>
+
+<h3 id="h1">1. المخاطر والعائد <span class="term">Risk &amp; Return</span></h3>
+<ul>
+  <li><b>العائد المتوقع</b> <span class="term">Expected Return</span> = مجموع (الاحتمال × العائد).</li>
+  <li><b>الانحراف المعياري</b> <span class="term">Standard Deviation</span> يقيس تشتت العوائد، أي المخاطرة الكلية.</li>
+  <li><b>معامل الاختلاف</b> <span class="term">Coefficient of Variation</span> = الانحراف المعياري ÷ العائد المتوقع. يقيس المخاطرة لكل وحدة عائد، ويفيد عند مقارنة استثمارات بعوائد مختلفة. الأقل هو الأفضل.</li>
+</ul>
+<table class="t">
+  <tr><th>نوع المخاطرة</th><th>المعنى</th><th>هل يزيلها التنويع؟</th></tr>
+  <tr><td>غير المنتظمة <span class="term">Unsystematic / Diversifiable</span></td><td>خاصة بشركة أو صناعة (إضراب، دعوى قضائية)</td><td>نعم</td></tr>
+  <tr><td>المنتظمة <span class="term">Systematic / Market</span></td><td>تصيب السوق كله (فوائد، تضخم، ركود)، وتُقاس بـ <b>بيتا</b></td><td>لا</td></tr>
+</table>
+<p><b>بيتا</b> <span class="term">β</span>: حساسية السهم لحركة السوق. بيتا = 1 يتحرك مثل السوق، وأكبر من 1 أكثر تقلبًا، وأقل من 1 أقل تقلبًا.</p>
+<div class="callout key"><b class="lbl">CAPM</b><div><span class="fx-inline">k = Rf + β × (Rm − Rf)</span><br>Rf العائد الخالي من المخاطر، وRm عائد السوق، و(Rm − Rf) <b>علاوة مخاطر السوق</b> <span class="term">Market Risk Premium</span>. ولأن التنويع يزيل المخاطرة غير المنتظمة، فالسوق لا يكافئ إلا على المخاطرة المنتظمة.</div></div>
+
+<h3 id="h2">2. الأوراق المالية طويلة الأجل</h3>
+<h4>السندات <span class="term">Bonds</span></h4>
+<ul>
+  <li><b>القيمة الاسمية</b> <span class="term">Face / Par</span>، و<b>معدل الكوبون</b> <span class="term">Coupon Rate</span> (يحدد الفائدة النقدية)، و<b>تاريخ الاستحقاق</b>.</li>
+  <li><b>العائد حتى الاستحقاق</b> <span class="term">Yield to Maturity</span>: معدل العائد الذي يطلبه السوق الآن.</li>
+</ul>
+<div class="callout key"><b class="lbl">العلاقة العكسية</b><div>سعر السند يتحرك <b>عكس</b> أسعار الفائدة في السوق.<br>• معدل السوق أكبر من الكوبون: السند يُباع <b>بخصم</b> <span class="term">Discount</span> (أقل من القيمة الاسمية).<br>• معدل السوق أقل من الكوبون: يُباع <b>بعلاوة</b> <span class="term">Premium</span>.<br>• متساويان: يُباع بالقيمة الاسمية.</div></div>
+<table class="t">
+  <tr><th>النوع</th><th>الخاصية</th></tr>
+  <tr><td>غير مضمونة <span class="term">Debentures</span></td><td>بلا ضمان محدد، تعتمد على قوة الشركة</td></tr>
+  <tr><td>مضمونة برهن <span class="term">Mortgage Bonds</span></td><td>مضمونة بأصل محدد</td></tr>
+  <tr><td>قابلة للتحويل <span class="term">Convertible</span></td><td>تتحول لأسهم، فكوبونها أقل</td></tr>
+  <tr><td>قابلة للاستدعاء <span class="term">Callable</span></td><td>للشركة سدادها مبكرًا، فعائدها أعلى لتعويض المستثمر</td></tr>
+  <tr><td>صفرية الكوبون <span class="term">Zero-Coupon</span></td><td>لا فوائد دورية، تُباع بخصم كبير</td></tr>
+  <tr><td>عالية المخاطر <span class="term">Junk / High-yield</span></td><td>تصنيف ائتماني أقل من الدرجة الاستثمارية</td></tr>
+</table>
+<p><b>الشروط التقييدية</b> <span class="term">Covenants</span> تحمي المقرضين (مثل حد أقصى للتوزيعات)، و<b>صندوق الاستهلاك</b> <span class="term">Sinking Fund</span> يسدد جزءًا من السندات سنويًا.</p>
+<h4>الأسهم</h4>
+<ul>
+  <li><b>الممتازة</b> <span class="term">Preferred Stock</span>: توزيعات ثابتة غالبًا، وأولوية على العادية في التوزيعات والتصفية، وعادة بلا حق تصويت. و<b>المتراكمة</b> <span class="term">Cumulative</span> تُدفع متأخراتها قبل أي توزيع للعادية.</li>
+  <li><b>العادية</b> <span class="term">Common Stock</span>: ملكية حقيقية وحق تصويت، وآخر من يأخذ عند التصفية، ومخاطرتها أعلى، فعائدها المطلوب أعلى. و<b>حق الأولوية</b> <span class="term">Preemptive Right</span> يسمح للمساهم بشراء الأسهم الجديدة ليحافظ على نسبته.</li>
+</ul>
+
+<h3 id="h3">3. التقييم والمشتقات <span class="term">Valuation &amp; Derivatives</span></h3>
+<table class="t">
+  <tr><th>النموذج</th><th>القانون</th></tr>
+  <tr><td>سعر السند</td><td class="en">PV of coupons + PV of face value (discounted at market rate)</td></tr>
+  <tr><td>السهم الممتاز (توزيعات ثابتة دائمة)</td><td class="en">P = D ÷ k</td></tr>
+  <tr><td>نموذج النمو الثابت (جوردن)</td><td class="en">P0 = D1 ÷ (k − g)</td></tr>
+  <tr><td>مضاعف الربحية</td><td class="en">Value = EPS × Comparable P/E</td></tr>
+</table>
+<div class="callout trap"><b class="lbl">فخ</b><div>نموذج جوردن يستخدم توزيعات <b>السنة القادمة</b> D1 = D0 × (1 + g). إذا أعطاك السؤال التوزيعات "المدفوعة للتو" فاضربها أولًا في (1 + g).</div></div>
+<h4>المشتقات <span class="term">Derivatives</span></h4>
+<table class="t">
+  <tr><th>الأداة</th><th>الفكرة</th></tr>
+  <tr><td>خيار الشراء <span class="term">Call Option</span></td><td>حق (لا التزام) شراء أصل بسعر محدد. قيمته الذاتية = سعر الأصل − سعر التنفيذ (إذا كان موجبًا)</td></tr>
+  <tr><td>خيار البيع <span class="term">Put Option</span></td><td>حق بيع أصل بسعر محدد. قيمته الذاتية = سعر التنفيذ − سعر الأصل</td></tr>
+  <tr><td>العقد الآجل <span class="term">Forward</span></td><td>التزام بالشراء أو البيع مستقبلًا بسعر اليوم. عقد خاص مفصّل بين طرفين، ومخاطر عدم الوفاء فيه أعلى</td></tr>
+  <tr><td>العقد المستقبلي <span class="term">Futures</span></td><td>مثل الآجل لكنه <b>موحد</b> ومتداول في <b>بورصة</b>، ويُسوّى يوميًا <span class="term">Marked to Market</span></td></tr>
+  <tr><td>المبادلة <span class="term">Swap</span></td><td>تبادل تدفقات نقدية، مثل فائدة ثابتة مقابل متغيرة، أو عملة بعملة</td></tr>
+</table>
+<p>مدخلات نموذج <span class="term">Black-Scholes</span> لتسعير الخيارات: سعر السهم، وسعر التنفيذ، والوقت حتى الانتهاء، و<b>التقلب</b>، والعائد الخالي من المخاطر. وزيادة التقلب أو الوقت ترفع قيمة الخيار. أما نموذج <span class="term">Binomial</span> فيفترض أن السعر يتحرك صعودًا أو هبوطًا في كل فترة.</p>
+
+<h3 id="h4">4. تكلفة رأس المال <span class="term">Cost of Capital</span></h3>
+<table class="t">
+  <tr><th>المكوّن</th><th>التكلفة</th></tr>
+  <tr><td>الدين</td><td class="en">kd × (1 − t)</td></tr>
+  <tr><td>الأسهم الممتازة</td><td class="en">Dp ÷ Net issue price</td></tr>
+  <tr><td>الأسهم العادية (CAPM)</td><td class="en">Rf + β (Rm − Rf)</td></tr>
+  <tr><td>الأسهم العادية (جوردن)</td><td class="en">D1 ÷ P0 + g</td></tr>
+  <tr><td>أسهم جديدة</td><td class="en">D1 ÷ [P0 × (1 − flotation cost)] + g</td></tr>
+</table>
+<div class="callout key"><b class="lbl">WACC</b><div><span class="fx-inline">WACC = Wd × kd(1 − t) + Wp × kp + We × ke</span><br>الأوزان بالقيم <b>السوقية</b> وحسب الهيكل المستهدف. والدين هو الأرخص لسببين: مخاطرته أقل على المقرض، وفوائده تخفض الضريبة.</div></div>
+<ul>
+  <li><b>التكلفة الحدية لرأس المال</b> <span class="term">Marginal Cost of Capital</span>: تكلفة الدولار الإضافي، وترتفع عندما تنفد الأرباح المحتجزة وتضطر الشركة لإصدار أسهم جديدة بتكاليف إصدار.</li>
+  <li><b>هيكل رأس المال الأمثل</b>: زيادة الدين تخفض WACC في البداية بسبب الوفر الضريبي، ثم ترفعه بسبب مخاطر الإفلاس (نظرية <span class="term">Trade-off</span>).</li>
+</ul>
+
+<h3 id="h5">5. رفع رأس المال وسياسة التوزيعات</h3>
+<ul>
+  <li><b>الطرح العام الأولي</b> <span class="term">IPO</span>: أول بيع لأسهم الشركة للجمهور، بمساعدة <b>بنك استثمار</b> يضمن الإصدار.</li>
+  <li><b>الضمان المؤكد</b> <span class="term">Firm Commitment</span>: البنك يشتري كل الإصدار ويتحمل المخاطرة. <b>أفضل جهد</b> <span class="term">Best Efforts</span>: يبيع ما يستطيع فقط.</li>
+  <li><b>الطرح الخاص</b> <span class="term">Private Placement</span>: بيع مباشر لمستثمرين مؤسسيين، أسرع وأقل تكلفة.</li>
+  <li><b>التسجيل المسبق</b> <span class="term">Shelf Registration</span>: تسجيل إصدار لدى SEC ثم بيعه على دفعات خلال فترة.</li>
+</ul>
+<table class="t">
+  <tr><th>سياسة التوزيع</th><th>الفكرة</th></tr>
+  <tr><td>المتبقي <span class="term">Residual</span></td><td>تموّل المشاريع المقبولة أولًا، وتوزّع ما يتبقى</td></tr>
+  <tr><td>التوزيع المستقر <span class="term">Stable Dividend</span></td><td>توزيع ثابت أو متزايد ببطء، وهو المفضل لدى المستثمرين</td></tr>
+  <tr><td>نسبة ثابتة <span class="term">Constant Payout</span></td><td>نسبة ثابتة من الأرباح، فيتقلب التوزيع</td></tr>
+</table>
+<p><b>التواريخ:</b> تاريخ الإعلان، ثم <b>تاريخ الاستحقاق السابق</b> <span class="term">Ex-dividend Date</span> (من يشتري فيه أو بعده لا يأخذ التوزيع)، ثم تاريخ التسجيل، ثم تاريخ الدفع. و<b>إعادة شراء الأسهم</b> بديل للتوزيعات النقدية.</p>
+
+<h3 id="h6">6. إدارة رأس المال العامل <span class="term">Working Capital Management</span></h3>
+<h4>أ. النقد</h4>
+<ul>
+  <li>دوافع الاحتفاظ بالنقد: المعاملات، والاحتياط، والمضاربة.</li>
+  <li><b>الصندوق البريدي</b> <span class="term">Lockbox</span>: العملاء يرسلون المدفوعات إلى صندوق يديره البنك مباشرة، فتقل <b>فترة التحصيل</b> <span class="term">Collection Float</span>.</li>
+  <li><b>حساب الرصيد الصفري</b> <span class="term">Zero-Balance Account</span>: حساب للدفع يُموَّل تلقائيًا بالمبلغ المطلوب فقط.</li>
+  <li><b>الأوراق المالية القابلة للتداول</b>: أذونات الخزينة، والأوراق التجارية، وشهادات الإيداع. والأولوية فيها للأمان والسيولة لا للعائد.</li>
+</ul>
+<h4>ب. الذمم المدينة</h4>
+<p>سياسة الائتمان توازن بين زيادة المبيعات وتكاليف التحصيل والديون المعدومة. وتُقيَّم الجدارة الائتمانية بمعايير مثل <b>الخمسة C</b>: الشخصية، والقدرة، ورأس المال، والضمان، والظروف.</p>
+<h4>ج. المخزون</h4>
+<table class="t">
+  <tr><td>كمية الطلب الاقتصادية</td><td class="en">EOQ = √(2DS ÷ H)</td></tr>
+  <tr><td>نقطة إعادة الطلب</td><td class="en">ROP = Daily usage × Lead time + Safety stock</td></tr>
+</table>
+<p>عند EOQ تتساوى تكاليف الطلب السنوية مع تكاليف الاحتفاظ. و<b>مخزون الأمان</b> <span class="term">Safety Stock</span> يحمي من نفاد المخزون، ويُحدَّد بالموازنة بين تكلفة الاحتفاظ وتكلفة النفاد.</p>
+<h4>د. التمويل قصير الأجل</h4>
+<table class="t">
+  <tr><th>المصدر</th><th>التكلفة الفعلية</th></tr>
+  <tr><td>الائتمان التجاري (التنازل عن الخصم)</td><td class="en">[d ÷ (1 − d)] × [365 ÷ (Pay days − Discount days)]</td></tr>
+  <tr><td>قرض مع رصيد معوِّض <span class="term">Compensating Balance</span></td><td class="en">Interest ÷ (Loan − Compensating balance)</td></tr>
+  <tr><td>قرض بخصم الفائدة مقدمًا <span class="term">Discount Loan</span></td><td class="en">Interest ÷ (Loan − Interest)</td></tr>
+</table>
+<p>ومن المصادر أيضًا: <b>خط الائتمان</b> <span class="term">Line of Credit</span>، و<b>الأوراق التجارية</b> <span class="term">Commercial Paper</span> (للشركات الكبيرة ذات التصنيف الجيد، وهي غير مضمونة)، و<b>بيع الذمم</b> <span class="term">Factoring</span>، والقروض المضمونة بالمخزون أو الذمم.</p>
+
+<h3 id="h7">7. إعادة هيكلة الشركات <span class="term">Corporate Restructuring</span></h3>
+<table class="t">
+  <tr><th>الاندماج</th><th>المعنى</th></tr>
+  <tr><td>أفقي <span class="term">Horizontal</span></td><td>شركتان في نفس الصناعة ونفس المرحلة (منافسان)</td></tr>
+  <tr><td>رأسي <span class="term">Vertical</span></td><td>شركة مع مورّدها أو عميلها</td></tr>
+  <tr><td>تكتلي <span class="term">Conglomerate</span></td><td>شركتان في صناعتين لا علاقة بينهما</td></tr>
+</table>
+<p>هدف الاندماج تحقيق <b>التآزر</b> <span class="term">Synergy</span>: أن تكون قيمة الشركتين معًا أكبر من مجموع قيمتيهما منفصلتين.</p>
+<ul>
+  <li><b>وسائل الدفاع ضد الاستحواذ</b>: حبة السم <span class="term">Poison Pill</span>، والفارس الأبيض <span class="term">White Knight</span>، والمظلة الذهبية <span class="term">Golden Parachute</span>.</li>
+  <li><b>الفصل</b> <span class="term">Spin-off</span>: توزيع أسهم شركة تابعة على مساهمي الأم مجانًا، فتصبح شركة مستقلة.</li>
+  <li><b>الطرح الجزئي</b> <span class="term">Equity Carve-out</span>: بيع جزء من أسهم التابعة للجمهور.</li>
+  <li><b>البيع</b> <span class="term">Sell-off / Divestiture</span>: بيع قطاع لشركة أخرى.</li>
+  <li><b>الإفلاس الأمريكي</b>: الفصل 7 تصفية، والفصل 11 إعادة تنظيم واستمرار.</li>
+</ul>
+
+<h3 id="h8">8. التمويل الدولي <span class="term">International Finance</span></h3>
+<ul>
+  <li><b>سعر الصرف الفوري</b> <span class="term">Spot Rate</span> للتسليم الآن، و<b>الآجل</b> <span class="term">Forward Rate</span> للتسليم مستقبلًا.</li>
+  <li><b>تعادل القوة الشرائية</b> <span class="term">Purchasing Power Parity</span>: عملة البلد ذي التضخم الأعلى تنخفض قيمتها.</li>
+  <li><b>تعادل أسعار الفائدة</b> <span class="term">Interest Rate Parity</span>: الفرق بين السعر الآجل والفوري يعكس فرق الفائدة بين البلدين، والعملة ذات الفائدة الأعلى تُباع آجلًا بخصم.</li>
+</ul>
+<table class="t">
+  <tr><th>التعرض</th><th>المعنى</th></tr>
+  <tr><td>المعاملات <span class="term">Transaction Exposure</span></td><td>ذمم أو التزامات بعملة أجنبية ستُسوّى مستقبلًا، وهو التعرض الذي يُحوَّط عادةً</td></tr>
+  <tr><td>الترجمة <span class="term">Translation Exposure</span></td><td>أثر ترجمة قوائم التابعة الأجنبية على القوائم الموحدة، وهو محاسبي</td></tr>
+  <tr><td>الاقتصادي <span class="term">Economic Exposure</span></td><td>أثر تغير أسعار الصرف على القيمة الحالية للتدفقات المستقبلية والقدرة التنافسية</td></tr>
+</table>
+<p>أدوات التحوط: العقود الآجلة والمستقبلية، والخيارات، والتحوط بسوق النقد. ومن أدوات تمويل التجارة الدولية: <b>خطاب الاعتماد</b> <span class="term">Letter of Credit</span> (البنك يضمن الدفع للمصدّر عند تقديم المستندات)، و<b>القبول المصرفي</b> <span class="term">Banker's Acceptance</span>، و<b>التجارة المتكافئة</b> <span class="term">Countertrade</span>.</p>
+`,
+summary: `
+<div class="sum-grid">
+  <div class="sum-box"><h4>المخاطر والعائد</h4><ul><li>CV = الانحراف المعياري ÷ العائد، والأقل أفضل.</li><li>التنويع يزيل غير المنتظمة فقط.</li><li>CAPM: k = Rf + β(Rm − Rf).</li></ul></div>
+  <div class="sum-box"><h4>السندات والأسهم</h4><ul><li>سعر السند عكس الفائدة.</li><li>فائدة السوق أعلى من الكوبون: بيع بخصم.</li><li>الممتاز أولوية، والعادي تصويت ومخاطرة أعلى.</li></ul></div>
+  <div class="sum-box"><h4>التقييم والمشتقات</h4><ul><li>جوردن: P = D1 ÷ (k − g).</li><li>Futures موحدة في بورصة وتُسوّى يوميًا.</li><li>زيادة التقلب ترفع قيمة الخيار.</li></ul></div>
+  <div class="sum-box"><h4>تكلفة رأس المال</h4><ul><li>الدين بعد الضريبة: kd(1 − t).</li><li>WACC بأوزان سوقية.</li><li>الأسهم الجديدة أغلى بسبب تكاليف الإصدار.</li></ul></div>
+  <div class="sum-box"><h4>التوزيعات</h4><ul><li>المتبقي: المشاريع أولًا.</li><li>من يشتري في تاريخ Ex-dividend أو بعده لا يأخذ.</li><li>الضمان المؤكد: البنك يتحمل المخاطرة.</li></ul></div>
+  <div class="sum-box"><h4>رأس المال العامل</h4><ul><li>Lockbox يسرّع التحصيل.</li><li>ROP = الاستخدام اليومي × فترة التوريد + الأمان.</li><li>2/10 net 30 تكلفته ≈ 37.2%.</li></ul></div>
+  <div class="sum-box"><h4>إعادة الهيكلة</h4><ul><li>أفقي، رأسي، تكتلي.</li><li>Spin-off: توزيع أسهم التابعة على المساهمين.</li><li>الفصل 7 تصفية، والفصل 11 إعادة تنظيم.</li></ul></div>
+  <div class="sum-box"><h4>الدولي</h4><ul><li>تعرض المعاملات هو ما يُحوَّط عادةً.</li><li>PPP: التضخم الأعلى يخفض العملة.</li><li>خطاب الاعتماد يضمن الدفع للمصدّر.</li></ul></div>
+</div>`,
+cards: [
+  {f:'Coefficient of Variation', b:'الانحراف المعياري ÷ العائد المتوقع: المخاطرة لكل وحدة عائد'},
+  {f:'Systematic Risk', b:'مخاطرة السوق التي لا يزيلها التنويع، وتُقاس ببيتا'},
+  {f:'Unsystematic Risk', b:'مخاطرة خاصة بالشركة، ويزيلها التنويع'},
+  {f:'Beta = 1.5', b:'السهم أكثر تقلبًا من السوق بنسبة 50%'},
+  {f:'CAPM', b:'k = Rf + β × (Rm − Rf)'},
+  {f:'معدل السوق أكبر من الكوبون', b:'السند يُباع بخصم (أقل من القيمة الاسمية)'},
+  {f:'Callable Bond', b:'للشركة سداده مبكرًا، فيطلب المستثمر عائدًا أعلى'},
+  {f:'Convertible Bond', b:'يمكن تحويله إلى أسهم، فكوبونه أقل'},
+  {f:'Cumulative Preferred Stock', b:'التوزيعات المتأخرة تُدفع قبل أي توزيع للأسهم العادية'},
+  {f:'Gordon Growth Model', b:'P0 = D1 ÷ (k − g)'},
+  {f:'Futures vs Forward', b:'Futures موحدة ومتداولة في بورصة وتُسوّى يوميًا، وForward عقد خاص بين طرفين'},
+  {f:'Call Option Intrinsic Value', b:'سعر الأصل − سعر التنفيذ (إذا كان موجبًا)'},
+  {f:'After-tax Cost of Debt', b:'kd × (1 − t)'},
+  {f:'WACC', b:'المتوسط المرجّح لتكلفة مصادر التمويل بأوزانها السوقية'},
+  {f:'Residual Dividend Policy', b:'تموّل المشاريع المقبولة أولًا، ثم توزّع ما يتبقى'},
+  {f:'Ex-dividend Date', b:'من يشتري السهم في هذا التاريخ أو بعده لا يحصل على التوزيع'},
+  {f:'Firm Commitment Underwriting', b:'بنك الاستثمار يشتري كل الإصدار ويتحمل مخاطرة بيعه'},
+  {f:'Lockbox', b:'العملاء يرسلون المدفوعات إلى صندوق يديره البنك، فتقل فترة التحصيل'},
+  {f:'Reorder Point', b:'الاستخدام اليومي × فترة التوريد + مخزون الأمان'},
+  {f:'تكلفة التنازل عن خصم 2/10 net 30', b:'2/98 × 365/20 ≈ 37.2%'},
+  {f:'Compensating Balance', b:'رصيد يشترط البنك إبقاءه، فيرفع التكلفة الفعلية للقرض'},
+  {f:'Spin-off', b:'توزيع أسهم شركة تابعة على مساهمي الشركة الأم فتصبح مستقلة'},
+  {f:'Chapter 11', b:'إفلاس بإعادة تنظيم واستمرار الشركة، أما الفصل 7 فتصفية'},
+  {f:'Transaction Exposure', b:'مخاطر ذمم أو التزامات بعملة أجنبية ستُسوّى مستقبلًا'},
+  {f:'Letter of Credit', b:'ضمان من البنك بالدفع للمصدّر عند تقديم المستندات المطلوبة'}
+],
+map: {center:'تمويل الشركات', en:'Corporate Finance', branches:[
+  {t:'المخاطر والعائد', c:'#1e40af', items:['العائد المتوقع','الانحراف المعياري','CV','بيتا','CAPM']},
+  {t:'الأوراق المالية', c:'#0f766e', items:['السندات وأنواعها','الكوبون والعائد','الممتازة','العادية','الشروط التقييدية']},
+  {t:'التقييم والمشتقات', c:'#7c3aed', items:['سعر السند','جوردن','الخيارات','Forward و Futures','Swaps']},
+  {t:'تكلفة رأس المال', c:'#b45309', items:['الدين بعد الضريبة','الممتاز','CAPM و جوردن','WACC','التكلفة الحدية']},
+  {t:'رفع رأس المال', c:'#be123c', items:['IPO','بنوك الاستثمار','الطرح الخاص','سياسات التوزيع','إعادة الشراء']},
+  {t:'رأس المال العامل', c:'#0369a1', items:['النقد و Lockbox','الذمم','EOQ و ROP','الائتمان التجاري','الأوراق التجارية']},
+  {t:'الهيكلة والدولي', c:'#15803d', items:['أنواع الاندماج','Spin-off','الإفلاس','تعرض العملات','خطاب الاعتماد']}
+]},
+examples: [
+  {t:'العائد المتوقع والمخاطرة', tag:'Risk & Return',
+   q:`<p>سهم عائده 20% في الازدهار (احتمال 30%)، و10% في الوضع الطبيعي (50%)، و−5% في الركود (20%). احسب العائد المتوقع والانحراف المعياري ومعامل الاختلاف.</p>`,
+   s:`<p>العائد المتوقع = <span class="en">0.3×20 + 0.5×10 + 0.2×(−5) = 6 + 5 − 1 = 10%</span></p>
+      <p>التباين = <span class="en">0.3×(20−10)² + 0.5×(10−10)² + 0.2×(−5−10)² = 30 + 0 + 45 = 75</span></p>
+      <p>الانحراف المعياري = <span class="en">√75 = 8.66%</span>، ومعامل الاختلاف = <span class="en">8.66 ÷ 10 = 0.87</span></p>`},
+  {t:'المتوسط المرجّح لتكلفة رأس المال', tag:'WACC',
+   q:`<p>الهيكل المستهدف: 40% دين بفائدة 8% قبل الضريبة، و10% أسهم ممتازة بتكلفة 9%، و50% أسهم عادية. العائد الخالي من المخاطر 4%، وعائد السوق 10%، وبيتا 1.3، والضريبة 25%.</p>`,
+   s:`<p>الدين بعد الضريبة = <span class="en">8% × (1 − 0.25) = 6%</span></p>
+      <p>الأسهم العادية (CAPM) = <span class="en">4% + 1.3 × (10% − 4%) = 11.8%</span></p>
+      <p>WACC = <span class="en">0.4×6% + 0.1×9% + 0.5×11.8% = 2.4% + 0.9% + 5.9% = 9.2%</span></p>`},
+  {t:'تسعير السند', tag:'Bond Valuation',
+   q:`<p>سند قيمته الاسمية 1,000$، وكوبونه 6% يُدفع سنويًا، ويستحق بعد 3 سنوات. معدل العائد في السوق 8%. كم سعره؟</p>`,
+   s:`<p>القيمة الحالية للكوبونات = <span class="en">60 × 2.5771 = $154.63</span></p>
+      <p>القيمة الحالية للقيمة الاسمية = <span class="en">1,000 × 0.7938 = $793.83</span></p>
+      <p>السعر = <b class="en">$948.46</b>. يُباع بخصم لأن معدل السوق (8%) أعلى من الكوبون (6%).</p>
+      <p class="muted">يمكنك التحقق بالحاسبة المالية في التطبيق: N=3، I/Y=8، PMT=60، FV=1000، ثم CPT PV.</p>`},
+  {t:'تقييم السهم بنموذج جوردن', tag:'DDM',
+   q:`<p>دفعت الشركة للتو توزيعات 2.00$ للسهم، والنمو المتوقع 5% سنويًا للأبد، والعائد المطلوب 12%. كم قيمة السهم؟</p>`,
+   s:`<p>D1 = <span class="en">2.00 × 1.05 = $2.10</span></p><p>P0 = <span class="en">2.10 ÷ (0.12 − 0.05) = $30</span></p>
+      <div class="callout trap"><b class="lbl">فخ</b><div>استخدام 2.00 مباشرة يعطي 28.57، وهو خطأ لأن النموذج يحتاج توزيعات السنة القادمة.</div></div>`},
+  {t:'تكلفة التنازل عن الخصم', tag:'Trade Credit',
+   q:`<p>مورد يعرض شروط 2/10 net 30، أي خصم 2% إذا دفعت خلال 10 أيام، وإلا فالمبلغ كاملًا خلال 30 يومًا. ما التكلفة السنوية لعدم أخذ الخصم؟ وهل تقترض من البنك بفائدة 12% لتأخذه؟</p>`,
+   s:`<p>التكلفة = <span class="en">(2 ÷ 98) × (365 ÷ 20) = 2.04% × 18.25 = 37.2%</span></p>
+      <p>نعم، الاقتراض بـ 12% لأخذ الخصم أرخص كثيرًا من التنازل عنه بتكلفة 37.2%.</p>`},
+  {t:'التكلفة الفعلية للقرض ونقطة إعادة الطلب', tag:'Short-term',
+   q:`<p>(1) قرض 100,000$ بفائدة 10%، ويشترط البنك رصيدًا معوِّضًا 20%. ما التكلفة الفعلية؟ (2) شركة تستخدم 100 وحدة يوميًا، وفترة التوريد 5 أيام، ومخزون الأمان 200 وحدة. ما نقطة إعادة الطلب؟</p>`,
+   s:`<p>(1) المبلغ المتاح فعلًا = 80,000$، والفائدة 10,000$. التكلفة الفعلية = <span class="en">10,000 ÷ 80,000 = 12.5%</span></p>
+      <p>(2) نقطة إعادة الطلب = <span class="en">100 × 5 + 200 = 700</span> وحدة</p>`}
+],
+practice: true,
+qs: [
+  {id:'h1',q:'The risk-free rate is 3%, the expected market return is 9%, and a stock\'s beta is 1.5. Using CAPM, what is the required return?',qAr:'العائد الخالي من المخاطر 3%، وعائد السوق المتوقع 9%، وبيتا السهم 1.5. باستخدام CAPM، كم العائد المطلوب؟',
+   o:['13.5%','12.0%','9.0%','16.5%'],a:1,
+   ex:'k = 3% + 1.5 × (9% − 3%) = 3% + 9% = 12%. الفخ: ضرب بيتا في 9% مباشرة يعطي 16.5%.'},
+  {id:'h2',q:'Which type of risk cannot be eliminated through diversification?',qAr:'أي نوع من المخاطر لا يمكن إزالته بالتنويع؟',
+   o:['Business-specific risk','Unsystematic risk','Systematic (market) risk','Default risk of one company'],a:2,
+   ex:'المخاطرة المنتظمة تصيب السوق كله (مثل الركود وأسعار الفائدة)، فلا يزيلها التنويع، وتُقاس ببيتا.'},
+  {id:'h3',q:'Investment A has an expected return of 12% and a standard deviation of 6%. Investment B has an expected return of 20% and a standard deviation of 12%. Based on the coefficient of variation:',qAr:'الاستثمار A عائده المتوقع 12% وانحرافه المعياري 6%، والاستثمار B عائده 20% وانحرافه 12%. بناءً على معامل الاختلاف:',
+   o:['A has less risk per unit of return','B has less risk per unit of return','Both have equal relative risk','B has less total risk'],a:0,
+   ex:'CV لـ A = 6 ÷ 12 = 0.5، ولـ B = 12 ÷ 20 = 0.6. إذن A أقل مخاطرة لكل وحدة عائد.'},
+  {id:'h4',q:'When the market interest rate is higher than a bond\'s coupon rate, the bond will sell at:',qAr:'عندما يكون معدل الفائدة في السوق أعلى من كوبون السند، يُباع السند:',
+   o:['Par value','A premium','A discount','Its maturity value plus interest'],a:2,
+   ex:'المستثمر يريد العائد الأعلى في السوق، فلا يشتري السند إلا بسعر أقل من قيمته الاسمية (بخصم).'},
+  {id:'h5',q:'A company\'s capital structure is 30% debt and 70% equity. The after-tax cost of debt is 6% and the cost of equity is 13%. What is the WACC?',qAr:'هيكل رأس مال شركة 30% دين و70% حقوق ملكية. تكلفة الدين بعد الضريبة 6%، وتكلفة حقوق الملكية 13%. كم WACC؟',
+   o:['9.5%','10.9%','11.2%','19.0%'],a:1,
+   ex:'WACC = 0.3 × 6% + 0.7 × 13% = 1.8% + 9.1% = 10.9%.'},
+  {id:'h6',q:'A company can borrow at 10% before taxes. Its tax rate is 30%. What is its after-tax cost of debt?',qAr:'شركة تقترض بفائدة 10% قبل الضريبة، ونسبة ضريبتها 30%. كم تكلفة الدين بعد الضريبة؟',
+   o:['3%','7%','10%','13%'],a:1,
+   ex:'kd × (1 − t) = 10% × 0.7 = 7%.'},
+  {id:'h7',q:'A stock currently sells for $50. Next year\'s dividend is expected to be $3, and dividends are expected to grow at 4% per year indefinitely. What is the cost of equity?',qAr:'سعر السهم الحالي 50$، والتوزيعات المتوقعة للسنة القادمة 3$، والنمو المتوقع 4% سنويًا للأبد. كم تكلفة حقوق الملكية؟',
+   o:['6%','10%','7%','10.24%'],a:1,
+   ex:'ke = D1 ÷ P0 + g = 3 ÷ 50 + 4% = 6% + 4% = 10%. والتوزيعات معطاة للسنة القادمة فلا نضربها في (1 + g).'},
+  {id:'h8',q:'What is the approximate annual cost of not taking the discount offered on terms of 1/10, net 30 (365-day year)?',qAr:'ما التكلفة السنوية التقريبية لعدم أخذ الخصم في شروط 1/10 net 30 (سنة 365 يومًا)؟',
+   o:['1.0%','12.2%','18.4%','36.5%'],a:2,
+   ex:'(1 ÷ 99) × (365 ÷ 20) = 1.01% × 18.25 = 18.4%.'},
+  {id:'h9',q:'A bank loan carries a stated interest rate of 8% and requires a 20% compensating balance that the company would not otherwise hold. What is the effective interest rate?',qAr:'قرض بنكي بفائدة معلنة 8%، ويشترط رصيدًا معوِّضًا 20% لا تحتفظ به الشركة عادةً. كم معدل الفائدة الفعلي؟',
+   o:['8.0%','9.6%','10.0%','6.4%'],a:2,
+   ex:'التكلفة الفعلية = 8% ÷ (1 − 0.20) = 10%، لأن الشركة تدفع الفائدة على المبلغ كله لكنها تستخدم 80% فقط.'},
+  {id:'h10',q:'Daily usage of a material is 40 units, the lead time is 7 days, and safety stock is 100 units. What is the reorder point?',qAr:'الاستخدام اليومي لمادة 40 وحدة، وفترة التوريد 7 أيام، ومخزون الأمان 100 وحدة. ما نقطة إعادة الطلب؟',
+   o:['280 units','380 units','140 units','400 units'],a:1,
+   ex:'نقطة إعادة الطلب = 40 × 7 + 100 = 380 وحدة.'},
+  {id:'h11',q:'Under the residual dividend policy, a company pays dividends:',qAr:'وفق سياسة التوزيع المتبقي، متى تدفع الشركة توزيعات؟',
+   o:['At a constant amount every year','Equal to a fixed percentage of earnings','From earnings remaining after funding all acceptable investment projects','Only in the form of stock dividends'],a:2,
+   ex:'السياسة المتبقية تعطي الأولوية للاستثمار: تموّل المشاريع ذات NPV الموجب أولًا، ثم توزّع ما يتبقى.'},
+  {id:'h12',q:'An investor who purchases a stock on or after the ex-dividend date:',qAr:'المستثمر الذي يشتري السهم في تاريخ Ex-dividend أو بعده:',
+   o:['Receives the declared dividend','Does not receive the declared dividend','Receives a double dividend','Must pay the dividend to the seller'],a:1,
+   ex:'من يشتري في تاريخ Ex-dividend أو بعده لا يحصل على التوزيع المعلن، ولذلك ينخفض سعر السهم عادة بمقدار التوزيع في ذلك اليوم.'},
+  {id:'h13',q:'A company distributes the shares of one of its subsidiaries to its existing shareholders, creating a new independent company. This is a:',qAr:'شركة توزع أسهم إحدى شركاتها التابعة على مساهميها الحاليين، فتنشأ شركة مستقلة جديدة. هذا يسمى:',
+   o:['Spin-off','Equity carve-out','Leveraged buyout','Horizontal merger'],a:0,
+   ex:'في الـ Spin-off تُوزَّع الأسهم مجانًا على المساهمين. أما الـ Carve-out فبيع جزء من الأسهم للجمهور.'},
+  {id:'h14',q:'A U.S. company has a receivable of €500,000 due in 90 days. The risk that the euro will weaken before collection is called:',qAr:'شركة أمريكية لها ذمة مدينة بمبلغ 500,000 يورو تُستحق بعد 90 يومًا. ما اسم خطر انخفاض اليورو قبل التحصيل؟',
+   o:['Translation exposure','Transaction exposure','Economic exposure','Interest rate risk'],a:1,
+   ex:'تعرض المعاملات ينشأ من ذمم أو التزامات بعملة أجنبية ستُسوّى مستقبلًا، ويمكن تحوطه ببيع اليورو آجلًا.'},
+  {id:'h15',q:'Compared with forward contracts, futures contracts are:',qAr:'مقارنة بالعقود الآجلة (Forward)، العقود المستقبلية (Futures):',
+   o:['Customized and traded privately','Standardized, exchange-traded, and marked to market daily','Free of any margin requirements','Always settled by physical delivery'],a:1,
+   ex:'العقود المستقبلية موحدة ومتداولة في بورصة، وتُسوّى أرباحها وخسائرها يوميًا، فمخاطر عدم الوفاء فيها أقل.'},
+  {id:'h16',q:'A call option has a strike price of $50 and the underlying stock is trading at $55. What is the option\'s intrinsic value?',qAr:'خيار شراء سعر تنفيذه 50$، والسهم يتداول بـ 55$. كم القيمة الذاتية للخيار؟',
+   o:['$0','$5','$50','$55'],a:1,
+   ex:'القيمة الذاتية لخيار الشراء = سعر السهم − سعر التنفيذ = 55 − 50 = 5$. وسعر الخيار في السوق عادة أعلى منها بسبب القيمة الزمنية.'}
+]
+};
+LOS['2B'] = [
+  'حساب العائد المتوقع والانحراف المعياري ومعامل الاختلاف.',
+  'التمييز بين المخاطرة المنتظمة وغير المنتظمة وأثر التنويع.',
+  'تطبيق نموذج CAPM وتفسير بيتا.',
+  'شرح أنواع السندات وخصائصها والعلاقة بين سعرها وأسعار الفائدة.',
+  'شرح خصائص الأسهم الممتازة والعادية.',
+  'تقييم السندات والأسهم بنماذج القيمة الحالية والنمو الثابت.',
+  'شرح الخيارات والعقود الآجلة والمستقبلية والمبادلات واستخدامها في التحوط.',
+  'حساب تكلفة كل مصدر تمويل والمتوسط المرجّح لتكلفة رأس المال.',
+  'شرح طرق رفع رأس المال ودور بنوك الاستثمار.',
+  'المقارنة بين سياسات التوزيع وفهم تواريخ التوزيعات.',
+  'تطبيق أساليب إدارة النقد والذمم والمخزون.',
+  'حساب التكلفة الفعلية لمصادر التمويل قصير الأجل.',
+  'شرح أنواع الاندماج وإعادة الهيكلة ووسائل الدفاع ضد الاستحواذ.',
+  'شرح أسعار الصرف وأنواع التعرض لمخاطر العملات وأدوات تمويل التجارة الدولية.'
+];
+
 /*__MORE_CONTENT__*/
 
 /* =========================================================
