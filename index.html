@@ -3706,6 +3706,67 @@ const BANK = [
 
 /* الحالات العملية (CBQ) */
 const CASES = [
+  {id:'c3',part:1,t:'1C',title:'Delta Components — Standard Cost Variances',
+   exhibits:[
+     {title:'Exhibit 1: Standard Cost Card (per unit)',html:`
+       <table>
+         <tr><th>Input</th><th>Standard</th></tr>
+         <tr><td>Direct materials: 4 lbs @ $3.00</td><td>$12.00</td></tr>
+         <tr><td>Direct labor: 1.5 hrs @ $20.00</td><td>$30.00</td></tr>
+         <tr><td>Variable overhead: 1.5 DLH @ $8.00</td><td>$12.00</td></tr>
+       </table>`},
+     {title:'Exhibit 2: Actual Results for March',html:`
+       <table>
+         <tr><th>Item</th><th>Actual</th></tr>
+         <tr><td>Units produced</td><td>2,000</td></tr>
+         <tr><td>Materials purchased and used</td><td>8,400 lbs for $24,360</td></tr>
+         <tr><td>Direct labor</td><td>2,900 hrs costing $59,450</td></tr>
+         <tr><td>Variable overhead incurred</td><td>$24,000</td></tr>
+       </table>
+       <p>The purchasing manager switched to a new, lower-cost supplier at the start of March.</p>`}
+   ],
+   qs:[
+     {type:'num',q:'What is the amount of the direct materials price variance? (enter the amount in $)',a:840,tol:0.5,
+      ex:'السعر الفعلي = 24,360 ÷ 8,400 = 2.90$. الانحراف = (2.90 − 3.00) × 8,400 = 840$ مواتٍ.'},
+     {type:'mcq',q:'Which combination correctly states the direct materials quantity variance and the direct labor efficiency variance?',
+      o:['Materials quantity $1,200 U; labor efficiency $2,000 F','Materials quantity $1,200 F; labor efficiency $2,000 U','Materials quantity $1,160 U; labor efficiency $2,050 F','Materials quantity $840 F; labor efficiency $1,450 U'],a:0,
+      ex:'الكمية المسموحة = 2,000 × 4 = 8,000 رطل: (8,400 − 8,000) × 3 = 1,200$ غير مواتٍ. الساعات المسموحة = 3,000: (2,900 − 3,000) × 20 = 2,000$ مواتٍ.'},
+     {type:'num',q:'What is the amount of the variable overhead spending variance? (enter the amount in $)',a:800,tol:0.5,
+      ex:'24,000 − (2,900 × 8) = 24,000 − 23,200 = 800$ غير مواتٍ.'},
+     {type:'mcq',q:'Based on the exhibits, what is the most likely explanation for the materials variances?',
+      o:['Workers were more efficient than expected','The lower-cost supplier\'s materials were of lower quality, increasing usage','The standard price was set too high','Production volume was lower than budgeted'],a:1,
+      ex:'انحراف سعر مواتٍ مع انحراف كمية غير مواتٍ، بعد تغيير المورد إلى مورد أرخص، يشير غالبًا إلى مواد أقل جودة سببت هدرًا أكبر.'}
+   ]},
+  {id:'c4',part:2,t:'2E',title:'Orion Logistics — Fleet Replacement Project',
+   exhibits:[
+     {title:'Exhibit 1: Project Data',html:`
+       <table>
+         <tr><th>Item</th><th>Amount</th></tr>
+         <tr><td>Cost of new delivery fleet</td><td>$300,000</td></tr>
+         <tr><td>Increase in net working capital (Year 0, recovered in Year 4)</td><td>$20,000</td></tr>
+         <tr><td>Useful life / depreciation</td><td>4 years, straight-line to $0</td></tr>
+         <tr><td>Annual increase in revenue</td><td>$180,000</td></tr>
+         <tr><td>Annual increase in cash operating expenses</td><td>$70,000</td></tr>
+         <tr><td>Expected salvage value at end of Year 4</td><td>$40,000</td></tr>
+         <tr><td>Income tax rate</td><td>25%</td></tr>
+         <tr><td>Weighted average cost of capital</td><td>10%</td></tr>
+       </table>`},
+     {title:'Exhibit 2: Financing Memo',html:`
+       <p>The fleet will be financed with a bank loan at 7% interest. The CFO asks the analyst to evaluate the project using the company's WACC. Annual interest on the loan will be approximately $21,000.</p>`}
+   ],
+   qs:[
+     {type:'num',q:'What is the annual after-tax operating cash flow for Years 1–4? (in $)',a:101250,tol:1,
+      ex:'الإهلاك = 75,000. التدفق = (180,000 − 70,000) × 0.75 + 75,000 × 0.25 = 82,500 + 18,750 = 101,250$.'},
+     {type:'num',q:'What is the total initial investment at Year 0? (in $)',a:320000,tol:1,
+      ex:'300,000 + 20,000 رأس المال العامل = 320,000$.'},
+     {type:'num',q:'In addition to the Year 4 operating cash flow, what is the terminal cash flow at the end of Year 4? (in $)',a:50000,tol:1,
+      ex:'البيع بعد الضريبة = 40,000 × (1 − 0.25) = 30,000 (القيمة الدفترية صفر)، + استرداد رأس المال العامل 20,000 = 50,000$.'},
+     {type:'num',q:'What is the project\'s net present value at the 10% WACC? (round to the nearest $100)',a:35100,tol:150,
+      ex:'101,250 × 3.1699 = 320,949، و50,000 × 0.6830 = 34,151. NPV = 355,100 − 320,000 ≈ 35,100$.'},
+     {type:'mcq',q:'How should the $21,000 annual interest in Exhibit 2 be treated, and what is the decision?',
+      o:['Deduct it from operating cash flows; reject the project','Exclude it because financing costs are reflected in the discount rate; accept the project','Add it to the initial investment; accept the project','Deduct it after tax; the project is marginal'],a:1,
+      ex:'الفوائد لا تُطرح من التدفقات لأن WACC يتضمن تكلفة التمويل. وNPV موجبة، فنقبل المشروع.'}
+   ]},
   {id:'c2',part:1,t:'1A',title:'Atlas Trading — Inventory and Operating Cash Flow',
    exhibits:[
      {title:'Exhibit 1: Inventory Records (Periodic System)',html:`
@@ -3770,6 +3831,20 @@ const CASES = [
 
 /* أسئلة المواضيع المعرّفة داخل CONTENT تُضاف إلى البنك */
 Object.keys(CONTENT).forEach(k => (CONTENT[k].qs || []).forEach(q => BANK.push(Object.assign({t:k}, q))));
+
+/* ترتيب الخيارات بشكل ثابت لكل سؤال (حسب رقمه) حتى لا تتركز الإجابات الصحيحة في حرف واحد */
+(function(){
+  const seed = str => { let h = 2166136261; for(const c of str){ h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+  BANK.forEach(q => {
+    let r = seed(q.id);
+    const rnd = () => { r = (Math.imul(r, 1664525) + 1013904223) >>> 0; return r / 4294967296; };
+    const idx = q.o.map((_,i) => i);
+    for(let i = idx.length - 1; i > 0; i--){ const j = Math.floor(rnd() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    const correct = q.o[q.a];
+    q.o = idx.map(i => q.o[i]);
+    q.a = q.o.indexOf(correct);
+  });
+})();
 
 /* =========================================================
    3) ورقة القوانين
@@ -3857,7 +3932,7 @@ const FORMULAS = [
    4) الحفظ
    ========================================================= */
 const KEY = 'cma_ar_v1';
-let S = {done:{}, dark:false, examDate:'', los:{}, mistakes:[], history:[], cards:{}};
+let S = {done:{}, dark:false, examDate:'', los:{}, mistakes:[], history:[], cards:{}, stats:{}, plan:null, day:{}};
 function load(){ try{ const d = JSON.parse(localStorage.getItem(KEY)); if(d) S = Object.assign(S,d); }catch(e){} }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 load();
@@ -3891,7 +3966,7 @@ window.addEventListener('hashchange', render);
 
 function buildNav(){
   const main = [['home','home','الرئيسية'],['part/1','book','الجزء الأول'],['part/2','layers','الجزء الثاني'],['exam','target','الامتحان']];
-  const side = [['calc','calc','الحاسبة المالية'],['formulas','sigma','ورقة القوانين'],['mistakes','xcircle','أخطائي'],['guide','file','دليل المتقدّم']];
+  const side = [['review','repeat','مراجعة البطاقات'],['ready','gauge','مؤشر الجاهزية'],['plan','calendar','خطة الدراسة'],['calc','calc','الحاسبة المالية'],['formulas','sigma','ورقة القوانين'],['mistakes','xcircle','أخطائي'],['day','checklist','يوم الامتحان'],['guide','file','دليل المتقدّم']];
   document.getElementById('nav').innerHTML =
     `<div class="cap side-only">LEARN</div>` +
     main.map(([r,i,t]) => `<button data-r="${r}" onclick="go('${r}')">${ic(i,'lg')}<span>${t}</span></button>`).join('') +
@@ -3937,6 +4012,10 @@ function render(){
   else if(page === 'mistakes') viewMistakes();
   else if(page === 'guide')    viewGuide();
   else if(page === 'settings') viewSettings();
+  else if(page === 'review')   viewReview();
+  else if(page === 'plan')     viewPlan();
+  else if(page === 'ready')    viewReady();
+  else if(page === 'day')      viewDay();
   else if(page === 'soon')     viewSoon(arg);
   else                         viewHome();
   app.classList.remove('fade'); void app.offsetWidth; app.classList.add('fade');
@@ -3954,10 +4033,10 @@ function viewHome(){
     ['calc','calc','الحاسبة المالية','TVM • NPV • IRR'],
     ['formulas','sigma','ورقة القوانين','+45 قانونًا'],
     ['mistakes','xcircle','أخطائي', S.mistakes.length + ' سؤالًا'],
-    ['soon/review','repeat','مراجعة البطاقات','تكرار متباعد'],
-    ['soon/plan','calendar','خطة الدراسة','حسب موعدك'],
-    ['soon/stats','gauge','مؤشر الجاهزية','فرصة النجاح'],
-    ['soon/day','checklist','يوم الامتحان','قائمة تحقق'],
+    ['review','repeat','مراجعة البطاقات','كل المنهج'],
+    ['plan','calendar','خطة الدراسة','حسب موعدك'],
+    ['ready','gauge','مؤشر الجاهزية','أين تقف الآن'],
+    ['day','checklist','يوم الامتحان','قائمة تحقق'],
     ['guide','file','دليل المتقدّم','الشروط والتسجيل']
   ];
   app.innerHTML = `
@@ -4185,6 +4264,7 @@ function drawPractice(){
 function prPick(k){
   const q = PR.qs[PR.i];
   PR.ans[q.id] = k;
+  recordStat(q.t, k === q.a);
   const mi = S.mistakes.indexOf(q.id);
   if(k === q.a){ if(mi > -1) S.mistakes.splice(mi,1); }
   else if(mi === -1) S.mistakes.push(q.id);
@@ -4449,6 +4529,7 @@ function finalize(){
   const score = hasCases ? Math.round(500 * (0.75*m.pct + 0.25*(gate && EX.cbq ? EX.cbq.pct : 0))) : Math.round(500 * m.pct);
   EX.result = {score, pass:score >= 360, gate, hasCases};
   EX.qs.forEach(q => {
+    recordStat(q.t, EX.ans[q.id] === q.a);
     const i = S.mistakes.indexOf(q.id);
     if(EX.ans[q.id] === q.a){ if(i > -1) S.mistakes.splice(i,1); }
     else if(i === -1) S.mistakes.push(q.id);
@@ -4681,6 +4762,237 @@ function calcIRR(){
 }
 
 /* =========================================================
+   9.5) أدوات المذاكرة: مراجعة البطاقات، خطة الدراسة، الجاهزية، يوم الامتحان
+   ========================================================= */
+function recordStat(t, ok){
+  S.stats[t] = S.stats[t] || {c:0, n:0};
+  S.stats[t].n++; if(ok) S.stats[t].c++;
+}
+
+/* ----- مراجعة البطاقات الشاملة ----- */
+let RV = null;
+function viewReview(){
+  setTitle('مراجعة البطاقات', true); setNav('review');
+  if(!RV) RV = {part:'all', onlyNew:true, order:null, i:0, flip:false};
+  buildReview();
+  drawReview();
+}
+function buildReview(){
+  const ts = TOPICS.filter(t => RV.part === 'all' || String(t.part) === RV.part);
+  let list = [];
+  ts.forEach(t => (CONTENT[t.id] && CONTENT[t.id].cards || []).forEach((c,i) => list.push({t:t.id, i})));
+  if(RV.onlyNew) list = list.filter(x => !(S.cards[x.t] || {})[x.i]);
+  RV.list = shuffle(list); RV.i = 0; RV.flip = false;
+}
+function drawReview(){
+  const total = TOPICS.reduce((a,t) => a + ((CONTENT[t.id] && CONTENT[t.id].cards) || []).length, 0);
+  const known = TOPICS.reduce((a,t) => a + Object.keys(S.cards[t.id] || {}).length, 0);
+  const top = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <div><b>كل بطاقات المنهج</b><div class="muted">حفظت <span class="en">${known}</span> من <span class="en">${total}</span> بطاقة</div></div>
+        <span class="pill ok en">${total ? Math.round(known/total*100) : 0}%</span>
+      </div>
+      <div class="bar" style="margin-top:10px"><i style="width:${total ? known/total*100 : 0}%"></i></div>
+      <div class="divider"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <div class="seg-ctl">
+          ${[['all','الكل'],['1','الجزء الأول'],['2','الجزء الثاني']].map(([k,t]) => `<button class="${RV.part===k?'on':''}" onclick="RV.part='${k}';buildReview();drawReview()">${t}</button>`).join('')}
+        </div>
+        <div class="seg-ctl">
+          <button class="${RV.onlyNew?'on':''}" onclick="RV.onlyNew=true;buildReview();drawReview()">غير المحفوظة</button>
+          <button class="${!RV.onlyNew?'on':''}" onclick="RV.onlyNew=false;buildReview();drawReview()">كل البطاقات</button>
+        </div>
+      </div>
+    </div>`;
+  if(!RV.list.length || RV.i >= RV.list.length){
+    app.innerHTML = top + `<div class="card"><div class="empty"><div class="ib">${ic('check','lg')}</div>
+      <h3>${RV.list.length ? 'أنهيت هذه الجولة' : 'لا توجد بطاقات هنا'}</h3>
+      <p>${RV.list.length ? 'أحسنت! ابدأ جولة جديدة لتثبيت ما حفظته.' : 'حفظت كل البطاقات في هذا الاختيار.'}</p>
+      <button class="btn navy" style="margin-top:14px;max-width:260px" onclick="buildReview();drawReview()">${ic('repeat','sm')} جولة جديدة</button></div></div>`;
+    return;
+  }
+  const it = RV.list[RV.i], c = CONTENT[it.t].cards[it.i], t = topicOf(it.t);
+  app.innerHTML = top + `
+    <div class="fc ${RV.flip ? 'flip' : ''}" onclick="RV.flip=!RV.flip;this.classList.toggle('flip')">
+      <div class="fc-in">
+        <div class="fc-face"><span class="k" style="display:flex;gap:6px;align-items:center">${code(it.t)}<span class="muted">${t.ar}</span></span>
+          <b>${c.f}</b><span class="hint">اضغط لرؤية الإجابة • <span class="en">${RV.i+1}/${RV.list.length}</span></span></div>
+        <div class="fc-face fc-back"><b>${c.b}</b><span class="hint">اضغط للرجوع</span></div>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn ghost" onclick="rateReview(false)">${ic('repeat','sm')} راجعها لاحقًا</button>
+      <button class="btn ok" onclick="rateReview(true)">${ic('check','sm')} حفظتها</button>
+    </div>`;
+}
+function rateReview(ok){
+  const it = RV.list[RV.i];
+  S.cards[it.t] = S.cards[it.t] || {};
+  if(ok) S.cards[it.t][it.i] = 1;
+  else { delete S.cards[it.t][it.i]; RV.list.push(it); } /* تعود البطاقة في آخر الجولة */
+  save(); RV.i++; RV.flip = false; drawReview();
+}
+
+/* ----- مؤشر الجاهزية ----- */
+function topicReadiness(id){
+  const st = S.stats[id], study = topicProgress(id) / 100;
+  const los = LOS[id] || [], losDone = los.filter((_,i) => (S.los[id] || {})[i]).length;
+  const losP = los.length ? losDone / los.length : 0;
+  const prep = (study + losP) / 2;
+  const acc = st && st.n ? st.c / st.n : null;
+  const score = acc === null ? prep * 0.3 : 0.7 * acc + 0.3 * prep;
+  return {acc, prep, score, n: st ? st.n : 0};
+}
+function partReadiness(p){
+  const ts = TOPICS.filter(t => t.part === p);
+  const w = ts.reduce((a,t) => a + t.weight, 0);
+  return ts.reduce((a,t) => a + topicReadiness(t.id).score * t.weight, 0) / w;
+}
+function viewReady(){
+  setTitle('مؤشر الجاهزية', true); setNav('ready');
+  const parts = [1,2].map(p => {
+    const r = partReadiness(p), pct = Math.round(r*100);
+    const ts = TOPICS.filter(t => t.part === p).map(t => ({t, r:topicReadiness(t.id)}));
+    const weak = ts.slice().sort((a,b) => (1 - b.r.score) * b.t.weight - (1 - a.r.score) * a.t.weight)[0];
+    const lvl = pct >= 75 ? ['جاهز للامتحان','ok'] : pct >= 60 ? ['قريب من الجاهزية','warn'] : ['تحتاج مزيدًا من التحضير','bad'];
+    return `
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+          <div class="score-ring" style="--p:${pct};--c:var(--${lvl[1] === 'warn' ? 'warn' : lvl[1]});width:120px;height:120px;margin:0">
+            <div style="width:98px;height:98px"><b style="font-size:26px">${pct}%</b><span>الجاهزية</span></div></div>
+          <div style="flex:1;min-width:200px">
+            <div class="eyebrow">PART ${p}</div>
+            <h3 style="font-size:17px;margin:2px 0 6px">الجزء ${p === 1 ? 'الأول' : 'الثاني'}</h3>
+            <span class="pill ${lvl[1]}">${lvl[0]}</span>
+            <p class="muted" style="margin-top:8px;line-height:1.8">ابدأ بـ <b>${weak.t.ar}</b> (وزنه ${weak.t.weight}%)، فهو أكثر ما يرفع جاهزيتك الآن.</p>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <table class="tbl">
+          <tr><th>الموضوع</th><th>الدقة</th><th>التحضير</th><th>الجاهزية</th></tr>
+          ${ts.map(x => { const s = Math.round(x.r.score*100); return `<tr>
+            <td><span style="display:flex;align-items:center;gap:8px">${code(x.t.id)}<span>${x.t.ar}</span></span></td>
+            <td class="num">${x.r.acc === null ? '<span class="muted">—</span>' : Math.round(x.r.acc*100) + '%'}</td>
+            <td class="num">${Math.round(x.r.prep*100)}%</td>
+            <td><span class="pill ${s >= 75 ? 'ok' : s >= 60 ? 'warn' : 'bad'} num">${s}%</span></td></tr>`; }).join('')}
+        </table>
+      </div>`;
+  }).join('');
+  app.innerHTML = `
+    <div class="card">
+      <p style="line-height:1.9;font-size:14px">يحسب المؤشر جاهزيتك لكل جزء من: <b>دقة إجاباتك</b> في التدريب والامتحانات (70%)، و<b>تقدّمك في الدراسة</b> وأهداف التعلم (30%)، مع ترجيح كل موضوع بوزنه في الامتحان.</p>
+      <div class="note" style="margin-top:10px">${ic('info','sm')}<span>المؤشر تقديري ليرشدك في المذاكرة، وليس توقعًا رسميًا لنتيجتك. وكلما حللت أسئلة أكثر صار أدق.</span></div>
+    </div>${parts}`;
+}
+
+/* ----- خطة الدراسة ----- */
+function viewPlan(){
+  setTitle('خطة الدراسة', true); setNav('plan');
+  S.plan = S.plan || {part:1, hours:2};
+  const P = S.plan, dl = daysLeft();
+  let body = '';
+  if(dl === null || dl < 1){
+    body = `<div class="card"><div class="empty"><div class="ib">${ic('calendar','lg')}</div><h3>حدّد موعد امتحانك</h3>
+      <p>اختر تاريخ الامتحان من الأعلى لتظهر خطتك.</p></div></div>`;
+  } else {
+    const review = Math.max(7, Math.round(dl * 0.15));
+    const studyDays = Math.max(1, dl - review);
+    const need = 160, avail = studyDays * P.hours;
+    const use = Math.min(need, avail);
+    const ts = TOPICS.filter(t => t.part === P.part);
+    let d = new Date(new Date().toDateString());
+    const fmtD = x => x.toLocaleDateString('en-GB', {day:'2-digit', month:'short'});
+    const rows = ts.map(t => {
+      const hrs = Math.round(use * t.weight / 100);
+      const days = Math.max(1, Math.round(studyDays * t.weight / 100));
+      const from = new Date(d); d.setDate(d.getDate() + days); const to = new Date(d); to.setDate(to.getDate() - 1);
+      return `<tr><td><span style="display:flex;align-items:center;gap:8px">${code(t.id)}<span>${t.ar}</span></span></td>
+        <td class="num">${hrs}h</td><td class="num">${days}</td><td class="num" style="direction:ltr;text-align:right">${fmtD(from)} – ${fmtD(to)}</td>
+        <td><span class="pill ${topicProgress(t.id) === 100 ? 'ok' : ''} num">${topicProgress(t.id)}%</span></td></tr>`;
+    }).join('');
+    const exam = new Date(S.examDate);
+    const revFrom = new Date(exam); revFrom.setDate(revFrom.getDate() - review);
+    const warn = avail < need * 0.85;
+    body = `
+      <div class="card">
+        <div class="facts" style="margin-top:0">
+          <div class="fact"><b>${dl}</b><span>يومًا متبقيًا</span></div>
+          <div class="fact"><b>${Math.round(avail)}h</b><span>ساعات متاحة للدراسة</span></div>
+          <div class="fact"><b>${review}</b><span>يومًا للمراجعة</span></div>
+        </div>
+        ${warn ? `<div class="note" style="margin-top:12px">${ic('alert','sm')}<span>الوقت المتاح أقل من الموصى به (150 إلى 170 ساعة للجزء). زِد ساعاتك اليومية، أو فكّر في تأجيل الموعد.</span></div>` : ''}
+      </div>
+      <div class="h-sec"><h2>جدول المواضيع</h2><span class="eyebrow">SCHEDULE</span></div>
+      <div class="card" style="overflow-x:auto">
+        <table class="tbl"><tr><th>الموضوع</th><th>الساعات</th><th>الأيام</th><th>الفترة</th><th>تقدّمك</th></tr>${rows}
+        <tr><td><b>مراجعة شاملة وامتحانات تجريبية</b></td><td></td><td class="num">${review}</td>
+          <td class="num" style="direction:ltr;text-align:right">${fmtD(revFrom)} – ${fmtD(exam)}</td><td></td></tr></table>
+      </div>
+      <div class="card prose">
+        <div class="g-item"><h4>طريقة دراسة كل موضوع</h4><p>اقرأ الشرح المفصّل ← الأمثلة المحلولة ← التدريب ← البطاقات ← الملخص. وعلّم أهداف التعلم كلما أتقنتها.</p></div>
+        <div class="g-item"><h4>فترة المراجعة</h4><p>امتحانان كاملان على الأقل بالتوقيت الحقيقي، ومراجعة يومية لورقة القوانين وقائمة «أخطائي»، ومراجعة البطاقات غير المحفوظة.</p></div>
+      </div>`;
+  }
+  app.innerHTML = `
+    <div class="card">
+      <label class="lb" style="margin-top:0">الجزء الذي تدرسه</label>
+      <div class="seg-ctl">
+        <button class="${P.part===1?'on':''}" onclick="S.plan.part=1;save();viewPlan()">الجزء الأول</button>
+        <button class="${P.part===2?'on':''}" onclick="S.plan.part=2;save();viewPlan()">الجزء الثاني</button>
+      </div>
+      <div class="row" style="margin-top:4px">
+        <div><label class="lb">موعد الامتحان</label><input type="date" class="inp" style="width:100%" value="${S.examDate}" onchange="S.examDate=this.value;save();viewPlan()"></div>
+        <div><label class="lb">ساعات الدراسة يوميًا</label>
+          <select class="inp" onchange="S.plan.hours=+this.value;save();viewPlan()">${[1,1.5,2,3,4,5,6].map(h => `<option ${P.hours===h?'selected':''} value="${h}">${h}</option>`).join('')}</select></div>
+      </div>
+    </div>${body}`;
+}
+
+/* ----- يوم الامتحان ----- */
+const DAY = [
+  {h:'الأسبوع الأخير', items:[
+    'أكملتُ امتحانين كاملين على الأقل بالتوقيت الحقيقي (4 ساعات).',
+    'أراجع ورقة القوانين يوميًا.',
+    'راجعت قائمة «أخطائي» حتى أصبحت فارغة أو شبه فارغة.',
+    'تأكدت من موعدي وعنوان مركز Prometric وطريق الوصول إليه.',
+    'قرأت تعليمات IMA وPrometric الحالية، ومنها نوع الآلة الحاسبة المسموح بها.']},
+  {h:'الليلة السابقة', items:[
+    'جهّزت هوية رسمية سارية بصورة، والاسم فيها مطابق تمامًا لاسمي في التسجيل.',
+    'لن أدرس موضوعًا جديدًا الليلة، فقط مراجعة خفيفة للملخصات.',
+    'سأنام مبكرًا.']},
+  {h:'صباح الامتحان', items:[
+    'تناولت وجبة خفيفة، وأخذت ماء.',
+    'سأصل مبكرًا (يُطلب عادة الحضور قبل الموعد بنحو 30 دقيقة).',
+    'أعرف أن الهاتف والأغراض الشخصية تُترك في الخزانة خارج القاعة.']},
+  {h:'داخل القاعة', items:[
+    'أقرأ الجملة الأخيرة من السؤال أولًا لأعرف المطلوب، ثم أقرأ البيانات.',
+    'أشطب الخيارات الخاطئة وأعلّم السؤال الصعب وأنتقل، ولا أتوقف عنده.',
+    'لا أترك أي سؤال بلا إجابة.',
+    'في الحالات العملية: أقرأ الأسئلة قبل المرفقات، ثم أبحث في المرفقات عما أحتاجه.']},
+  {h:'إدارة الوقت', items:[
+    'معدلي 1.8 دقيقة للسؤال: عند الدقيقة 90 أكون قرب السؤال 50.',
+    'أترك آخر 10 دقائق من قسم الاختيار لمراجعة الأسئلة المعلَّمة.',
+    'أتذكر أنني أحتاج 50% في الاختيار من متعدد لأصل إلى الحالات العملية.']}
+];
+function viewDay(){
+  setTitle('يوم الامتحان', true); setNav('day');
+  S.day = S.day || {};
+  let k = 0;
+  const total = DAY.reduce((a,g) => a + g.items.length, 0);
+  const done = Object.keys(S.day).filter(x => S.day[x]).length;
+  app.innerHTML = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center"><b>قائمة التحقق</b><span class="pill ${done === total ? 'ok' : ''} en">${done}/${total}</span></div>
+      <div class="bar" style="margin-top:10px"><i style="width:${done/total*100}%"></i></div>
+    </div>
+    ${DAY.map(g => `<div class="h-sec"><h2>${g.h}</h2></div><div class="card">
+      ${g.items.map(it => { const i = k++; return `<div class="los ${S.day[i] ? 'on' : ''}" onclick="S.day[${i}]=!S.day[${i}];save();viewDay()">
+        <span class="cb">${S.day[i] ? ic('check') : ''}</span><p>${it}</p></div>`; }).join('')}</div>`).join('')}
+    <div class="note">${ic('info','sm')}<span>القواعد التفصيلية ليوم الامتحان (الهوية، الاستراحات، الآلة الحاسبة) تحددها IMA وPrometric وقد تتغير، فراجعها على موقعيهما قبل موعدك.</span></div>`;
+}
+
+/* =========================================================
    10) شاشات أخرى
    ========================================================= */
 function viewGuide(){
@@ -4727,7 +5039,7 @@ function viewSettings(){
   setTitle('المزيد', false); setNav('settings');
   app.innerHTML = `
     <div class="list lg-only" style="margin-bottom:14px">
-      ${[['calc','calc','الحاسبة المالية'],['formulas','sigma','ورقة القوانين'],['mistakes','xcircle','أخطائي'],['guide','file','دليل المتقدّم']]
+      ${[['review','repeat','مراجعة البطاقات'],['ready','gauge','مؤشر الجاهزية'],['plan','calendar','خطة الدراسة'],['calc','calc','الحاسبة المالية'],['formulas','sigma','ورقة القوانين'],['mistakes','xcircle','أخطائي'],['day','checklist','يوم الامتحان'],['guide','file','دليل المتقدّم']]
         .map(([r,i,t]) => `<div class="li" onclick="go('${r}')"><span class="tool" style="padding:0;border:none;box-shadow:none"><span class="ib" style="margin:0">${ic(i)}</span></span>
           <div class="info"><h3>${t}</h3></div><span class="chev">${ic('left')}</span></div>`).join('')}
     </div>
@@ -4747,7 +5059,7 @@ function viewSettings(){
         <a href="https://wa.me/962779221235" target="_blank">واتساب</a>
         <a href="https://instagram.com/dahshansoft" target="_blank">إنستغرام</a>
       </div>
-      <div class="muted en" style="margin-top:12px;font-size:12px">Version 1.3</div>
+      <div class="muted en" style="margin-top:12px;font-size:12px">Version 2.0</div>
     </div>`;
 }
 
@@ -4758,7 +5070,7 @@ function toggleDark(el){
 }
 function resetAll(){
   if(confirm('هل تريد مسح كل التقدّم والأخطاء ونتائج الامتحانات؟')){
-    S.done = {}; S.los = {}; S.mistakes = []; S.history = []; S.cards = {}; save(); toast('تم مسح التقدّم');
+    S.done = {}; S.los = {}; S.mistakes = []; S.history = []; S.cards = {}; S.stats = {}; S.day = {}; save(); toast('تم مسح التقدّم');
   }
 }
 
