@@ -1696,6 +1696,492 @@ LOS['1D'] = [
   'تصنيف تكاليف الجودة واستخدامها في تحسين العمليات.'
 ];
 
+/* ================= 1E: الرقابة الداخلية ================= */
+CONTENT['1E'] = {
+detailed: `
+<div class="toc">
+  <a href="javascript:void(0)" onclick="jump('e1')">1. الحوكمة والمخاطر</a>
+  <a href="javascript:void(0)" onclick="jump('e2')">2. إطار COSO</a>
+  <a href="javascript:void(0)" onclick="jump('e3')">3. أنواع الرقابة</a>
+  <a href="javascript:void(0)" onclick="jump('e4')">4. القوانين الأمريكية</a>
+  <a href="javascript:void(0)" onclick="jump('e5')">5. التدقيق الداخلي</a>
+  <a href="javascript:void(0)" onclick="jump('e6')">6. رقابة الأنظمة</a>
+  <a href="javascript:void(0)" onclick="jump('e7')">7. اختبار الرقابة</a>
+</div>
+<div class="callout tip">${ic('info','sm')}<div><b>عن هذا الموضوع:</b> وزنه 15% من الجزء الأول، وهو مفاهيمي أكثر منه حسابي. أسئلته غالبًا حالات قصيرة: "ما نوع هذه الرقابة؟" أو "أي مكوّن من COSO؟" أو "ما الضعف في هذا الإجراء؟".</div></div>
+
+<h3 id="e1">1. الحوكمة والمخاطر والالتزام <span class="term">Governance, Risk &amp; Compliance</span></h3>
+<p><b>حوكمة الشركات</b> هي النظام الذي تُدار به الشركة وتُراقَب، وتحدد العلاقة بين المساهمين ومجلس الإدارة والإدارة التنفيذية.</p>
+<ul>
+  <li><b>مجلس الإدارة</b> يضع التوجه الاستراتيجي ويراقب الإدارة، ويُفضَّل أن تكون أغلبيته مستقلين.</li>
+  <li><b>لجنة التدقيق</b> <span class="term">Audit Committee</span>: أعضاؤها مستقلون، وتشرف على التقارير المالية، وتعيّن المدقق الخارجي، ويرفع إليها التدقيق الداخلي تقاريره.</li>
+  <li><b>الرقابة الداخلية</b> عملية يشترك فيها الجميع، وتعطي <b>تأكيدًا معقولًا</b> <span class="term">Reasonable Assurance</span> وليس مطلقًا بتحقيق الأهداف.</li>
+</ul>
+
+<h3 id="e2">2. إطار COSO للرقابة الداخلية <span class="term">COSO Internal Control Framework (2013)</span></h3>
+<p>للرقابة الداخلية ثلاثة <b>أهداف</b>: العمليات <span class="term">Operations</span>، والتقارير <span class="term">Reporting</span>، والالتزام بالقوانين <span class="term">Compliance</span>. وتتكون من <b>خمسة مكونات</b> و<b>17 مبدأ</b>:</p>
+<table class="t">
+  <tr><th>المكوّن</th><th>المعنى</th><th>المبادئ</th></tr>
+  <tr><td>بيئة الرقابة <span class="term">Control Environment</span></td><td>الأساس لكل المكونات: النزاهة، القيم الأخلاقية، <b>نبرة الإدارة العليا</b> <span class="term">Tone at the Top</span>، استقلال المجلس، الهيكل التنظيمي، الكفاءة، المساءلة</td><td class="en">5</td></tr>
+  <tr><td>تقييم المخاطر <span class="term">Risk Assessment</span></td><td>تحديد المخاطر وتحليلها، بما فيها <b>مخاطر الاحتيال</b>، والتغيرات المهمة</td><td class="en">4</td></tr>
+  <tr><td>أنشطة الرقابة <span class="term">Control Activities</span></td><td>السياسات والإجراءات: التفويض، الفصل بين المهام، المطابقات، الرقابة على التكنولوجيا</td><td class="en">3</td></tr>
+  <tr><td>المعلومات والتواصل <span class="term">Information &amp; Communication</span></td><td>معلومات جيدة النوعية تصل داخليًا وخارجيًا</td><td class="en">3</td></tr>
+  <tr><td>المتابعة <span class="term">Monitoring</span></td><td>تقييمات مستمرة ومنفصلة، وإبلاغ القصور لمن يعالجه</td><td class="en">2</td></tr>
+</table>
+<div class="callout key"><b class="lbl">للحفظ</b><div>ترتيب المكونات: <b>بيئة ← مخاطر ← أنشطة ← معلومات ← متابعة</b>. وبيئة الرقابة هي الأهم، لأنها الأساس الذي تقوم عليه البقية.</div></div>
+<h4>حدود الرقابة الداخلية <span class="term">Limitations</span></h4>
+<ul>
+  <li><b>التواطؤ</b> <span class="term">Collusion</span> بين موظفين يُبطل الفصل بين المهام.</li>
+  <li><b>تجاوز الإدارة</b> <span class="term">Management Override</span> للضوابط.</li>
+  <li>الخطأ البشري وسوء التقدير.</li>
+  <li><b>التكلفة والعائد</b>: لا تُطبَّق رقابة تكلفتها أكبر من فائدتها.</li>
+</ul>
+
+<h3 id="e3">3. أنواع الرقابة وأنشطتها</h3>
+<table class="t">
+  <tr><th>النوع</th><th>الغرض</th><th>أمثلة</th></tr>
+  <tr><td>مانعة <span class="term">Preventive</span></td><td>تمنع الخطأ أو الاحتيال قبل حدوثه</td><td>الفصل بين المهام، كلمات المرور، التفويض المسبق، الأقفال</td></tr>
+  <tr><td>كاشفة <span class="term">Detective</span></td><td>تكتشف الخطأ بعد حدوثه</td><td>المطابقة البنكية، الجرد الفعلي، المراجعة اللاحقة، تقارير الاستثناءات</td></tr>
+  <tr><td>تصحيحية <span class="term">Corrective</span></td><td>تصلح الخطأ المكتشف</td><td>استعادة البيانات من النسخ الاحتياطية، تصحيح القيود</td></tr>
+</table>
+<p><b>الفصل بين المهام</b> <span class="term">Segregation of Duties</span>: لا يجمع شخص واحد بين <b>التفويض</b> و<b>التسجيل</b> و<b>حيازة الأصل</b>. والجمع بين اثنتين منها يسمح بالاختلاس ثم إخفائه.</p>
+<div class="callout trap"><b class="lbl">مثال شهير</b><div>موظف يستلم النقد من العملاء <b>ويسجل</b> حساباتهم: يستطيع سرقة دفعة عميل ثم تغطيتها بدفعة العميل التالي. هذا الاحتيال يسمى <span class="term">Lapping</span>.</div></div>
+<p>ومن أنشطة الرقابة أيضًا: <b>الرقابة المادية</b> على الأصول، و<b>التحقق المستقل</b> (مطابقات يقوم بها شخص آخر)، و<b>المستندات المرقّمة مسبقًا</b>، و<b>الإجازات الإلزامية وتدوير الموظفين</b> (تكشف الاحتيال المستمر).</p>
+<p><b>الضعف الجوهري</b> <span class="term">Material Weakness</span>: قصور في الرقابة يوجد معه <b>احتمال معقول</b> ألا يُمنع أو يُكتشف في الوقت المناسب خطأ <b>جوهري</b> في القوائم المالية. وهو أخطر من <b>القصور المهم</b> <span class="term">Significant Deficiency</span>.</p>
+
+<h3 id="e4">4. القوانين الأمريكية <span class="term">SOX &amp; FCPA</span></h3>
+<h4>قانون ساربينز أوكسلي <span class="term">Sarbanes-Oxley Act (2002)</span></h4>
+<table class="t">
+  <tr><th>القسم</th><th>المضمون</th></tr>
+  <tr><td class="en">Section 101</td><td>إنشاء مجلس الرقابة على محاسبة الشركات العامة <span class="term">PCAOB</span></td></tr>
+  <tr><td class="en">Section 201</td><td>منع المدقق الخارجي من تقديم خدمات معينة غير التدقيق لعميله (مثل مسك الدفاتر وتصميم الأنظمة المالية)</td></tr>
+  <tr><td class="en">Section 301</td><td>استقلال لجنة التدقيق ومسؤوليتها عن المدقق الخارجي</td></tr>
+  <tr><td class="en">Section 302</td><td>الرئيس التنفيذي والمدير المالي <b>يشهدان</b> على صحة التقارير الدورية وعلى فاعلية الضوابط</td></tr>
+  <tr><td class="en">Section 404</td><td><b>(a)</b> تقرير الإدارة عن فاعلية الرقابة الداخلية على التقارير المالية. <b>(b)</b> تصديق المدقق الخارجي عليه (للشركات الكبيرة)</td></tr>
+  <tr><td class="en">Section 806</td><td>حماية المبلّغين عن المخالفات <span class="term">Whistleblowers</span></td></tr>
+  <tr><td class="en">Section 906</td><td>عقوبات جنائية على الشهادة الكاذبة</td></tr>
+</table>
+<p>ويتبع المدقق في تقييم الرقابة <b>منهجًا من الأعلى إلى الأسفل قائمًا على المخاطر</b> <span class="term">Top-down, Risk-based Approach</span>: يبدأ بالقوائم والضوابط على مستوى الشركة، ثم ينزل إلى الحسابات المهمة.</p>
+<h4>قانون ممارسات الفساد الأجنبية <span class="term">FCPA (1977)</span></h4>
+<ul>
+  <li><b>أحكام مكافحة الرشوة:</b> يمنع دفع رشاوى لمسؤولين حكوميين أجانب للحصول على أعمال أو الاحتفاظ بها.</li>
+  <li><b>الأحكام المحاسبية:</b> يُلزم الشركات المسجلة لدى SEC بدفاتر وسجلات دقيقة، ونظام رقابة داخلية كافٍ.</li>
+  <li>يستثني <b>مدفوعات التسهيل</b> <span class="term">Facilitating Payments</span> الصغيرة لإنجاز إجراءات روتينية.</li>
+</ul>
+
+<h3 id="e5">5. التدقيق الداخلي <span class="term">Internal Auditing</span></h3>
+<p>نشاط <b>مستقل وموضوعي</b> يقدم خدمات تأكيد واستشارة لإضافة قيمة للمنظمة وتحسين عملياتها. ولضمان استقلاله يرفع تقاريره <b>وظيفيًا إلى لجنة التدقيق</b>، وإداريًا إلى الرئيس التنفيذي.</p>
+<table class="t">
+  <tr><th>النوع</th><th>يركز على</th></tr>
+  <tr><td>المالي <span class="term">Financial Audit</span></td><td>صحة المعلومات المالية</td></tr>
+  <tr><td>الالتزام <span class="term">Compliance Audit</span></td><td>الالتزام بالقوانين والسياسات والعقود</td></tr>
+  <tr><td>التشغيلي <span class="term">Operational Audit</span></td><td>الكفاءة والفاعلية في العمليات</td></tr>
+  <tr><td>تقنية المعلومات <span class="term">IT Audit</span></td><td>الأنظمة وأمن البيانات</td></tr>
+</table>
+
+<h3 id="e6">6. رقابة الأنظمة والأمن <span class="term">Systems Controls &amp; Security</span></h3>
+<h4>أ. الرقابة العامة <span class="term">General Controls</span></h4>
+<p>تخص بيئة تقنية المعلومات كلها: صلاحيات الدخول، والرقابة على تغيير البرامج <span class="term">Change Management</span>، والفصل بين مهام المبرمجين والمشغلين، والنسخ الاحتياطي، والأمن المادي لغرفة الخوادم.</p>
+<h4>ب. رقابة التطبيقات <span class="term">Application Controls</span></h4>
+<table class="t">
+  <tr><th>المرحلة</th><th>الضابط</th><th>ماذا يفعل؟</th></tr>
+  <tr><td rowspan="6">المدخلات <span class="term">Input</span></td><td>فحص الحقل <span class="term">Field Check</span></td><td>يتأكد من نوع البيانات (رقم لا حرف)</td></tr>
+  <tr><td>فحص الحد والمعقولية <span class="term">Limit / Reasonableness</span></td><td>يرفض القيم خارج حد معين (مثل أكثر من 60 ساعة عمل أسبوعيًا)</td></tr>
+  <tr><td>فحص الصلاحية <span class="term">Validity Check</span></td><td>يقارن القيمة بقائمة صحيحة (مثل رقم مورد موجود)</td></tr>
+  <tr><td>رقم التحقق <span class="term">Check Digit</span></td><td>رقم إضافي محسوب يكتشف أخطاء النسخ في الأرقام التعريفية</td></tr>
+  <tr><td>الاكتمال <span class="term">Completeness</span></td><td>يتأكد أن كل الحقول المطلوبة مملوءة</td></tr>
+  <tr><td>التسلسل <span class="term">Sequence Check</span></td><td>يكتشف المستندات المفقودة أو المكررة</td></tr>
+  <tr><td rowspan="2">المعالجة <span class="term">Processing</span></td><td>مجاميع الدفعة <span class="term">Batch Totals</span></td><td>مجموع مالي، أو عدد السجلات، أو <b>مجموع هاش</b> <span class="term">Hash Total</span> لحقل غير مالي (كأرقام الموظفين)</td></tr>
+  <tr><td>مطابقة التشغيل <span class="term">Run-to-run Totals</span></td><td>تتأكد أن المجاميع لم تتغير بين مراحل المعالجة</td></tr>
+  <tr><td>المخرجات <span class="term">Output</span></td><td>المطابقة وضبط التوزيع</td><td>مطابقة المخرجات مع المدخلات، وإرسال التقارير لمن يحق له فقط</td></tr>
+</table>
+<h4>ج. الأمن واستمرارية الأعمال</h4>
+<ul>
+  <li><b>الجدار الناري</b> <span class="term">Firewall</span> يتحكم في حركة الشبكة، و<b>التشفير</b> <span class="term">Encryption</span> يحمي البيانات، و<b>التحقق متعدد العوامل</b> <span class="term">MFA</span> يقوّي الدخول.</li>
+  <li><b>خطة استمرارية الأعمال</b> <span class="term">Business Continuity Plan</span> و<b>خطة التعافي من الكوارث</b> <span class="term">Disaster Recovery</span>:</li>
+</ul>
+<table class="t">
+  <tr><th>الموقع البديل</th><th>الجاهزية</th><th>التكلفة</th></tr>
+  <tr><td>الساخن <span class="term">Hot Site</span></td><td>مجهز بالكامل وجاهز خلال ساعات</td><td>الأعلى</td></tr>
+  <tr><td>الدافئ <span class="term">Warm Site</span></td><td>مجهز جزئيًا، يحتاج أيامًا</td><td>متوسطة</td></tr>
+  <tr><td>البارد <span class="term">Cold Site</span></td><td>مكان مجهز بالكهرباء والتكييف فقط، يحتاج أسابيع</td><td>الأقل</td></tr>
+</table>
+
+<h3 id="e7">7. اختبار الرقابة الداخلية <span class="term">Testing Internal Controls</span></h3>
+<p>نختبر أمرين: هل <b>تصميم</b> الضابط سليم <span class="term">Design Effectiveness</span>؟ وهل <b>يعمل فعلًا</b> كما صُمم <span class="term">Operating Effectiveness</span>؟</p>
+<table class="t">
+  <tr><th>الأسلوب</th><th>المعنى</th><th>قوة الدليل</th></tr>
+  <tr><td>الاستفسار <span class="term">Inquiry</span></td><td>سؤال الموظفين</td><td>الأضعف، ولا يكفي وحده</td></tr>
+  <tr><td>الملاحظة <span class="term">Observation</span></td><td>مشاهدة تنفيذ الضابط</td><td>متوسطة، ولحظة المشاهدة فقط</td></tr>
+  <tr><td>الفحص <span class="term">Inspection</span></td><td>فحص المستندات والتوقيعات والسجلات</td><td>جيدة</td></tr>
+  <tr><td>إعادة الأداء <span class="term">Reperformance</span></td><td>ينفذ المدقق الضابط بنفسه</td><td>الأقوى</td></tr>
+</table>
+<p>و<b>جولة التتبع</b> <span class="term">Walkthrough</span>: تتبع معاملة واحدة من بدايتها إلى نهايتها في النظام، لفهم العملية والتأكد من التصميم.</p>
+`,
+summary: `
+<div class="sum-grid">
+  <div class="sum-box"><h4>الحوكمة</h4><ul><li>لجنة التدقيق مستقلة وتشرف على التقارير.</li><li>الرقابة تعطي تأكيدًا معقولًا لا مطلقًا.</li><li>الأهداف: عمليات، تقارير، التزام.</li></ul></div>
+  <div class="sum-box"><h4>COSO</h4><ul><li>5 مكونات و17 مبدأ.</li><li>بيئة ← مخاطر ← أنشطة ← معلومات ← متابعة.</li><li>نبرة الإدارة العليا ضمن بيئة الرقابة.</li></ul></div>
+  <div class="sum-box"><h4>الحدود</h4><ul><li>التواطؤ.</li><li>تجاوز الإدارة.</li><li>الخطأ البشري، والتكلفة مقابل العائد.</li></ul></div>
+  <div class="sum-box"><h4>أنواع الرقابة</h4><ul><li>مانعة، كاشفة، تصحيحية.</li><li>فصل التفويض والتسجيل والحيازة.</li><li>المطابقة البنكية رقابة كاشفة.</li></ul></div>
+  <div class="sum-box"><h4>SOX و FCPA</h4><ul><li>302: شهادة الرئيس التنفيذي والمدير المالي.</li><li>404: تقرير الإدارة عن الرقابة وتصديق المدقق.</li><li>FCPA: منع رشوة المسؤولين الأجانب + دفاتر دقيقة.</li></ul></div>
+  <div class="sum-box"><h4>رقابة الأنظمة</h4><ul><li>عامة لبيئة التقنية، وتطبيقات لكل برنامج.</li><li>مدخلات: الحقل، الحد، الصلاحية، رقم التحقق.</li><li>مجموع الهاش لحقل غير مالي.</li></ul></div>
+  <div class="sum-box"><h4>الاستمرارية</h4><ul><li>الموقع الساخن جاهز فورًا وأغلى.</li><li>الدافئ جزئي، والبارد مكان فقط.</li><li>التشفير والجدار الناري وMFA.</li></ul></div>
+  <div class="sum-box"><h4>الاختبار</h4><ul><li>التصميم والتشغيل.</li><li>استفسار ← ملاحظة ← فحص ← إعادة أداء (الأقوى).</li><li>جولة التتبع لمعاملة واحدة.</li></ul></div>
+</div>`,
+cards: [
+  {f:'أهداف الرقابة الداخلية في COSO', b:'العمليات، التقارير، الالتزام بالقوانين'},
+  {f:'مكونات COSO الخمسة', b:'بيئة الرقابة، تقييم المخاطر، أنشطة الرقابة، المعلومات والتواصل، المتابعة'},
+  {f:'عدد مبادئ COSO 2013', b:'17 مبدأ'},
+  {f:'Tone at the Top', b:'جزء من بيئة الرقابة: الموقف الأخلاقي الذي تُظهره الإدارة العليا'},
+  {f:'Reasonable Assurance', b:'الرقابة الداخلية تعطي تأكيدًا معقولًا وليس مطلقًا'},
+  {f:'حدود الرقابة الداخلية', b:'التواطؤ، تجاوز الإدارة، الخطأ البشري، التكلفة مقابل العائد'},
+  {f:'Preventive Control', b:'تمنع الخطأ قبل حدوثه: الفصل بين المهام، كلمات المرور، التفويض'},
+  {f:'Detective Control', b:'تكتشف الخطأ بعد حدوثه: المطابقة البنكية، الجرد الفعلي'},
+  {f:'الفصل بين المهام', b:'فصل التفويض عن التسجيل عن حيازة الأصل'},
+  {f:'Lapping', b:'سرقة دفعة عميل وتغطيتها بدفعة العميل التالي، وتحدث عند الجمع بين استلام النقد والتسجيل'},
+  {f:'Material Weakness', b:'قصور في الرقابة مع احتمال معقول ألا يُمنع أو يُكتشف خطأ جوهري في الوقت المناسب'},
+  {f:'SOX Section 302', b:'الرئيس التنفيذي والمدير المالي يشهدان على صحة التقارير وفاعلية الضوابط'},
+  {f:'SOX Section 404', b:'تقرير الإدارة عن الرقابة على التقارير المالية، وتصديق المدقق الخارجي عليه'},
+  {f:'PCAOB', b:'مجلس الرقابة على محاسبة الشركات العامة، أنشأه قانون SOX'},
+  {f:'FCPA', b:'يمنع رشوة المسؤولين الأجانب، ويُلزم بدفاتر دقيقة ورقابة داخلية كافية'},
+  {f:'استقلال التدقيق الداخلي', b:'يرفع تقاريره وظيفيًا إلى لجنة التدقيق'},
+  {f:'Operational Audit', b:'تدقيق يقيّم كفاءة العمليات وفاعليتها'},
+  {f:'General Controls', b:'ضوابط بيئة التقنية كلها: الدخول، تغيير البرامج، النسخ الاحتياطي'},
+  {f:'Limit Check', b:'يرفض القيم خارج حد معقول، مثل أكثر من 60 ساعة عمل أسبوعيًا'},
+  {f:'Check Digit', b:'رقم إضافي محسوب يكتشف أخطاء النسخ في الأرقام التعريفية'},
+  {f:'Hash Total', b:'مجموع حقل غير مالي (مثل أرقام الموظفين) للتأكد من اكتمال الدفعة وعدم تغييرها'},
+  {f:'Hot Site', b:'موقع بديل مجهز بالكامل وجاهز خلال ساعات، وهو الأغلى'},
+  {f:'Cold Site', b:'مكان مجهز بالكهرباء والتكييف فقط، ويحتاج أسابيع للتشغيل'},
+  {f:'Reperformance', b:'ينفذ المدقق الضابط بنفسه، وهو أقوى دليل على عمل الضابط'},
+  {f:'Walkthrough', b:'تتبع معاملة واحدة من بدايتها إلى نهايتها لفهم العملية والتأكد من التصميم'}
+],
+map: {center:'الرقابة الداخلية', en:'Internal Controls', branches:[
+  {t:'الحوكمة', c:'#1e40af', items:['مجلس الإدارة','لجنة التدقيق','التأكيد المعقول']},
+  {t:'COSO', c:'#0f766e', items:['بيئة الرقابة','تقييم المخاطر','أنشطة الرقابة','المعلومات والتواصل','المتابعة']},
+  {t:'أنواع الرقابة', c:'#7c3aed', items:['مانعة','كاشفة','تصحيحية','الفصل بين المهام','الضعف الجوهري']},
+  {t:'القوانين', c:'#b45309', items:['SOX 302','SOX 404','PCAOB','FCPA']},
+  {t:'التدقيق الداخلي', c:'#be123c', items:['الاستقلال','المالي','الالتزام','التشغيلي','تقنية المعلومات']},
+  {t:'رقابة الأنظمة', c:'#0369a1', items:['العامة','المدخلات','المعالجة','المخرجات','المواقع البديلة']},
+  {t:'الاختبار', c:'#15803d', items:['الاستفسار','الملاحظة','الفحص','إعادة الأداء','جولة التتبع']}
+]},
+examples: [
+  {t:'تصنيف الضوابط', tag:'Control Types',
+   q:`<p>صنّف كل ضابط إلى مانع أو كاشف أو تصحيحي: (1) يحتاج كل أمر شراء أكثر من 5,000$ إلى توقيع المدير المالي. (2) مطابقة كشف البنك شهريًا. (3) استعادة البيانات من النسخة الاحتياطية بعد عطل. (4) جرد فعلي للمخزون نهاية السنة. (5) كلمة مرور للدخول على نظام الرواتب.</p>`,
+   s:`<p>(1) مانع، (2) كاشف، (3) تصحيحي، (4) كاشف، (5) مانع.</p>`},
+  {t:'اكتشاف ضعف الفصل بين المهام', tag:'Segregation',
+   q:`<p>في شركة صغيرة، تستلم المحاسبة سارة الشيكات من العملاء، وتسجلها في حسابات العملاء، وتودعها في البنك، وتعد المطابقة البنكية. ما المشكلة؟ وما الحل؟</p>`,
+   s:`<p>سارة تجمع بين <b>الحيازة</b> (استلام الشيكات وإيداعها) و<b>التسجيل</b> و<b>المطابقة</b>. تستطيع الاختلاس وإخفاءه، مثلًا بأسلوب Lapping.</p>
+      <p><b>الحل:</b> يستلم شخص آخر الشيكات ويعد قائمة بها، وتسجل سارة من القائمة فقط، ويعد المطابقةَ البنكية شخص ثالث لا يتعامل مع النقد. وإن تعذّر ذلك لصغر الشركة، تُضاف <b>رقابة تعويضية</b> مثل مراجعة المالك للكشوف بنفسه.</p>`},
+  {t:'ضوابط المدخلات', tag:'Application Controls',
+   q:`<p>ما الضابط المناسب لكل حالة؟ (1) موظف كتب "AB" في خانة الكمية. (2) أُدخل رقم مورد غير موجود. (3) أُدخل 300 ساعة عمل لموظف في أسبوع. (4) قُلب رقمان في رقم حساب عميل. (5) فاتورة رقم 1045 مفقودة من التسلسل.</p>`,
+   s:`<p>(1) فحص الحقل، (2) فحص الصلاحية، (3) فحص الحد أو المعقولية، (4) رقم التحقق، (5) فحص التسلسل.</p>`},
+  {t:'مجموع الهاش', tag:'Hash Total',
+   q:`<p>دفعة رواتب فيها ثلاثة موظفين أرقامهم: 1001 و1002 و1005. كيف يُستخدم مجموع الهاش؟</p>`,
+   s:`<p>مجموع الهاش = <span class="en">1001 + 1002 + 1005 = 3008</span>. الرقم نفسه لا معنى مالي له، لكن إذا تغير بعد المعالجة (مثلًا 3010) فهذا يعني أن سجلًا أُضيف أو حُذف أو عُدّل.</p>`},
+  {t:'اختيار الموقع البديل', tag:'Disaster Recovery',
+   q:`<p>بنك لا يحتمل توقف أنظمته أكثر من بضع ساعات، ومتجر صغير يستطيع العمل يدويًا أسبوعين. ما الموقع البديل المناسب لكل منهما؟</p>`,
+   s:`<p>البنك: <b>موقع ساخن</b> رغم تكلفته العالية، لأن تكلفة التوقف أعلى بكثير. المتجر: <b>موقع بارد</b> أو دافئ يكفي ويوفر التكلفة. القرار دائمًا مقارنة بين تكلفة الموقع وتكلفة التوقف.</p>`}
+],
+practice: true,
+qs: [
+  {id:'e1',q:'"Tone at the top" is an element of which COSO internal control component?',qAr:'"نبرة الإدارة العليا" عنصر في أي مكوّن من مكونات الرقابة الداخلية في COSO؟',
+   o:['Risk assessment','Control environment','Control activities','Monitoring activities'],a:1,
+   ex:'بيئة الرقابة تشمل النزاهة والقيم الأخلاقية والموقف الذي تُظهره الإدارة العليا، وهي الأساس لبقية المكونات.'},
+  {id:'e2',q:'How many components and principles are in the 2013 COSO Internal Control—Integrated Framework?',qAr:'كم عدد المكونات والمبادئ في إطار COSO للرقابة الداخلية لعام 2013؟',
+   o:['4 components and 12 principles','5 components and 17 principles','5 components and 20 principles','8 components and 17 principles'],a:1,
+   ex:'خمسة مكونات و17 مبدأ. أما إطار إدارة المخاطر (ERM) فله مكونات ومبادئ مختلفة.'},
+  {id:'e3',q:'Section 404 of the Sarbanes-Oxley Act requires:',qAr:'ماذا يتطلب القسم 404 من قانون ساربينز أوكسلي؟',
+   o:['Management to assess and report on the effectiveness of internal control over financial reporting','The creation of the PCAOB','Protection for whistleblowers','A ban on all non-audit services'],a:0,
+   ex:'القسم 404 يُلزم الإدارة بتقييم الرقابة الداخلية على التقارير المالية والتقرير عنها، ويُلزم المدقق الخارجي للشركات الكبيرة بالتصديق على ذلك.'},
+  {id:'e4',q:'Under Section 302 of the Sarbanes-Oxley Act, who must certify the accuracy of periodic financial reports?',qAr:'وفق القسم 302 من قانون ساربينز أوكسلي، من يجب أن يشهد على صحة التقارير المالية الدورية؟',
+   o:['The external auditor','The audit committee chair','The CEO and CFO','The internal audit director'],a:2,
+   ex:'الرئيس التنفيذي والمدير المالي يشهدان شخصيًا على صحة التقارير وعلى مسؤوليتهما عن الضوابط.'},
+  {id:'e5',q:'The anti-bribery provisions of the Foreign Corrupt Practices Act prohibit:',qAr:'ماذا تمنع أحكام مكافحة الرشوة في قانون ممارسات الفساد الأجنبية؟',
+   o:['All payments to foreign businesses','Corrupt payments to foreign officials to obtain or retain business','Doing business in high-risk countries','Small facilitating payments for routine government actions'],a:1,
+   ex:'FCPA يمنع رشوة المسؤولين الحكوميين الأجانب للحصول على أعمال أو الاحتفاظ بها. ومدفوعات التسهيل الصغيرة مستثناة.'},
+  {id:'e6',q:'Which of the following is an example of a detective control?',qAr:'أي مما يلي مثال على رقابة كاشفة؟',
+   o:['Requiring passwords to access the system','Segregating cash custody from recordkeeping','Monthly bank reconciliation prepared by an independent employee','Pre-approval of purchase orders'],a:2,
+   ex:'المطابقة البنكية تكتشف الأخطاء بعد حدوثها. أما كلمات المرور والفصل بين المهام والموافقة المسبقة فضوابط مانعة.'},
+  {id:'e7',q:'Which limitation of internal control can defeat even well-designed segregation of duties?',qAr:'أي قيد على الرقابة الداخلية يستطيع إبطال حتى الفصل الجيد بين المهام؟',
+   o:['Collusion among employees','Use of prenumbered documents','Independent checks','Physical controls'],a:0,
+   ex:'التواطؤ: إذا اتفق موظفان مسؤولان عن مهام منفصلة، يستطيعان الالتفاف على الفصل بينهما.'},
+  {id:'e8',q:'The sum of employee identification numbers in a payroll batch, computed to verify that no records were lost or changed, is a:',qAr:'مجموع أرقام الموظفين في دفعة رواتب، يُحسب للتأكد من عدم فقدان سجلات أو تغييرها، يسمى:',
+   o:['Financial total','Record count','Hash total','Check digit'],a:2,
+   ex:'مجموع الهاش هو مجموع حقل غير مالي لا معنى له في ذاته، لكنه يكشف أي تغيير في الدفعة.'},
+  {id:'e9',q:'A payroll program rejects any entry showing more than 60 hours worked in one week. This is an example of a:',qAr:'برنامج رواتب يرفض أي إدخال يُظهر أكثر من 60 ساعة عمل في أسبوع. هذا مثال على:',
+   o:['Field check','Limit (reasonableness) check','Validity check','Sequence check'],a:1,
+   ex:'فحص الحد يرفض القيم التي تتجاوز حدًا معقولًا محددًا مسبقًا.'},
+  {id:'e10',q:'A fully equipped backup facility that can take over processing within hours is a:',qAr:'موقع احتياطي مجهز بالكامل يستطيع تولي المعالجة خلال ساعات يسمى:',
+   o:['Cold site','Warm site','Hot site','Mirror archive'],a:2,
+   ex:'الموقع الساخن مجهز بالكامل وجاهز فورًا تقريبًا، وهو الأغلى. البارد مكان فقط، والدافئ مجهز جزئيًا.'},
+  {id:'e11',q:'A deficiency in internal control such that there is a reasonable possibility that a material misstatement will not be prevented or detected on a timely basis is a:',qAr:'قصور في الرقابة الداخلية يوجد معه احتمال معقول ألا يُمنع أو يُكتشف خطأ جوهري في الوقت المناسب، يسمى:',
+   o:['Control deficiency','Significant deficiency','Material weakness','Compensating control'],a:2,
+   ex:'هذا هو تعريف الضعف الجوهري، وهو أخطر درجات القصور. والقصور المهم أقل خطورة منه لكنه يستحق انتباه لجنة التدقيق.'},
+  {id:'e12',q:'Which method of testing internal controls generally provides the strongest evidence that a control is operating effectively?',qAr:'أي أسلوب لاختبار الرقابة الداخلية يقدم عادةً أقوى دليل على أن الضابط يعمل بفاعلية؟',
+   o:['Inquiry','Observation','Reperformance','Reading the policy manual'],a:2,
+   ex:'في إعادة الأداء ينفذ المدقق الضابط بنفسه، فيحصل على دليل مباشر. والاستفسار هو الأضعف ولا يكفي وحده.'},
+  {id:'e13',q:'To preserve its independence, the internal audit function should report functionally to:',qAr:'لضمان استقلاله، يجب أن يرفع التدقيق الداخلي تقاريره وظيفيًا إلى:',
+   o:['The chief financial officer','The controller','The audit committee of the board','The external auditor'],a:2,
+   ex:'الارتباط الوظيفي بلجنة التدقيق يحمي التدقيق الداخلي من ضغوط الإدارة التي يدقق عليها.'},
+  {id:'e14',q:'An employee who receives customer payments and also posts them to customer accounts is in a position to commit:',qAr:'موظف يستلم دفعات العملاء ويسجلها أيضًا في حساباتهم يستطيع ارتكاب:',
+   o:['Lapping','Kiting','Phishing','Check digit errors'],a:0,
+   ex:'Lapping: يسرق دفعة عميل ثم يغطيها بدفعة العميل التالي، وهكذا. الحل فصل استلام النقد عن التسجيل.'}
+]
+};
+LOS['1E'] = [
+  'شرح دور مجلس الإدارة ولجنة التدقيق في حوكمة الشركات.',
+  'معرفة أهداف الرقابة الداخلية ومكونات إطار COSO الخمسة ومبادئه.',
+  'تحديد حدود الرقابة الداخلية: التواطؤ، وتجاوز الإدارة، والتكلفة مقابل العائد.',
+  'التمييز بين الضوابط المانعة والكاشفة والتصحيحية.',
+  'تقييم الفصل بين المهام واكتشاف المهام المتعارضة.',
+  'التمييز بين القصور المهم والضعف الجوهري.',
+  'معرفة أهم أقسام قانون ساربينز أوكسلي (302، 404، وغيرها) ومنهج التقييم من الأعلى إلى الأسفل.',
+  'شرح أحكام قانون ممارسات الفساد الأجنبية FCPA.',
+  'شرح دور التدقيق الداخلي واستقلاله وأنواع التدقيق.',
+  'التمييز بين الرقابة العامة ورقابة التطبيقات.',
+  'تحديد ضوابط المدخلات والمعالجة والمخرجات المناسبة لكل خطر.',
+  'شرح أمن الأنظمة وخطط استمرارية الأعمال والمواقع البديلة.',
+  'معرفة أساليب اختبار الرقابة الداخلية وقوة الدليل في كل منها.'
+];
+
+/* ================= 1F: التكنولوجيا وتحليل البيانات ================= */
+CONTENT['1F'] = {
+detailed: `
+<div class="toc">
+  <a href="javascript:void(0)" onclick="jump('f1')">1. نظم المعلومات</a>
+  <a href="javascript:void(0)" onclick="jump('f2')">2. حوكمة البيانات والأمن</a>
+  <a href="javascript:void(0)" onclick="jump('f3')">3. التحول التقني</a>
+  <a href="javascript:void(0)" onclick="jump('f4')">4. تحليل البيانات</a>
+  <a href="javascript:void(0)" onclick="jump('f5')">5. الأساليب الإحصائية</a>
+  <a href="javascript:void(0)" onclick="jump('f6')">6. عرض البيانات</a>
+</div>
+<div class="callout tip">${ic('info','sm')}<div><b>عن هذا الموضوع:</b> وزنه 15% من الجزء الأول، وهو أحدث المواضيع في المنهج. لا يطلب منك أن تكون مبرمجًا، بل أن تفهم <b>ما تفعله كل تقنية</b>، ومتى تُستخدم، وما مخاطرها، وكيف تقرأ نتائج التحليل.</div></div>
+
+<h3 id="f1">1. نظم المعلومات <span class="term">Information Systems</span></h3>
+<p><b>نظام المعلومات المحاسبي</b> <span class="term">AIS</span> يجمع البيانات ويعالجها ويحوّلها إلى معلومات مفيدة. ويتكون من دورات معاملات:</p>
+<table class="t">
+  <tr><th>الدورة</th><th>الأنشطة</th></tr>
+  <tr><td>الإيرادات <span class="term">Revenue Cycle</span></td><td>استلام الطلب، الشحن، الفوترة، التحصيل</td></tr>
+  <tr><td>المصروفات <span class="term">Expenditure Cycle</span></td><td>طلب الشراء، الاستلام، فاتورة المورد، الدفع</td></tr>
+  <tr><td>الإنتاج <span class="term">Production Cycle</span></td><td>تخطيط الإنتاج، صرف المواد، حساب التكلفة</td></tr>
+  <tr><td>الموارد البشرية والرواتب <span class="term">HR / Payroll</span></td><td>التعيين، تسجيل الوقت، صرف الرواتب</td></tr>
+  <tr><td>التمويل <span class="term">Financing Cycle</span></td><td>الاقتراض، إصدار الأسهم، سداد الديون</td></tr>
+</table>
+<ul>
+  <li><b>ERP</b>: نظام واحد متكامل بقاعدة بيانات مركزية لكل الأقسام. ميزته إزالة التكرار وتوحيد البيانات، وعيبه تكلفة وصعوبة التطبيق.</li>
+  <li><b>قاعدة البيانات التشغيلية</b> <span class="term">Database</span>: للمعاملات اليومية الحالية.</li>
+  <li><b>مستودع البيانات</b> <span class="term">Data Warehouse</span>: يجمع بيانات <b>تاريخية</b> من مصادر متعددة بشكل موحد <b>للتحليل</b> واتخاذ القرار، لا للمعاملات اليومية. وجزؤه المخصص لقسم واحد يسمى <span class="term">Data Mart</span>.</li>
+  <li><b>بحيرة البيانات</b> <span class="term">Data Lake</span>: تخزن البيانات الخام بكل أشكالها دون تنظيم مسبق.</li>
+  <li><b>إدارة الأداء المؤسسي</b> <span class="term">EPM</span>: برامج للتخطيط والموازنة والتقارير والتحليل.</li>
+</ul>
+
+<h3 id="f2">2. حوكمة البيانات والأمن السيبراني <span class="term">Data Governance &amp; Cybersecurity</span></h3>
+<p><b>حوكمة البيانات</b>: السياسات والمسؤوليات التي تضمن أن البيانات دقيقة وآمنة ومتاحة ومستخدمة بشكل صحيح.</p>
+<ul>
+  <li><b>COBIT</b>: إطار من منظمة <span class="term">ISACA</span> لحوكمة تقنية المعلومات وإدارتها في المنشأة، ويفصل بين <b>الحوكمة</b> (مجلس الإدارة يقيّم ويوجه ويراقب) و<b>الإدارة</b> (التخطيط والبناء والتشغيل والمتابعة).</li>
+  <li><b>دورة حياة البيانات</b> <span class="term">Data Life Cycle</span>: الإنشاء أو الالتقاط، التخزين والصيانة، الاستخدام والتحليل، النشر، الأرشفة، ثم الإتلاف.</li>
+  <li><b>إدارة السجلات</b> <span class="term">Records Management</span>: الاحتفاظ بالسجلات المدة التي يتطلبها القانون، ثم إتلافها بشكل آمن.</li>
+</ul>
+<table class="t">
+  <tr><th>التهديد</th><th>المعنى</th></tr>
+  <tr><td>البرمجيات الخبيثة <span class="term">Malware</span></td><td>فيروسات وديدان وأحصنة طروادة</td></tr>
+  <tr><td>برامج الفدية <span class="term">Ransomware</span></td><td>تشفّر بيانات الضحية وتطلب فدية لفكها</td></tr>
+  <tr><td>التصيّد <span class="term">Phishing</span></td><td>رسائل مزيفة تبدو موثوقة لسرقة كلمات المرور أو البيانات</td></tr>
+  <tr><td>الهندسة الاجتماعية <span class="term">Social Engineering</span></td><td>خداع الموظفين نفسيًا ليكشفوا معلومات</td></tr>
+  <tr><td>حجب الخدمة <span class="term">Denial of Service</span></td><td>إغراق الخادم بالطلبات حتى يتوقف</td></tr>
+</table>
+<div class="callout key"><b class="lbl">أهم دفاع</b><div>الموظف هو الحلقة الأضعف، لذلك <b>تدريب الموظفين على الوعي الأمني</b> من أهم الضوابط، مع التحقق متعدد العوامل والتشفير والنسخ الاحتياطي المعزول.</div></div>
+
+<h3 id="f3">3. التحول التقني في الإدارة المالية <span class="term">Technology-Enabled Finance Transformation</span></h3>
+<h4>دورة حياة تطوير الأنظمة <span class="term">SDLC</span></h4>
+<p>التخطيط ← <b>التحليل</b> (تحديد احتياجات المستخدمين) ← التصميم ← التطوير ← <b>الاختبار</b> ← التطبيق والتحويل ← الصيانة. وطرق التحويل: المباشر (الأخطر)، والمتوازي (الأكثر أمانًا والأغلى)، والتجريبي في موقع واحد، والمرحلي.</p>
+<table class="t">
+  <tr><th>التقنية</th><th>الفكرة</th><th>مثال في المحاسبة</th></tr>
+  <tr><td>أتمتة العمليات الروبوتية <span class="term">RPA</span></td><td>برنامج يقلد خطوات الإنسان في المهام <b>المتكررة القائمة على قواعد ثابتة</b> وبيانات منظمة. لا "يفكر"</td><td>إدخال الفواتير، المطابقات البنكية، نقل البيانات بين الأنظمة</td></tr>
+  <tr><td>الذكاء الاصطناعي <span class="term">AI</span></td><td>أنظمة تحاكي التفكير البشري وتتخذ قرارات</td><td>اكتشاف الاحتيال، المساعدات الذكية</td></tr>
+  <tr><td>تعلم الآلة <span class="term">Machine Learning</span></td><td>فرع من AI: النظام <b>يتعلم من البيانات</b> ويتحسن دون برمجة صريحة لكل قاعدة</td><td>التنبؤ بالمبيعات، تقييم مخاطر الائتمان</td></tr>
+  <tr><td>معالجة اللغة الطبيعية <span class="term">NLP</span></td><td>فهم النصوص واللغة البشرية</td><td>قراءة العقود واستخراج بنودها</td></tr>
+  <tr><td>البلوك تشين <span class="term">Blockchain</span></td><td><b>سجل موزع</b> <span class="term">Distributed Ledger</span> مشترك بين أطراف كثيرة، كل كتلة مرتبطة بما قبلها بالتشفير، فيصعب جدًا تعديله، ويُتفق على صحته بآلية إجماع</td><td>تتبع سلاسل الإمداد، مدفوعات بين الشركات، العقود الذكية</td></tr>
+  <tr><td>العقود الذكية <span class="term">Smart Contracts</span></td><td>برنامج على البلوك تشين ينفذ شروط العقد تلقائيًا عند تحققها</td><td>دفع تلقائي للمورد عند تأكيد الاستلام</td></tr>
+</table>
+<h4>الحوسبة السحابية <span class="term">Cloud Computing</span></h4>
+<table class="t">
+  <tr><th>النموذج</th><th>ماذا يقدم المزود؟</th><th>مثال</th></tr>
+  <tr><td><span class="term">IaaS</span> البنية التحتية كخدمة</td><td>خوادم وتخزين وشبكات، وأنت تدير الباقي</td><td>استئجار خوادم افتراضية</td></tr>
+  <tr><td><span class="term">PaaS</span> المنصة كخدمة</td><td>البنية + نظام التشغيل وأدوات التطوير، وأنت تبني تطبيقك</td><td>منصة لتطوير البرامج ونشرها</td></tr>
+  <tr><td><span class="term">SaaS</span> البرنامج كخدمة</td><td>برنامج جاهز كامل تستخدمه عبر الإنترنت</td><td>برنامج محاسبة أو رواتب سحابي</td></tr>
+</table>
+<p>مزاياها: تكلفة أقل مقدمًا، وتوسع سريع، ووصول من أي مكان. ومخاطرها: أمن البيانات وخصوصيتها، والاعتماد على المزود، وانقطاع الخدمة. لذلك يطلب المستخدم تقارير رقابة من المزود (مثل <span class="term">SOC reports</span>).</p>
+
+<h3 id="f4">4. تحليل البيانات <span class="term">Data Analytics</span></h3>
+<table class="t">
+  <tr><th>النوع</th><th>السؤال</th><th>مثال</th></tr>
+  <tr><td>الوصفي <span class="term">Descriptive</span></td><td>ماذا حدث؟</td><td>تقرير مبيعات الربع الماضي</td></tr>
+  <tr><td>التشخيصي <span class="term">Diagnostic</span></td><td>لماذا حدث؟</td><td>تحليل أسباب انخفاض المبيعات</td></tr>
+  <tr><td>التنبؤي <span class="term">Predictive</span></td><td>ماذا سيحدث؟</td><td>توقع المبيعات للعام القادم</td></tr>
+  <tr><td>التوجيهي <span class="term">Prescriptive</span></td><td>ماذا يجب أن نفعل؟</td><td>تحديد أفضل سعر أو أفضل مزيج إنتاج</td></tr>
+</table>
+<div class="callout key"><b class="lbl">للحفظ</b><div>الترتيب حسب الصعوبة والقيمة: وصفي ← تشخيصي ← تنبؤي ← توجيهي.</div></div>
+<ul>
+  <li><b>البيانات المنظمة</b> <span class="term">Structured</span>: في جداول بصفوف وأعمدة. <b>غير المنظمة</b> <span class="term">Unstructured</span>: نصوص، صور، فيديو، بريد. <b>شبه المنظمة</b>: مثل ملفات XML وJSON.</li>
+  <li><b>البيانات الضخمة</b> <span class="term">Big Data</span> تُوصف بالـ Vs: <b>الحجم</b> <span class="term">Volume</span>، <b>السرعة</b> <span class="term">Velocity</span> (سرعة توليد البيانات)، <b>التنوع</b> <span class="term">Variety</span>، <b>الموثوقية</b> <span class="term">Veracity</span>، و<b>القيمة</b> <span class="term">Value</span>.</li>
+  <li><b>استخراج البيانات</b> <span class="term">Data Mining</span>: اكتشاف أنماط وعلاقات مخفية في كميات كبيرة من البيانات.</li>
+  <li><b>ذكاء الأعمال</b> <span class="term">Business Intelligence</span>: أدوات وتقارير ولوحات تحكم تحول البيانات إلى معلومات للقرار.</li>
+  <li><b>ETL</b>: الاستخراج <span class="term">Extract</span>، ثم التحويل والتنظيف <span class="term">Transform</span>، ثم التحميل <span class="term">Load</span> في مستودع البيانات.</li>
+  <li><b>تنظيف البيانات</b>: إزالة التكرار وتصحيح الأخطاء ومعالجة القيم المفقودة، لأن البيانات الخاطئة تعطي نتائج خاطئة.</li>
+</ul>
+
+<h3 id="f5">5. الأساليب الإحصائية <span class="term">Statistical Techniques</span></h3>
+<ul>
+  <li><b>الانحدار</b>: <span class="fx-inline">y = a + bx</span>، والميل b يعني تغير y عند زيادة x وحدة واحدة.</li>
+  <li><b>معامل الارتباط</b> <span class="term">r</span>: من −1 إلى +1. القريب من +1 علاقة طردية قوية، والقريب من −1 علاقة عكسية قوية، والقريب من صفر لا علاقة خطية.</li>
+  <li><b>R²</b>: نسبة التغير المفسَّر، وهو مربع r في الانحدار البسيط.</li>
+  <li><b>الخطأ المعياري</b>: يقيس تشتت النقاط حول خط الانحدار، وكلما صغر كانت التنبؤات أدق.</li>
+  <li><b>القيم المتطرفة</b> <span class="term">Outliers</span>: نقاط بعيدة جدًا عن غيرها، وقد تشوّه خط الانحدار، فيجب فحصها.</li>
+  <li><b>تحليل الحساسية</b> <span class="term">Sensitivity Analysis</span> و<b>ماذا لو</b> <span class="term">What-if</span>: تغيير متغير واحد ورؤية أثره.</li>
+  <li><b>المحاكاة</b> <span class="term">Monte Carlo Simulation</span>: تشغيل النموذج آلاف المرات بقيم عشوائية من توزيعات احتمالية، لمعرفة توزيع النتائج المحتملة.</li>
+</ul>
+<div class="callout trap"><b class="lbl">فخ</b><div>الارتباط القوي <b>لا يعني</b> أن أحد المتغيرين سبب للآخر.</div></div>
+
+<h3 id="f6">6. عرض البيانات <span class="term">Data Visualization</span></h3>
+<table class="t">
+  <tr><th>الرسم</th><th>الأفضل لـ</th></tr>
+  <tr><td>الخطي <span class="term">Line Chart</span></td><td>الاتجاه <b>عبر الزمن</b></td></tr>
+  <tr><td>الأعمدة <span class="term">Bar / Column</span></td><td><b>المقارنة</b> بين فئات</td></tr>
+  <tr><td>الدائري <span class="term">Pie</span></td><td>أجزاء من كل (عدد قليل من الفئات)</td></tr>
+  <tr><td>التبعثر <span class="term">Scatter Plot</span></td><td><b>العلاقة</b> بين متغيرين</td></tr>
+  <tr><td>المدرج التكراري <span class="term">Histogram</span></td><td><b>توزيع</b> متغير واحد</td></tr>
+  <tr><td>الخريطة الحرارية <span class="term">Heat Map</span></td><td>شدة القيم في جدول بالألوان</td></tr>
+</table>
+<p><b>لوحة المعلومات</b> <span class="term">Dashboard</span>: تجمع أهم المؤشرات في شاشة واحدة. ومبادئ العرض الجيد: البساطة، والمحاور الصحيحة التي لا تبدأ من رقم مضلل، والابتعاد عن الزخرفة التي لا تضيف معلومة.</p>
+`,
+summary: `
+<div class="sum-grid">
+  <div class="sum-box"><h4>نظم المعلومات</h4><ul><li>دورات: الإيرادات، المصروفات، الإنتاج، الرواتب، التمويل.</li><li>ERP قاعدة بيانات واحدة لكل الأقسام.</li><li>مستودع البيانات: تاريخية وموحدة للتحليل.</li></ul></div>
+  <div class="sum-box"><h4>الحوكمة والأمن</h4><ul><li>COBIT من ISACA لحوكمة تقنية المعلومات.</li><li>الفدية تشفّر البيانات، والتصيد رسائل مزيفة.</li><li>تدريب الموظفين أهم دفاع.</li></ul></div>
+  <div class="sum-box"><h4>التقنيات</h4><ul><li>RPA: مهام متكررة بقواعد ثابتة.</li><li>تعلم الآلة: يتعلم من البيانات.</li><li>البلوك تشين: سجل موزع يصعب تعديله.</li></ul></div>
+  <div class="sum-box"><h4>السحابة و SDLC</h4><ul><li>IaaS بنية، PaaS منصة، SaaS برنامج جاهز.</li><li>التحليل يحدد احتياجات المستخدمين.</li><li>التحويل المتوازي الأكثر أمانًا.</li></ul></div>
+  <div class="sum-box"><h4>التحليل</h4><ul><li>وصفي: ماذا حدث؟ تشخيصي: لماذا؟</li><li>تنبؤي: ماذا سيحدث؟ توجيهي: ماذا نفعل؟</li><li>Vs: الحجم، السرعة، التنوع، الموثوقية، القيمة.</li></ul></div>
+  <div class="sum-box"><h4>الإحصاء</h4><ul><li>r من −1 إلى +1، وR² نسبة التفسير.</li><li>القيم المتطرفة تشوّه الانحدار.</li><li>مونت كارلو: آلاف التشغيلات العشوائية.</li></ul></div>
+  <div class="sum-box"><h4>العرض</h4><ul><li>الزمن: خطي. المقارنة: أعمدة.</li><li>العلاقة: تبعثر. التوزيع: مدرج تكراري.</li><li>أجزاء من كل: دائري.</li></ul></div>
+</div>`,
+cards: [
+  {f:'Revenue Cycle', b:'استلام الطلب، الشحن، الفوترة، التحصيل'},
+  {f:'Expenditure Cycle', b:'طلب الشراء، الاستلام، فاتورة المورد، الدفع'},
+  {f:'ERP', b:'نظام متكامل بقاعدة بيانات مركزية واحدة لكل أقسام الشركة'},
+  {f:'Data Warehouse', b:'بيانات تاريخية موحدة من مصادر متعددة، مخصصة للتحليل لا للمعاملات اليومية'},
+  {f:'Data Lake', b:'تخزين البيانات الخام بكل أشكالها دون تنظيم مسبق'},
+  {f:'COBIT', b:'إطار من ISACA لحوكمة تقنية المعلومات وإدارتها، ويفصل الحوكمة عن الإدارة'},
+  {f:'Ransomware', b:'برنامج خبيث يشفّر البيانات ويطلب فدية لفكها'},
+  {f:'Phishing', b:'رسائل مزيفة تبدو موثوقة لسرقة كلمات المرور أو البيانات'},
+  {f:'RPA', b:'برنامج يقلد خطوات الإنسان في المهام المتكررة القائمة على قواعد ثابتة'},
+  {f:'Machine Learning', b:'فرع من الذكاء الاصطناعي: النظام يتعلم من البيانات ويتحسن دون برمجة كل قاعدة'},
+  {f:'Blockchain', b:'سجل موزع مشترك، كتله مرتبطة بالتشفير، فيصعب تعديله'},
+  {f:'Smart Contract', b:'برنامج على البلوك تشين ينفذ شروط العقد تلقائيًا عند تحققها'},
+  {f:'IaaS', b:'المزود يقدم الخوادم والتخزين والشبكات فقط'},
+  {f:'PaaS', b:'المزود يقدم البنية ونظام التشغيل وأدوات التطوير'},
+  {f:'SaaS', b:'برنامج جاهز كامل يُستخدم عبر الإنترنت'},
+  {f:'Descriptive Analytics', b:'ماذا حدث؟'},
+  {f:'Diagnostic Analytics', b:'لماذا حدث؟'},
+  {f:'Predictive Analytics', b:'ماذا سيحدث؟'},
+  {f:'Prescriptive Analytics', b:'ماذا يجب أن نفعل؟'},
+  {f:'Velocity (Big Data)', b:'سرعة توليد البيانات ومعالجتها'},
+  {f:'ETL', b:'استخراج البيانات، ثم تحويلها وتنظيفها، ثم تحميلها في مستودع البيانات'},
+  {f:'Correlation Coefficient (r)', b:'من −1 إلى +1، ويقيس قوة واتجاه العلاقة الخطية'},
+  {f:'Monte Carlo Simulation', b:'تشغيل النموذج آلاف المرات بقيم عشوائية لمعرفة توزيع النتائج'},
+  {f:'أفضل رسم للاتجاه عبر الزمن', b:'الرسم الخطي Line Chart'},
+  {f:'أفضل رسم للعلاقة بين متغيرين', b:'رسم التبعثر Scatter Plot'}
+],
+map: {center:'التكنولوجيا وتحليل البيانات', en:'Technology & Analytics', branches:[
+  {t:'نظم المعلومات', c:'#1e40af', items:['دورات المعاملات','ERP','مستودع البيانات','بحيرة البيانات','EPM']},
+  {t:'الحوكمة والأمن', c:'#0f766e', items:['COBIT','دورة حياة البيانات','الفدية','التصيّد','الهندسة الاجتماعية']},
+  {t:'التقنيات', c:'#7c3aed', items:['SDLC','RPA','الذكاء الاصطناعي','تعلم الآلة','البلوك تشين']},
+  {t:'السحابة', c:'#b45309', items:['IaaS','PaaS','SaaS','المزايا','المخاطر']},
+  {t:'التحليل', c:'#be123c', items:['وصفي','تشخيصي','تنبؤي','توجيهي','البيانات الضخمة']},
+  {t:'الإحصاء', c:'#0369a1', items:['الانحدار','الارتباط','R²','القيم المتطرفة','مونت كارلو']},
+  {t:'العرض', c:'#15803d', items:['خطي','أعمدة','دائري','تبعثر','لوحات المعلومات']}
+]},
+examples: [
+  {t:'تصنيف نوع التحليل', tag:'Analytics',
+   q:`<p>حدد نوع التحليل: (1) تقرير يبين أن المبيعات انخفضت 8% في الربع الثالث. (2) دراسة تكشف أن الانخفاض سببه منافس جديد في منطقتين. (3) نموذج يتوقع مبيعات الربع القادم. (4) نظام يوصي بخفض السعر 5% في المنطقتين لتعظيم الربح.</p>`,
+   s:`<p>(1) وصفي، (2) تشخيصي، (3) تنبؤي، (4) توجيهي.</p>`},
+  {t:'اختيار الرسم المناسب', tag:'Visualization',
+   q:`<p>ما الرسم الأنسب؟ (1) الإيرادات الشهرية خلال 3 سنوات. (2) مقارنة مبيعات 5 فروع. (3) العلاقة بين الإنفاق الإعلاني والمبيعات. (4) توزيع أعمار الذمم المدينة.</p>`,
+   s:`<p>(1) خطي، (2) أعمدة، (3) تبعثر، (4) مدرج تكراري.</p>`},
+  {t:'نماذج الحوسبة السحابية', tag:'Cloud',
+   q:`<p>صنّف: (1) شركة تستخدم برنامج محاسبة عبر المتصفح باشتراك شهري. (2) شركة تستأجر خوادم افتراضية وتثبت عليها برامجها. (3) فريق برمجة يستخدم منصة جاهزة ليبني تطبيقه وينشره دون إدارة الخوادم.</p>`,
+   s:`<p>(1) SaaS، (2) IaaS، (3) PaaS.</p>`},
+  {t:'قراءة نتائج الانحدار', tag:'Regression',
+   q:`<p>نموذج انحدار للتكاليف اللوجستية: <span class="fx-inline">Cost = 8,000 + 2.5 × Orders</span>، وR² = 0.64. ماذا تعني الأرقام؟ وكم معامل الارتباط؟ وكم التكلفة المتوقعة لـ 2,000 طلب؟</p>`,
+   s:`<p>8,000 التكلفة الثابتة، و2.5 التكلفة الإضافية لكل طلب. R² = 0.64 يعني أن عدد الطلبات يفسر 64% من التغير في التكلفة.</p>
+      <p>r = <span class="en">√0.64 = 0.8</span> (موجب لأن الميل موجب).</p><p>التكلفة = <span class="en">8,000 + 2.5 × 2,000 = $13,000</span></p>`},
+  {t:'هل المهمة مناسبة لـ RPA؟', tag:'RPA',
+   q:`<p>أي هذه المهام مناسب للأتمتة الروبوتية؟ (1) نسخ بيانات الفواتير من البريد إلى النظام المحاسبي يوميًا. (2) تحديد استراتيجية التسعير للعام القادم. (3) المطابقة البنكية الشهرية. (4) التفاوض مع مورد جديد.</p>`,
+   s:`<p>(1) و(3) مناسبتان: متكررتان، بقواعد ثابتة، وبيانات منظمة. أما (2) و(4) فتحتاجان حكمًا بشريًا وتقديرًا، فلا تناسبان RPA.</p>`}
+],
+practice: true,
+qs: [
+  {id:'f1',q:'Which type of analytics answers the question "What is likely to happen?"',qAr:'أي نوع من التحليل يجيب عن سؤال "ماذا سيحدث على الأرجح؟"',
+   o:['Descriptive','Diagnostic','Predictive','Prescriptive'],a:2,
+   ex:'التحليل التنبؤي يستخدم البيانات التاريخية والنماذج لتوقع المستقبل.'},
+  {id:'f2',q:'Which type of analytics recommends the best course of action?',qAr:'أي نوع من التحليل يوصي بأفضل إجراء يجب اتخاذه؟',
+   o:['Descriptive','Diagnostic','Predictive','Prescriptive'],a:3,
+   ex:'التحليل التوجيهي يجيب عن "ماذا يجب أن نفعل؟"، وهو أعلى مستويات التحليل.'},
+  {id:'f3',q:'A company accesses its payroll application through a web browser and pays a monthly subscription; the provider manages all hardware and software. This is an example of:',qAr:'شركة تستخدم برنامج الرواتب عبر المتصفح باشتراك شهري، والمزود يدير كل الأجهزة والبرامج. هذا مثال على:',
+   o:['IaaS','PaaS','SaaS','On-premise software'],a:2,
+   ex:'البرنامج كخدمة (SaaS): برنامج جاهز كامل يُستخدم عبر الإنترنت، والمزود مسؤول عن كل شيء.'},
+  {id:'f4',q:'Which chart is most appropriate for showing a trend in monthly revenue over three years?',qAr:'أي رسم هو الأنسب لعرض اتجاه الإيرادات الشهرية خلال ثلاث سنوات؟',
+   o:['Pie chart','Line chart','Scatter plot','Histogram'],a:1,
+   ex:'الرسم الخطي هو الأفضل لعرض التغير عبر الزمن.'},
+  {id:'f5',q:'A scatter plot is most useful for:',qAr:'متى يكون رسم التبعثر أكثر فائدة؟',
+   o:['Showing parts of a whole','Showing the relationship between two variables','Showing the distribution of one variable','Comparing totals across many categories'],a:1,
+   ex:'رسم التبعثر يضع كل مشاهدة كنقطة بمتغيرين، فيُظهر شكل العلاقة بينهما وقوتها.'},
+  {id:'f6',q:'Robotic process automation (RPA) is best suited for tasks that are:',qAr:'الأتمتة الروبوتية للعمليات (RPA) هي الأنسب للمهام التي تكون:',
+   o:['Unstructured and requiring judgment','Repetitive, rule-based, and using structured data','Strategic and long-term','Creative and design-oriented'],a:1,
+   ex:'RPA يقلد خطوات ثابتة ولا يفكر، فيناسب المهام المتكررة القائمة على قواعد واضحة وبيانات منظمة.'},
+  {id:'f7',q:'Which of the following best describes a key feature of blockchain technology?',qAr:'أي مما يلي يصف بشكل أفضل ميزة أساسية لتقنية البلوك تشين؟',
+   o:['A centralized database controlled by one administrator','A distributed ledger in which recorded transactions are very difficult to alter','Software that replaces all internal controls','A cloud storage service'],a:1,
+   ex:'البلوك تشين سجل موزع بين أطراف كثيرة، وكل كتلة مرتبطة بما قبلها بالتشفير، فيصعب تعديل البيانات المسجلة.'},
+  {id:'f8',q:'A data warehouse is best described as:',qAr:'ما أفضل وصف لمستودع البيانات؟',
+   o:['A system for processing daily transactions','A repository of integrated historical data from multiple sources used for analysis','A backup copy of the general ledger','A tool for encrypting data'],a:1,
+   ex:'مستودع البيانات يجمع بيانات تاريخية موحدة من مصادر متعددة لأغراض التحليل واتخاذ القرار، لا للمعاملات اليومية.'},
+  {id:'f9',q:'Malicious software that encrypts an organization\'s data and demands payment to restore access is called:',qAr:'برنامج خبيث يشفّر بيانات المنشأة ويطلب مبلغًا لإعادة الوصول إليها يسمى:',
+   o:['Phishing','Ransomware','Denial of service','Spyware'],a:1,
+   ex:'برامج الفدية تشفّر البيانات وتطلب فدية. والوقاية الأهم: نسخ احتياطية معزولة وتدريب الموظفين.'},
+  {id:'f10',q:'COBIT is best described as a framework for:',qAr:'ما أفضل وصف لإطار COBIT؟',
+   o:['Revenue recognition','Governance and management of enterprise information and technology','Internal control over financial reporting only','Cost accounting'],a:1,
+   ex:'COBIT إطار من ISACA لحوكمة تقنية المعلومات وإدارتها في المنشأة.'},
+  {id:'f11',q:'In the context of big data, "velocity" refers to:',qAr:'في سياق البيانات الضخمة، ماذا تعني "السرعة" (Velocity)؟',
+   o:['The amount of data','The different forms of data','The speed at which data is generated and processed','The accuracy of the data'],a:2,
+   ex:'Volume الحجم، وVariety التنوع، وVeracity الموثوقية، وVelocity سرعة توليد البيانات ومعالجتها.'},
+  {id:'f12',q:'A correlation coefficient of −0.9 between two variables indicates:',qAr:'معامل ارتباط −0.9 بين متغيرين يدل على:',
+   o:['A weak positive relationship','No relationship','A strong negative (inverse) relationship','That one variable causes the other'],a:2,
+   ex:'القيمة القريبة من −1 تعني علاقة عكسية قوية: كلما زاد أحدهما نقص الآخر. والارتباط لا يثبت السببية.'},
+  {id:'f13',q:'In the systems development life cycle, user requirements are determined primarily during the:',qAr:'في دورة حياة تطوير الأنظمة، في أي مرحلة تُحدَّد احتياجات المستخدمين أساسًا؟',
+   o:['Systems analysis phase','Implementation phase','Maintenance phase','Testing phase'],a:0,
+   ex:'مرحلة التحليل تدرس النظام الحالي وتحدد ما يحتاجه المستخدمون، ثم يأتي التصميم بناءً عليها.'},
+  {id:'f14',q:'Machine learning is best described as:',qAr:'ما أفضل وصف لتعلم الآلة؟',
+   o:['Software that follows fixed rules written by programmers','A subset of AI in which systems learn patterns from data and improve without being explicitly programmed for each rule','A method of backing up data','A type of spreadsheet'],a:1,
+   ex:'تعلم الآلة يكتشف الأنماط من البيانات ويحسّن أداءه بالخبرة. أما البرامج ذات القواعد الثابتة فهي مثل RPA.'}
+]
+};
+LOS['1F'] = [
+  'شرح مكونات نظام المعلومات المحاسبي ودورات المعاملات.',
+  'معرفة مزايا وعيوب أنظمة ERP.',
+  'التمييز بين قاعدة البيانات التشغيلية ومستودع البيانات وبحيرة البيانات.',
+  'شرح حوكمة البيانات ودورة حياتها وإطار COBIT.',
+  'تحديد التهديدات السيبرانية الشائعة والضوابط المناسبة لها.',
+  'شرح مراحل دورة حياة تطوير الأنظمة وطرق التحويل.',
+  'شرح الأتمتة الروبوتية والذكاء الاصطناعي وتعلم الآلة واستخداماتها في المالية.',
+  'شرح البلوك تشين والعقود الذكية وأثرها على المحاسبة.',
+  'التمييز بين نماذج الحوسبة السحابية ومزاياها ومخاطرها.',
+  'التمييز بين أنواع التحليل الأربعة وخصائص البيانات الضخمة.',
+  'تفسير الانحدار والارتباط وR² والقيم المتطرفة.',
+  'شرح تحليل الحساسية والمحاكاة.',
+  'اختيار أسلوب العرض البصري المناسب لكل نوع من البيانات.'
+];
+
 /*__MORE_CONTENT__*/
 
 /* =========================================================
