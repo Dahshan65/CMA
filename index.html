@@ -330,6 +330,87 @@ body.dark .tvm-row button{background:var(--brand-2)}
 .los.on .cb{background:var(--ok);border-color:var(--ok)}
 .los .cb svg{width:13px;height:13px;stroke-width:3}
 .los p{font-size:14px;line-height:1.8}
+
+/* ===== محتوى الدروس ===== */
+.doc h3{font-size:17px;font-weight:700;margin:26px 0 10px;padding-top:18px;border-top:1px solid var(--line);scroll-margin-top:80px;line-height:1.5}
+.doc h3:first-of-type{margin-top:16px}
+.doc h4{font-size:15px;font-weight:700;margin:18px 0 6px;color:var(--brand)}
+.doc p{margin:6px 0}
+.doc ul,.doc ol{margin:6px 0;padding-right:20px}
+.doc li{margin:3px 0}
+.term{font-family:var(--latin);direction:ltr;unicode-bidi:isolate;color:var(--text2);font-weight:500;font-size:.86em;
+  background:var(--surface2);border-radius:5px;padding:0 6px;white-space:nowrap}
+.fx-inline{font-family:'JetBrains Mono',Consolas,monospace;direction:ltr;unicode-bidi:isolate;background:var(--surface2);border-radius:6px;padding:2px 8px;font-size:.9em;white-space:nowrap}
+table.t{width:100%;border-collapse:collapse;margin:10px 0 12px;font-size:13.5px}
+table.t th{background:var(--surface2);font-weight:600;font-size:12.5px;color:var(--text2);text-align:right}
+table.t td,table.t th{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.7}
+table.t td.en{text-align:left}
+table.t tr.sum td{font-weight:700;background:var(--brand-soft)}
+.plus{color:var(--ok);font-weight:700}.minus{color:var(--bad);font-weight:700}
+.doc{overflow-x:auto}
+.callout{display:flex;gap:10px;align-items:flex-start;border-radius:10px;padding:12px 14px;margin:14px 0;font-size:14px;line-height:1.85}
+.callout .lbl{flex-shrink:0;font-size:12px;border-radius:6px;padding:1px 8px;margin-top:3px;color:#fff}
+.callout.tip{background:var(--brand-soft)} .callout.tip svg{color:var(--brand);margin-top:4px}
+.callout.trap{background:var(--bad-soft)} .callout.trap .lbl{background:var(--bad)}
+.callout.key{background:var(--ok-soft)} .callout.key .lbl{background:var(--ok)}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.toc a{font-size:12.5px;font-weight:600;color:var(--text2);text-decoration:none;background:var(--surface2);border-radius:999px;padding:4px 12px}
+.toc a:hover{color:var(--brand)}
+.steps-list li{margin:6px 0}
+
+.sum-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.sum-box{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--surface)}
+.sum-box h4{font-size:14px;font-weight:700;color:var(--brand);margin-bottom:8px}
+.sum-box ul{padding-right:18px}
+.sum-box li{font-size:13.5px;line-height:1.8;margin:3px 0}
+
+/* البطاقات */
+.fc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.fc{perspective:1200px;height:260px;cursor:pointer;margin-bottom:14px}
+.fc-in{position:relative;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;border:1px solid var(--line);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;background:var(--surface);box-shadow:var(--sh)}
+.fc-face .k{position:absolute;top:12px;right:14px}
+.fc-face .hint{position:absolute;bottom:12px;font-size:12px;color:var(--muted)}
+.fc-face b{font-size:19px;line-height:1.6}
+.fc-back{transform:rotateY(180deg);background:var(--navy);color:#fff;border-color:var(--navy)}
+.fc-back b{font-size:16px;font-weight:500;line-height:1.9}
+.fc-back .hint{color:rgba(255,255,255,.5)}
+
+/* الخريطة الذهنية */
+.mm-center{background:var(--navy);color:#fff;border-radius:14px;padding:16px 22px;text-align:center;max-width:340px;margin:4px auto 0}
+.mm-center b{font-size:17px;display:block}
+.mm-center span{font-family:var(--latin);font-size:12px;color:rgba(255,255,255,.6)}
+.mm-stem{width:2px;height:22px;background:var(--line);margin:0 auto}
+.mm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;border-top:2px solid var(--line);padding-top:16px;position:relative}
+.mm-branch{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:12px 14px;background:var(--surface);position:relative}
+.mm-branch h4{font-size:14px;font-weight:700;color:var(--c);margin-bottom:10px}
+.mm-branch .chips{display:flex;flex-wrap:wrap;gap:6px}
+.mm-branch .chips span{font-size:12.5px;background:var(--surface2);border-radius:6px;padding:3px 9px}
+
+/* الأمثلة */
+.exm{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden;background:var(--surface)}
+.exm .hd{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--surface2)}
+.exm .hd .n{width:28px;height:28px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:var(--latin);font-weight:700;font-size:13px}
+body.dark .exm .hd .n{background:var(--brand-2)}
+.exm .hd b{flex:1;font-size:15px}
+.exm .bd{padding:12px 16px}
+.exm details{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px}
+.exm summary{cursor:pointer;font-weight:600;color:var(--brand);font-size:14px;list-style:none;display:flex;align-items:center;gap:6px}
+.exm summary::-webkit-details-marker{display:none}
+.exm .sol{margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--brand-soft)}
+
+/* التدريب */
+.pr-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.pr-top .bar{flex:1}
+.ar-q{direction:rtl;text-align:right;font-family:var(--font);background:var(--surface2);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:14px;line-height:1.9}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)} .opt.right .rd{border-color:var(--ok)} .opt.right .rd::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)} .opt.wrong .rd{border-color:var(--bad)}
+.opt.locked{cursor:default}
+.fb{border-radius:10px;padding:12px 14px;margin-top:4px;font-size:14px;line-height:1.9}
+.fb.ok{background:var(--ok-soft)} .fb.bad{background:var(--bad-soft)}
+.fb b{display:block;margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -421,11 +502,432 @@ const SECTIONS = [
   {k:'practice', ic:'pencil',   ar:'تدريب'}
 ];
 
-/* محتوى الأقسام: يُملأ لاحقًا موضوعًا بعد موضوع */
+/* =========================================================
+   محتوى الموضوع 1A: التقارير المالية الخارجية
+   ========================================================= */
 const CONTENT = {};
+CONTENT['1A'] = {
 
-/* أهداف التعلم (LOS): LOS['1A'] = ['الهدف الأول', 'الهدف الثاني', ...] */
+/* ---------- الشرح المفصّل ---------- */
+detailed: `
+<div class="toc">
+  <a href="javascript:void(0)" onclick="jump('s1')">1. القوائم المالية</a>
+  <a href="javascript:void(0)" onclick="jump('s2')">2. قائمة التدفقات النقدية</a>
+  <a href="javascript:void(0)" onclick="jump('s3')">3. القوائم الموحدة</a>
+  <a href="javascript:void(0)" onclick="jump('s4')">4. الأصول</a>
+  <a href="javascript:void(0)" onclick="jump('s5')">5. الالتزامات</a>
+  <a href="javascript:void(0)" onclick="jump('s6')">6. حقوق الملكية</a>
+  <a href="javascript:void(0)" onclick="jump('s7')">7. الاعتراف بالإيراد</a>
+  <a href="javascript:void(0)" onclick="jump('s8')">8. US GAAP و IFRS</a>
+</div>
+
+<div class="callout tip">${ic('info','sm')}<div><b>عن هذا الموضوع:</b> وزنه 15% من الجزء الأول. لا يطلب منك الامتحان أن تكون محاسبًا ماليًا خبيرًا، بل أن تفهم <b>كيف تؤثر كل معالجة محاسبية على القوائم المالية</b>، وأن تعرف الفروقات الأساسية بين المعايير الأمريكية والدولية.</div></div>
+
+<h3 id="s1">1. القوائم المالية الأساسية <span class="term">Financial Statements</span></h3>
+<p>تُصدر الشركة أربع قوائم رئيسية، ومعها <b>الإيضاحات</b> <span class="term">Notes</span> التي تعدّ جزءًا لا يتجزأ منها:</p>
+<table class="t">
+  <tr><th>القائمة</th><th>ماذا تُظهر؟</th><th>التوقيت</th></tr>
+  <tr><td>الميزانية <span class="term">Balance Sheet</span></td><td>الأصول والالتزامات وحقوق الملكية</td><td>في لحظة معينة</td></tr>
+  <tr><td>قائمة الدخل <span class="term">Income Statement</span></td><td>الإيرادات والمصروفات والربح</td><td>عن فترة</td></tr>
+  <tr><td>التغيرات في حقوق الملكية <span class="term">Changes in Equity</span></td><td>حركة رأس المال والأرباح المحتجزة</td><td>عن فترة</td></tr>
+  <tr><td>التدفقات النقدية <span class="term">Cash Flows</span></td><td>مصادر النقد واستخداماته</td><td>عن فترة</td></tr>
+</table>
+
+<h4>الميزانية</h4>
+<p>تقوم على المعادلة المحاسبية: <span class="fx-inline">Assets = Liabilities + Equity</span>. وتُقسَّم الأصول والالتزامات إلى <b>متداولة</b> <span class="term">Current</span> (تتحول إلى نقد أو تُسدَّد خلال سنة أو دورة تشغيل، أيهما أطول) و<b>غير متداولة</b> <span class="term">Noncurrent</span>.</p>
+
+<h4>قائمة الدخل متعددة المراحل <span class="term">Multi-step</span></h4>
+<table class="t">
+  <tr><td>صافي المبيعات</td><td class="en">Net Sales</td></tr>
+  <tr><td>− تكلفة البضاعة المباعة</td><td class="en">− COGS</td></tr>
+  <tr class="sum"><td>= مجمل الربح</td><td class="en">= Gross Profit</td></tr>
+  <tr><td>− المصروفات التشغيلية (بيع، إدارية)</td><td class="en">− Operating Expenses</td></tr>
+  <tr class="sum"><td>= الربح التشغيلي</td><td class="en">= Operating Income</td></tr>
+  <tr><td>± إيرادات ومصروفات أخرى (فوائد، أرباح بيع أصول)</td><td class="en">± Other Income / Expense</td></tr>
+  <tr><td>− ضريبة الدخل</td><td class="en">− Income Tax</td></tr>
+  <tr class="sum"><td>= الدخل من العمليات المستمرة</td><td class="en">= Income from Continuing Ops</td></tr>
+  <tr><td>± العمليات المتوقفة (بعد الضريبة)</td><td class="en">± Discontinued Operations</td></tr>
+  <tr class="sum"><td>= صافي الدخل</td><td class="en">= Net Income</td></tr>
+</table>
+<p>أما القائمة <b>أحادية المرحلة</b> <span class="term">Single-step</span> فتجمع كل الإيرادات في مجموعة وكل المصروفات في مجموعة، ثم تطرح.</p>
+
+<h4>الدخل الشامل الآخر <span class="term">OCI</span></h4>
+<p>بنود ربح وخسارة غير محققة لا تمر بصافي الدخل، بل تذهب مباشرة إلى حقوق الملكية في بند <span class="term">Accumulated OCI</span>. أشهرها:</p>
+<ul>
+  <li>المكاسب والخسائر غير المحققة على <b>سندات الدين المتاحة للبيع</b> <span class="term">AFS Debt Securities</span>.</li>
+  <li>فروقات ترجمة القوائم بالعملات الأجنبية <span class="term">Foreign Currency Translation</span>.</li>
+  <li>بعض تعديلات خطط التقاعد <span class="term">Pension Adjustments</span>.</li>
+  <li>الجزء الفعّال من تحوطات التدفق النقدي <span class="term">Cash Flow Hedges</span>.</li>
+</ul>
+<div class="callout trap"><b class="lbl">فخ</b><div>المكاسب غير المحققة على <b>الأسهم</b> <span class="term">Equity Securities</span> تذهب إلى صافي الدخل وفق US GAAP، وليس إلى OCI. الذي يذهب إلى OCI هو <b>سندات الدين</b> المتاحة للبيع.</div></div>
+
+<h4>حدود القوائم المالية <span class="term">Limitations</span></h4>
+<ul>
+  <li>كثير من الأصول مسجل بالتكلفة التاريخية، لا بالقيمة الحالية.</li>
+  <li>تعتمد على تقديرات وأحكام (عمر الأصل، الديون المشكوك فيها...).</li>
+  <li>تتجاهل أصولًا مهمة لا تُقاس بسهولة، مثل مهارات الموظفين وسمعة الشركة.</li>
+  <li>اختلاف الطرق المحاسبية بين الشركات يُصعّب المقارنة.</li>
+</ul>
+
+<h4>التقارير المتكاملة <span class="term">Integrated Reporting</span></h4>
+<p>تقرير واحد يشرح كيف تخلق الشركة القيمة على المدى القصير والمتوسط والطويل، ولا يكتفي بالأرقام المالية. يقوم إطار <span class="term">&lt;IR&gt;</span> على <b>ستة رؤوس أموال</b>:</p>
+<table class="t">
+  <tr><td>المالي</td><td class="en">Financial</td><td>المصنَّع</td><td class="en">Manufactured</td></tr>
+  <tr><td>الفكري</td><td class="en">Intellectual</td><td>البشري</td><td class="en">Human</td></tr>
+  <tr><td>الاجتماعي والعلاقات</td><td class="en">Social &amp; Relationship</td><td>الطبيعي</td><td class="en">Natural</td></tr>
+</table>
+
+<h3 id="s2">2. قائمة التدفقات النقدية <span class="term">Statement of Cash Flows</span></h3>
+<p>تقسّم حركة النقد إلى ثلاثة أنشطة:</p>
+<table class="t">
+  <tr><th>النشاط</th><th>أمثلة</th></tr>
+  <tr><td><b>تشغيلي</b> <span class="term">Operating</span></td><td>المقبوض من العملاء، المدفوع للموردين والموظفين، الضرائب، <b>الفوائد المدفوعة والمقبوضة</b>، <b>التوزيعات المقبوضة</b></td></tr>
+  <tr><td><b>استثماري</b> <span class="term">Investing</span></td><td>شراء وبيع الأصول الثابتة، شراء وبيع الاستثمارات، القروض الممنوحة للغير وتحصيلها</td></tr>
+  <tr><td><b>تمويلي</b> <span class="term">Financing</span></td><td>إصدار الأسهم والسندات، سداد القروض، شراء أسهم الخزينة، <b>التوزيعات المدفوعة</b></td></tr>
+</table>
+<div class="callout trap"><b class="lbl">فخ</b><div>وفق US GAAP: <b>الفوائد المدفوعة</b> نشاط تشغيلي وليست تمويلية، بينما <b>التوزيعات المدفوعة</b> نشاط تمويلي. أما IFRS فتسمح بالاختيار في تصنيف الفوائد والتوزيعات.</div></div>
+
+<h4>الطريقة غير المباشرة <span class="term">Indirect Method</span></h4>
+<p>نبدأ بصافي الدخل ونعدّله لنصل إلى النقد من الأنشطة التشغيلية:</p>
+<table class="t">
+  <tr><th>التعديل</th><th>الإشارة</th></tr>
+  <tr><td>الإهلاك والإطفاء (مصروف غير نقدي)</td><td class="plus">+</td></tr>
+  <tr><td>خسارة بيع أصل</td><td class="plus">+</td></tr>
+  <tr><td>ربح بيع أصل (نقده في الأنشطة الاستثمارية)</td><td class="minus">−</td></tr>
+  <tr><td>زيادة الأصول المتداولة (ذمم، مخزون، مدفوع مقدمًا)</td><td class="minus">−</td></tr>
+  <tr><td>نقص الأصول المتداولة</td><td class="plus">+</td></tr>
+  <tr><td>زيادة الالتزامات المتداولة (دائنون، مستحقات)</td><td class="plus">+</td></tr>
+  <tr><td>نقص الالتزامات المتداولة</td><td class="minus">−</td></tr>
+</table>
+<div class="callout key"><b class="lbl">قاعدة الحفظ</b><div>الأصل المتداول يتحرك <b>عكس</b> النقد، والالتزام المتداول يتحرك <b>مع</b> النقد.</div></div>
+<p>أما <b>الطريقة المباشرة</b> <span class="term">Direct Method</span> فتعرض المقبوضات والمدفوعات النقدية الفعلية، وإذا استُخدمت وفق US GAAP فلا بد من إرفاق مطابقة بالطريقة غير المباشرة. والعمليات غير النقدية المهمة (مثل شراء أصل مقابل إصدار أسهم) لا تظهر في القائمة، بل يُفصح عنها منفصلة.</p>
+
+<h3 id="s3">3. الاستثمارات في الشركات والقوائم الموحدة <span class="term">Consolidation</span></h3>
+<table class="t">
+  <tr><th>نسبة الملكية</th><th>الوضع</th><th>المعالجة</th></tr>
+  <tr><td>أقل من 20%</td><td>لا تأثير جوهري</td><td>القيمة العادلة <span class="term">Fair Value</span></td></tr>
+  <tr><td>20% إلى 50%</td><td>تأثير جوهري <span class="term">Significant Influence</span></td><td>طريقة حقوق الملكية <span class="term">Equity Method</span></td></tr>
+  <tr><td>أكثر من 50%</td><td>سيطرة <span class="term">Control</span></td><td>قوائم موحدة <span class="term">Consolidated</span></td></tr>
+</table>
+<p><b>طريقة حقوق الملكية:</b> يُسجَّل الاستثمار بالتكلفة، ثم يزداد بنصيب المستثمر من أرباح الشركة المستثمَر فيها، وينقص بالتوزيعات التي يستلمها (التوزيعات هنا تخفّض الاستثمار ولا تُعدّ إيرادًا).</p>
+<p><b>القوائم الموحدة:</b> تُجمع قوائم الشركة الأم والتابعة بندًا بندًا كأنهما شركة واحدة، مع:</p>
+<ul>
+  <li>استبعاد كل المعاملات والأرصدة بين الشركتين <span class="term">Intercompany Eliminations</span>، مثل المبيعات والقروض بينهما.</li>
+  <li>إظهار نصيب المساهمين الآخرين في التابعة باسم <b>حقوق غير المسيطرين</b> <span class="term">Noncontrolling Interest</span>، ويظهر ضمن حقوق الملكية.</li>
+</ul>
+<div class="callout tip">${ic('info','sm')}<div>مثال: الشركة الأم تملك 80% من تابعة ربحها 100,000. يُجمع الربح كاملًا في القوائم الموحدة، ثم يُنسب 20,000 (20%) لحقوق غير المسيطرين.</div></div>
+
+<h3 id="s4">4. الاعتراف بالأصول وقياسها</h3>
+
+<h4>أ. الذمم المدينة <span class="term">Accounts Receivable</span></h4>
+<p>تُعرض بصافي القيمة المتوقع تحصيلها. <b>طريقة المخصص</b> <span class="term">Allowance Method</span> هي المقبولة وفق GAAP لأنها تطابق المصروف مع الإيراد في نفس الفترة، أما <b>الشطب المباشر</b> <span class="term">Direct Write-off</span> فلا يُقبل إلا إذا كانت المبالغ غير جوهرية.</p>
+<ul>
+  <li><b>نسبة من المبيعات</b> (منهج قائمة الدخل): المصروف = نسبة × المبيعات الآجلة.</li>
+  <li><b>أعمار الديون</b> <span class="term">Aging</span> (منهج الميزانية): نحسب الرصيد المطلوب للمخصص في آخر المدة، ثم المصروف = الرصيد المطلوب − الرصيد الحالي للمخصص.</li>
+</ul>
+<div class="callout trap"><b class="lbl">فخ</b><div>في طريقة الأعمار، الرقم الذي تحسبه هو <b>رصيد المخصص المطلوب</b> وليس المصروف. إذا كان للمخصص رصيد دائن قبل التسوية فاطرحه، وإذا كان رصيده مدينًا فأضفه.</div></div>
+<p>وتستطيع الشركة الحصول على نقد مبكر من ذممها عبر <b>بيعها</b> <span class="term">Factoring</span> أو <b>رهنها</b> ضمانًا لقرض <span class="term">Pledging</span>.</p>
+
+<h4>ب. المخزون <span class="term">Inventory</span></h4>
+<table class="t">
+  <tr><th>الطريقة</th><th>الفكرة</th><th>عند ارتفاع الأسعار</th></tr>
+  <tr><td><span class="term">FIFO</span></td><td>الوارد أولًا يُباع أولًا</td><td>أقل تكلفة مبيعات ← <b>أعلى ربح</b> وأعلى ضريبة، ومخزون آخر المدة قريب من الأسعار الحالية</td></tr>
+  <tr><td><span class="term">LIFO</span></td><td>الوارد أخيرًا يُباع أولًا</td><td>أعلى تكلفة مبيعات ← <b>أقل ربح</b> وأقل ضريبة، ومخزون آخر المدة بأسعار قديمة</td></tr>
+  <tr><td><span class="term">Weighted Average</span></td><td>متوسط تكلفة كل الوحدات المتاحة</td><td>بين الطريقتين</td></tr>
+</table>
+<ul>
+  <li><b>LIFO ممنوعة في IFRS</b>، ومسموحة في US GAAP.</li>
+  <li><b>قاعدة التوافق</b> <span class="term">LIFO Conformity Rule</span>: الشركة الأمريكية التي تستخدم LIFO لأغراض الضريبة يجب أن تستخدمها في تقاريرها المالية أيضًا.</li>
+  <li>مع FIFO والمتوسط يُقاس المخزون بالأقل من التكلفة و<b>صافي القيمة القابلة للتحقق</b> <span class="term">LCNRV</span>، حيث NRV = سعر البيع المتوقع − تكاليف الإكمال والبيع.</li>
+  <li>مع LIFO وطريقة التجزئة يُطبَّق في US GAAP اختبار <span class="term">Lower of Cost or Market</span>، حيث Market هي تكلفة الاستبدال ضمن حد أعلى (NRV) وحد أدنى (NRV − هامش الربح العادي).</li>
+  <li>إذا خُفّضت قيمة المخزون فلا يجوز <b>عكس التخفيض</b> في US GAAP، بينما IFRS تسمح بعكسه في حدود التكلفة الأصلية.</li>
+</ul>
+<div class="callout key"><b class="lbl">أخطاء المخزون</b><div>إذا كان مخزون آخر المدة <b>أكبر</b> من الصحيح: تكلفة المبيعات أقل والربح أعلى هذه السنة، ثم ينعكس الخطأ في السنة التالية تلقائيًا.</div></div>
+
+<h4>ج. الاستثمارات في الأوراق المالية <span class="term">Investments</span></h4>
+<table class="t">
+  <tr><th>التصنيف</th><th>القياس</th><th>أين يذهب التغيّر في القيمة؟</th></tr>
+  <tr><td>سندات محتفظ بها حتى الاستحقاق <span class="term">HTM</span></td><td>التكلفة المطفأة</td><td>لا يُسجل</td></tr>
+  <tr><td>سندات متاحة للبيع <span class="term">AFS</span></td><td>القيمة العادلة</td><td><b>OCI</b></td></tr>
+  <tr><td>سندات للمتاجرة <span class="term">Trading</span></td><td>القيمة العادلة</td><td><b>صافي الدخل</b></td></tr>
+  <tr><td>أسهم بدون تأثير جوهري <span class="term">Equity Securities</span></td><td>القيمة العادلة</td><td><b>صافي الدخل</b></td></tr>
+</table>
+
+<h4>د. الأصول الثابتة <span class="term">PP&amp;E</span></h4>
+<p>تُرسمَل <span class="term">Capitalize</span> كل التكاليف اللازمة لجعل الأصل جاهزًا للاستخدام: سعر الشراء، الشحن، التركيب، والتجربة. ثم يوزَّع مبلغ الإهلاك (التكلفة − القيمة المتبقية) على عمر الأصل:</p>
+<table class="t">
+  <tr><th>الطريقة</th><th>القانون</th></tr>
+  <tr><td>القسط الثابت <span class="term">Straight-line</span></td><td class="en">(Cost − Salvage) ÷ Life</td></tr>
+  <tr><td>القسط المتناقص المضاعف <span class="term">DDB</span></td><td class="en">(2 ÷ Life) × Beginning Book Value</td></tr>
+  <tr><td>مجموع أرقام السنين <span class="term">SYD</span></td><td class="en">(Cost − Salvage) × Remaining life ÷ SYD</td></tr>
+  <tr><td>وحدات الإنتاج <span class="term">Units of Production</span></td><td class="en">(Cost − Salvage) × Units this year ÷ Total units</td></tr>
+</table>
+<div class="callout trap"><b class="lbl">فخ</b><div>في طريقة DDB <b>لا تطرح القيمة المتبقية</b> عند الحساب، لكن لا يجوز أن تنزل القيمة الدفترية تحتها. أما القوانين الأخرى فتطرحها من البداية.</div></div>
+
+<p><b>هبوط القيمة <span class="term">Impairment</span> — وهنا أكبر فرق بين المعيارين:</b></p>
+<table class="t">
+  <tr><th></th><th>US GAAP (خطوتان)</th><th>IFRS (خطوة واحدة)</th></tr>
+  <tr><td>الاختبار</td><td>1. هل القيمة الدفترية أكبر من مجموع التدفقات <b>غير المخصومة</b>؟ إذا لا ← لا هبوط.<br>2. إذا نعم ← الخسارة = القيمة الدفترية − القيمة العادلة</td><td>الخسارة = القيمة الدفترية − <b>القيمة القابلة للاسترداد</b>، وهي الأعلى من: (القيمة العادلة − تكاليف البيع) و(القيمة الاستخدامية <span class="term">Value in Use</span>)</td></tr>
+  <tr><td>عكس الخسارة</td><td>غير مسموح للأصول المحتفظ بها للاستخدام</td><td>مسموح (ما عدا الشهرة)</td></tr>
+</table>
+<p>وتسمح IFRS أيضًا باستخدام <b>نموذج إعادة التقييم</b> <span class="term">Revaluation Model</span> للأصول الثابتة، أما US GAAP فتلتزم بنموذج التكلفة.</p>
+
+<h4>هـ. الأصول غير الملموسة <span class="term">Intangibles</span></h4>
+<ul>
+  <li>محددة العمر (براءات الاختراع، حقوق النشر): <b>تُطفأ</b> <span class="term">Amortized</span> على عمرها.</li>
+  <li>غير محددة العمر و<b>الشهرة</b> <span class="term">Goodwill</span>: لا تُطفأ، بل تُختبر للهبوط سنويًا على الأقل. والشهرة تنشأ فقط عند الاستحواذ على شركة، ولا تُسجَّل الشهرة الذاتية.</li>
+  <li><b>البحث والتطوير:</b> في US GAAP يُعالَج كله مصروفًا. في IFRS يُعالَج <b>البحث</b> مصروفًا، أما <b>التطوير</b> فيُرسمَل إذا تحققت شروط الجدوى الفنية والتجارية.</li>
+</ul>
+
+<h3 id="s5">5. الالتزامات <span class="term">Liabilities</span></h3>
+
+<h4>أ. عقود الإيجار للمستأجر <span class="term">Leases — ASC 842</span></h4>
+<p>كل عقد إيجار مدته أكثر من 12 شهرًا يظهر في الميزانية: <b>أصل حق استخدام</b> <span class="term">Right-of-Use Asset</span> و<b>التزام إيجار</b> <span class="term">Lease Liability</span> بالقيمة الحالية للدفعات. ويكون الإيجار <b>تمويليًا</b> <span class="term">Finance Lease</span> إذا تحقق أي شرط من خمسة:</p>
+<ol>
+  <li>تنتقل ملكية الأصل للمستأجر في نهاية العقد.</li>
+  <li>يوجد خيار شراء من المؤكد بشكل معقول أن يُمارَس.</li>
+  <li>مدة العقد تغطي الجزء الأكبر من العمر الاقتصادي للأصل.</li>
+  <li>القيمة الحالية للدفعات تساوي تقريبًا كل القيمة العادلة للأصل.</li>
+  <li>الأصل متخصص جدًا ولا فائدة منه للمؤجر بعد العقد.</li>
+</ol>
+<p>إذا لم يتحقق أي شرط فهو <b>تشغيلي</b> <span class="term">Operating Lease</span>.</p>
+<table class="t">
+  <tr><th></th><th>تمويلي</th><th>تشغيلي</th></tr>
+  <tr><td>في قائمة الدخل</td><td>مصروف فوائد + إطفاء (أعلى في السنوات الأولى)</td><td>مصروف إيجار واحد بالقسط الثابت</td></tr>
+  <tr><td>في التدفقات النقدية</td><td>الأصل ← تمويلي، الفائدة ← تشغيلي</td><td>كل الدفعة ← تشغيلي</td></tr>
+</table>
+<p>أما <span class="term">IFRS 16</span> فتعامل كل عقود المستأجر تقريبًا كعقود تمويلية (نموذج واحد).</p>
+
+<h4>ب. ضرائب الدخل <span class="term">Income Taxes</span></h4>
+<p>الربح المحاسبي (حسب القوائم) يختلف عن الربح الضريبي (حسب قانون الضريبة) لسببين:</p>
+<ul>
+  <li><b>فروقات مؤقتة</b> <span class="term">Temporary Differences</span>: تنعكس في سنوات لاحقة، وتنشأ عنها ضرائب مؤجلة.</li>
+  <li><b>فروقات دائمة</b> <span class="term">Permanent Differences</span>: لا تنعكس أبدًا (مثل فوائد سندات البلديات المعفاة، والغرامات غير القابلة للخصم)، ولا ينشأ عنها ضرائب مؤجلة.</li>
+</ul>
+<table class="t">
+  <tr><th>الحالة</th><th>النتيجة</th><th>مثال</th></tr>
+  <tr><td>تدفع ضريبة أقل الآن وأكثر لاحقًا</td><td>التزام ضريبي مؤجل <span class="term">DTL</span></td><td>إهلاك ضريبي معجَّل أكبر من الإهلاك المحاسبي</td></tr>
+  <tr><td>تدفع ضريبة أكثر الآن وأقل لاحقًا</td><td>أصل ضريبي مؤجل <span class="term">DTA</span></td><td>مصروف ضمانات أو ديون مشكوك فيها يُخصم ضريبيًا عند الدفع فقط</td></tr>
+</table>
+<p>إذا كان من المرجح (احتمال أكثر من 50%) ألا تستفيد الشركة من جزء من الأصل الضريبي المؤجل، تُكوِّن له <b>مخصص تقييم</b> <span class="term">Valuation Allowance</span>.</p>
+<div class="callout key"><b class="lbl">المعادلة</b><div><span class="fx-inline">Income Tax Expense = Current Tax Payable + Δ DTL − Δ DTA</span></div></div>
+
+<h4>ج. الالتزامات المحتملة <span class="term">Contingencies</span></h4>
+<table class="t">
+  <tr><th>الاحتمال</th><th>US GAAP</th></tr>
+  <tr><td>محتمل <span class="term">Probable</span> + يمكن تقديره</td><td>يُسجَّل التزامًا ويُفصح عنه</td></tr>
+  <tr><td>ممكن بشكل معقول <span class="term">Reasonably Possible</span></td><td>إفصاح فقط</td></tr>
+  <tr><td>بعيد <span class="term">Remote</span></td><td>لا شيء</td></tr>
+</table>
+<ul>
+  <li>إذا كان التقدير مدى (مثلًا من 100 إلى 300 ألف) ولا يوجد رقم أفضل: US GAAP تسجّل <b>الحد الأدنى</b>، وIFRS تسجّل <b>منتصف المدى</b>.</li>
+  <li>كلمة "محتمل" في IFRS تعني أكثر من 50%، وهي عتبة أقل من US GAAP. ويسمى الالتزام في IFRS "مخصصًا" <span class="term">Provision</span>.</li>
+  <li><b>الأرباح المحتملة</b> <span class="term">Gain Contingencies</span> لا تُسجَّل أبدًا قبل تحققها، احترامًا لمبدأ الحيطة.</li>
+</ul>
+
+<h3 id="s6">6. حقوق الملكية <span class="term">Equity</span></h3>
+<ul>
+  <li><b>إصدار الأسهم:</b> القيمة الاسمية <span class="term">Par Value</span> تُسجَّل في حساب رأس المال، والزيادة في <span class="term">Additional Paid-in Capital</span>.</li>
+  <li><b>أسهم الخزينة</b> <span class="term">Treasury Stock</span>: أسهم تشتريها الشركة من السوق. تُسجَّل بالتكلفة وتُطرح من حقوق الملكية. ولا يظهر ربح أو خسارة في قائمة الدخل عند إعادة بيعها.</li>
+  <li><b>التوزيعات النقدية:</b> تُخفّض الأرباح المحتجزة في <b>تاريخ الإعلان</b> <span class="term">Declaration Date</span>، وتصبح التزامًا من ذلك التاريخ.</li>
+  <li><b>توزيعات الأسهم الصغيرة</b> (أقل من 20% إلى 25%): تُسجَّل <b>بالقيمة العادلة</b>. أما <b>الكبيرة</b> فتُسجَّل بالقيمة الاسمية.</li>
+  <li><b>تجزئة الأسهم</b> <span class="term">Stock Split</span>: لا قيد محاسبي، يزيد عدد الأسهم وتنخفض القيمة الاسمية بنفس النسبة.</li>
+</ul>
+<div class="callout key"><b class="lbl">تذكّر</b><div>توزيعات الأسهم والتجزئة <b>لا تغيّر إجمالي حقوق الملكية</b>، فقط تعيد ترتيب بنودها.</div></div>
+
+<h3 id="s7">7. الاعتراف بالإيراد <span class="term">Revenue Recognition — ASC 606 / IFRS 15</span></h3>
+<p>المعياران الأمريكي والدولي متطابقان تقريبًا هنا، ويقومان على خمس خطوات:</p>
+<ol class="steps-list">
+  <li><b>تحديد العقد</b> مع العميل <span class="term">Identify the contract</span></li>
+  <li><b>تحديد التزامات الأداء</b> المنفصلة <span class="term">Identify performance obligations</span></li>
+  <li><b>تحديد سعر المعاملة</b> <span class="term">Determine the transaction price</span>، بما فيه أي مبالغ متغيرة متوقعة</li>
+  <li><b>توزيع السعر</b> على الالتزامات حسب أسعار البيع المستقلة لكل منها <span class="term">Allocate (standalone selling prices)</span></li>
+  <li><b>الاعتراف بالإيراد</b> عند الوفاء بكل التزام <span class="term">Recognize when (or as) satisfied</span>: في لحظة معينة، أو على مدى فترة</li>
+</ol>
+<div class="callout tip">${ic('info','sm')}<div>لحفظ الترتيب: <b>عقد ← التزامات ← سعر ← توزيع ← اعتراف</b>.</div></div>
+
+<h3 id="s8">8. أهم الفروقات بين <span class="term">US GAAP</span> و <span class="term">IFRS</span></h3>
+<table class="t">
+  <tr><th>البند</th><th>US GAAP</th><th>IFRS</th></tr>
+  <tr><td>طريقة LIFO</td><td>مسموحة</td><td>ممنوعة</td></tr>
+  <tr><td>عكس تخفيض المخزون</td><td>ممنوع</td><td>مسموح</td></tr>
+  <tr><td>إعادة تقييم الأصول الثابتة</td><td>ممنوعة</td><td>مسموحة</td></tr>
+  <tr><td>اختبار الهبوط</td><td>خطوتان (تدفقات غير مخصومة)</td><td>خطوة واحدة (القيمة القابلة للاسترداد)</td></tr>
+  <tr><td>عكس خسارة الهبوط</td><td>ممنوع</td><td>مسموح (ما عدا الشهرة)</td></tr>
+  <tr><td>تكاليف التطوير</td><td>مصروف</td><td>تُرسمَل بشروط</td></tr>
+  <tr><td>الالتزام المحتمل (مدى)</td><td>الحد الأدنى</td><td>منتصف المدى</td></tr>
+  <tr><td>الفوائد المدفوعة في التدفقات</td><td>تشغيلي</td><td>تشغيلي أو تمويلي</td></tr>
+  <tr><td>إيجارات المستأجر</td><td>نموذجان: تمويلي وتشغيلي</td><td>نموذج واحد</td></tr>
+</table>
+`,
+
+/* ---------- الملخص ---------- */
+summary: `
+<div class="sum-grid">
+  <div class="sum-box"><h4>القوائم المالية</h4><ul>
+    <li>4 قوائم + الإيضاحات. الميزانية في لحظة، والباقي عن فترة.</li>
+    <li>OCI: سندات AFS، ترجمة العملات، التقاعد، تحوطات التدفق النقدي.</li>
+    <li>التقارير المتكاملة: 6 رؤوس أموال.</li></ul></div>
+  <div class="sum-box"><h4>التدفقات النقدية</h4><ul>
+    <li>الفوائد المدفوعة والمقبوضة والتوزيعات المقبوضة ← <b>تشغيلي</b> (GAAP).</li>
+    <li>التوزيعات المدفوعة ← <b>تمويلي</b>.</li>
+    <li>غير المباشرة: + إهلاك، − ربح بيع أصل، أصل متداول عكس النقد، التزام متداول مع النقد.</li></ul></div>
+  <div class="sum-box"><h4>الاستثمارات والتوحيد</h4><ul>
+    <li>أقل من 20%: قيمة عادلة. 20% إلى 50%: حقوق ملكية. أكثر من 50%: توحيد.</li>
+    <li>التوحيد: استبعاد المعاملات البينية + حقوق غير المسيطرين.</li>
+    <li>AFS ← OCI. Trading والأسهم ← صافي الدخل. HTM ← تكلفة مطفأة.</li></ul></div>
+  <div class="sum-box"><h4>المخزون والذمم</h4><ul>
+    <li>ارتفاع الأسعار: FIFO أعلى ربح، LIFO أقل ربح وأقل ضريبة.</li>
+    <li>LIFO ممنوعة في IFRS. عكس التخفيض ممنوع في GAAP.</li>
+    <li>الأعمار تحسب <b>رصيد المخصص المطلوب</b>، وليس المصروف.</li></ul></div>
+  <div class="sum-box"><h4>الأصول الثابتة وغير الملموسة</h4><ul>
+    <li>DDB لا يطرح القيمة المتبقية في الحساب.</li>
+    <li>الهبوط: GAAP خطوتان، IFRS خطوة واحدة ويسمح بالعكس.</li>
+    <li>الشهرة لا تُطفأ وتُختبر سنويًا. التطوير يُرسمَل في IFRS فقط.</li></ul></div>
+  <div class="sum-box"><h4>الالتزامات</h4><ul>
+    <li>الإيجار أكثر من 12 شهرًا: أصل حق استخدام + التزام. تمويلي إذا تحقق أي شرط من 5.</li>
+    <li>DTL: ضريبة أقل الآن. DTA: ضريبة أكثر الآن. الفروقات الدائمة بلا ضريبة مؤجلة.</li>
+    <li>المحتمل: GAAP يسجل الحد الأدنى للمدى، وIFRS المنتصف.</li></ul></div>
+  <div class="sum-box"><h4>حقوق الملكية</h4><ul>
+    <li>أسهم الخزينة بالتكلفة، تُطرح من حقوق الملكية، بلا ربح أو خسارة.</li>
+    <li>توزيعات الأسهم الصغيرة بالقيمة العادلة، والكبيرة بالاسمية.</li>
+    <li>التوزيعات والتجزئة لا تغيّر إجمالي حقوق الملكية.</li></ul></div>
+  <div class="sum-box"><h4>الاعتراف بالإيراد</h4><ul>
+    <li>عقد ← التزامات أداء ← سعر ← توزيع ← اعتراف.</li>
+    <li>التوزيع حسب أسعار البيع المستقلة.</li>
+    <li>الاعتراف في لحظة أو على مدى فترة.</li></ul></div>
+</div>
+`,
+
+/* ---------- البطاقات ---------- */
+cards: [
+  {f:'Comprehensive Income', b:'صافي الدخل + الدخل الشامل الآخر (OCI)'},
+  {f:'أين تُصنَّف الفوائد المدفوعة في قائمة التدفقات النقدية (US GAAP)؟', b:'نشاط تشغيلي'},
+  {f:'أين تُصنَّف التوزيعات المدفوعة؟', b:'نشاط تمويلي'},
+  {f:'Indirect Method: زيادة الذمم المدينة', b:'تُطرح من صافي الدخل (الأصل المتداول يتحرك عكس النقد)'},
+  {f:'Indirect Method: ربح بيع أصل ثابت', b:'يُطرح من صافي الدخل، لأن النقد كله يظهر في الأنشطة الاستثمارية'},
+  {f:'Equity Method', b:'ملكية 20% إلى 50% مع تأثير جوهري. الاستثمار يزيد بنصيب الأرباح وينقص بالتوزيعات المستلمة'},
+  {f:'Noncontrolling Interest', b:'نصيب المساهمين الآخرين في الشركة التابعة، ويظهر ضمن حقوق الملكية في القوائم الموحدة'},
+  {f:'Integrated Reporting: رؤوس الأموال الستة', b:'المالي، المصنَّع، الفكري، البشري، الاجتماعي والعلاقات، الطبيعي'},
+  {f:'Aging Method', b:'يحسب رصيد مخصص الديون المطلوب في آخر المدة (منهج الميزانية)'},
+  {f:'FIFO عند ارتفاع الأسعار', b:'أقل تكلفة مبيعات، أعلى ربح، أعلى ضريبة، ومخزون آخر المدة بأسعار حديثة'},
+  {f:'LIFO عند ارتفاع الأسعار', b:'أعلى تكلفة مبيعات، أقل ربح، أقل ضريبة'},
+  {f:'LIFO Conformity Rule', b:'من يستخدم LIFO ضريبيًا في أمريكا يجب أن يستخدمها في تقاريره المالية'},
+  {f:'LCNRV', b:'الأقل من التكلفة وصافي القيمة القابلة للتحقق (سعر البيع − تكاليف الإكمال والبيع). يُطبق مع FIFO والمتوسط'},
+  {f:'AFS Debt Securities', b:'بالقيمة العادلة، والمكاسب والخسائر غير المحققة تذهب إلى OCI'},
+  {f:'Trading Securities', b:'بالقيمة العادلة، والمكاسب والخسائر غير المحققة تذهب إلى صافي الدخل'},
+  {f:'Double-Declining Balance', b:'(2 ÷ العمر) × القيمة الدفترية أول السنة، دون طرح القيمة المتبقية في الحساب'},
+  {f:'Impairment في US GAAP', b:'خطوتان: اختبار الاسترداد بالتدفقات غير المخصومة، ثم الخسارة = القيمة الدفترية − القيمة العادلة'},
+  {f:'Recoverable Amount في IFRS', b:'الأعلى من: القيمة العادلة ناقص تكاليف البيع، والقيمة الاستخدامية'},
+  {f:'Goodwill', b:'لا تُطفأ، وتُختبر للهبوط سنويًا، وتنشأ فقط من الاستحواذ'},
+  {f:'Development Costs', b:'مصروف في US GAAP، وتُرسمَل في IFRS إذا تحققت الشروط'},
+  {f:'Finance Lease: الشروط الخمسة', b:'نقل الملكية، خيار شراء مؤكد، الجزء الأكبر من العمر، القيمة الحالية تقارب القيمة العادلة، أصل متخصص'},
+  {f:'Operating Lease في قائمة الدخل', b:'مصروف إيجار واحد بالقسط الثابت'},
+  {f:'Deferred Tax Liability', b:'تنشأ عندما تدفع ضريبة أقل الآن وأكثر لاحقًا، مثل الإهلاك الضريبي المعجَّل'},
+  {f:'Permanent Difference', b:'فرق لا ينعكس أبدًا، مثل فوائد سندات البلديات والغرامات، ولا ينشأ عنه ضريبة مؤجلة'},
+  {f:'Valuation Allowance', b:'يُخفّض الأصل الضريبي المؤجل إذا كان من المرجح (أكثر من 50%) عدم الاستفادة منه'},
+  {f:'Loss Contingency: محتمل ويمكن تقديره', b:'يُسجَّل التزامًا. وإذا كان مدى بلا تقدير أفضل: الحد الأدنى في GAAP، والمنتصف في IFRS'},
+  {f:'Treasury Stock', b:'يُسجَّل بالتكلفة ويُطرح من حقوق الملكية، ولا ربح أو خسارة عند إعادة البيع'},
+  {f:'Small Stock Dividend', b:'أقل من 20% إلى 25%، ويُسجَّل بالقيمة العادلة'},
+  {f:'ASC 606: الخطوات الخمس', b:'العقد ← التزامات الأداء ← سعر المعاملة ← التوزيع ← الاعتراف'},
+  {f:'Revaluation Model', b:'مسموح في IFRS للأصول الثابتة، وممنوع في US GAAP'}
+],
+
+/* ---------- الخريطة الذهنية ---------- */
+map: {center:'التقارير المالية الخارجية', en:'External Financial Reporting', branches:[
+  {t:'القوائم المالية', c:'#1e40af', items:['الميزانية','قائمة الدخل','حقوق الملكية','الإيضاحات','OCI','حدود القوائم','التقارير المتكاملة']},
+  {t:'التدفقات النقدية', c:'#0f766e', items:['تشغيلي','استثماري','تمويلي','الطريقة المباشرة','الطريقة غير المباشرة','العمليات غير النقدية']},
+  {t:'الاستثمارات والتوحيد', c:'#7c3aed', items:['أقل من 20%: قيمة عادلة','20–50%: حقوق ملكية','أكثر من 50%: توحيد','HTM / AFS / Trading','حقوق غير المسيطرين']},
+  {t:'الأصول', c:'#b45309', items:['الذمم والمخصص','المخزون FIFO/LIFO','LCNRV','الإهلاك','هبوط القيمة','غير الملموسة والشهرة']},
+  {t:'الالتزامات', c:'#be123c', items:['الإيجارات ASC 842','الضرائب المؤجلة DTL/DTA','مخصص التقييم','الالتزامات المحتملة']},
+  {t:'حقوق الملكية', c:'#0369a1', items:['إصدار الأسهم','أسهم الخزينة','التوزيعات النقدية','توزيعات الأسهم','التجزئة']},
+  {t:'الإيراد', c:'#15803d', items:['تحديد العقد','التزامات الأداء','سعر المعاملة','التوزيع','الاعتراف']},
+  {t:'GAAP مقابل IFRS', c:'#475569', items:['LIFO','عكس تخفيض المخزون','إعادة التقييم','اختبار الهبوط','تكاليف التطوير','المدى في المحتمل']}
+]},
+
+/* ---------- أمثلة محلولة ---------- */
+examples: [
+  {t:'طرق تقييم المخزون', tag:'Inventory',
+   q:`<p>شركة تستخدم الجرد الدوري، وبياناتها لهذا العام:</p>
+      <table class="t"><tr><th>البيان</th><th>الوحدات</th><th>التكلفة للوحدة</th></tr>
+      <tr><td>مخزون أول المدة</td><td class="en">100</td><td class="en">$10</td></tr>
+      <tr><td>المشتريات الأولى</td><td class="en">200</td><td class="en">$12</td></tr>
+      <tr><td>المشتريات الثانية</td><td class="en">100</td><td class="en">$15</td></tr></table>
+      <p>باعت الشركة 250 وحدة. احسب تكلفة المبيعات ومخزون آخر المدة بالطرق الثلاث.</p>`,
+   s:`<p><b>المتاح للبيع:</b> 400 وحدة بتكلفة <span class="en">1,000 + 2,400 + 1,500 = $4,900</span>. مخزون آخر المدة = 150 وحدة.</p>
+      <p><b>FIFO:</b> تكلفة المبيعات = <span class="en">100×10 + 150×12 = $2,800</span>. مخزون آخر المدة = <span class="en">50×12 + 100×15 = $2,100</span></p>
+      <p><b>LIFO:</b> تكلفة المبيعات = <span class="en">100×15 + 150×12 = $3,300</span>. مخزون آخر المدة = <span class="en">50×12 + 100×10 = $1,600</span></p>
+      <p><b>المتوسط المرجّح:</b> <span class="en">4,900 ÷ 400 = $12.25</span>. تكلفة المبيعات = <span class="en">250 × 12.25 = $3,062.50</span>. مخزون آخر المدة = <span class="en">$1,837.50</span></p>
+      <div class="callout key"><b class="lbl">التحقق</b><div>في كل طريقة: تكلفة المبيعات + مخزون آخر المدة = 4,900. والأسعار ترتفع، لذلك LIFO أعطت أعلى تكلفة مبيعات وأقل ربح.</div></div>`},
+  {t:'طرق الإهلاك', tag:'Depreciation',
+   q:`<p>آلة تكلفتها <span class="en">$50,000</span>، وقيمتها المتبقية <span class="en">$5,000</span>، وعمرها 5 سنوات. احسب إهلاك السنة الأولى والثانية بطريقة القسط الثابت، وDDB، وSYD.</p>`,
+   s:`<p><b>القسط الثابت:</b> <span class="en">(50,000 − 5,000) ÷ 5 = $9,000</span> لكل سنة.</p>
+      <p><b>DDB:</b> المعدل = 2 ÷ 5 = 40%.<br>السنة 1: <span class="en">50,000 × 40% = $20,000</span> (القيمة الدفترية تصبح 30,000)<br>السنة 2: <span class="en">30,000 × 40% = $12,000</span></p>
+      <p><b>SYD:</b> مجموع السنين = 1+2+3+4+5 = 15، ومبلغ الإهلاك = 45,000.<br>السنة 1: <span class="en">45,000 × 5/15 = $15,000</span><br>السنة 2: <span class="en">45,000 × 4/15 = $12,000</span></p>
+      <div class="callout trap"><b class="lbl">فخ</b><div>من يطرح القيمة المتبقية في DDB يحصل على 18,000 في السنة الأولى، وهو خطأ.</div></div>`},
+  {t:'التدفق النقدي التشغيلي بالطريقة غير المباشرة', tag:'Cash Flows',
+   q:`<p>المعلومات التالية لشركة عن السنة الحالية:</p>
+      <table class="t"><tr><td>صافي الدخل</td><td class="en">$120,000</td></tr><tr><td>الإهلاك</td><td class="en">$30,000</td></tr>
+      <tr><td>ربح بيع معدات</td><td class="en">$8,000</td></tr><tr><td>زيادة الذمم المدينة</td><td class="en">$15,000</td></tr>
+      <tr><td>نقص المخزون</td><td class="en">$6,000</td></tr><tr><td>زيادة الدائنين</td><td class="en">$9,000</td></tr>
+      <tr><td>نقص المصروفات المستحقة</td><td class="en">$4,000</td></tr></table>
+      <p>احسب صافي النقد من الأنشطة التشغيلية.</p>`,
+   s:`<table class="t"><tr><td>صافي الدخل</td><td class="en">120,000</td></tr><tr><td>+ الإهلاك</td><td class="en plus">+30,000</td></tr>
+      <tr><td>− ربح بيع المعدات</td><td class="en minus">−8,000</td></tr><tr><td>− زيادة الذمم</td><td class="en minus">−15,000</td></tr>
+      <tr><td>+ نقص المخزون</td><td class="en plus">+6,000</td></tr><tr><td>+ زيادة الدائنين</td><td class="en plus">+9,000</td></tr>
+      <tr><td>− نقص المستحقات</td><td class="en minus">−4,000</td></tr><tr class="sum"><td>= النقد من الأنشطة التشغيلية</td><td class="en">$138,000</td></tr></table>`},
+  {t:'هبوط القيمة: الفرق بين GAAP و IFRS', tag:'Impairment',
+   q:`<p>معدات قيمتها الدفترية <span class="en">$500,000</span>. التدفقات المستقبلية غير المخصومة <span class="en">$520,000</span>، والقيمة العادلة <span class="en">$430,000</span>، وتكاليف البيع <span class="en">$10,000</span>، والقيمة الاستخدامية (تدفقات مخصومة) <span class="en">$450,000</span>. احسب خسارة الهبوط وفق المعيارين.</p>`,
+   s:`<p><b>US GAAP:</b> اختبار الاسترداد: التدفقات غير المخصومة (520,000) أكبر من القيمة الدفترية (500,000)، إذن <b>لا هبوط</b>، والخسارة = صفر.</p>
+      <p><b>IFRS:</b> القيمة القابلة للاسترداد = الأعلى من (430,000 − 10,000 = 420,000) و(450,000) = <b>450,000</b>.<br>الخسارة = <span class="en">500,000 − 450,000 = $50,000</span></p>
+      <div class="callout key"><b class="lbl">الدرس</b><div>نفس الأصل قد يُسجَّل له هبوط في IFRS ولا يُسجَّل في GAAP، لأن اختبار GAAP الأول يستخدم تدفقات غير مخصومة، وهي رقم كبير يصعب أن تقل عنه القيمة الدفترية.</div></div>`},
+  {t:'الضرائب المؤجلة', tag:'Income Taxes',
+   q:`<p>الربح المحاسبي قبل الضريبة <span class="en">$200,000</span>. الإهلاك الضريبي أكبر من المحاسبي بـ <span class="en">$40,000</span> (فرق مؤقت). ويتضمن الربح المحاسبي فوائد سندات بلدية معفاة بـ <span class="en">$10,000</span>. نسبة الضريبة 25%. احسب الضريبة المستحقة، والتغير في الالتزام المؤجل، ومصروف الضريبة.</p>`,
+   s:`<p><b>الربح الضريبي:</b> <span class="en">200,000 − 40,000 − 10,000 = $150,000</span><br><b>الضريبة المستحقة الآن:</b> <span class="en">150,000 × 25% = $37,500</span></p>
+      <p><b>زيادة DTL:</b> <span class="en">40,000 × 25% = $10,000</span>. الفرق الدائم لا يدخل هنا.</p>
+      <p><b>مصروف الضريبة:</b> <span class="en">37,500 + 10,000 = $47,500</span></p>
+      <div class="callout tip">${ic('info','sm')}<div>للتحقق: (200,000 − 10,000) × 25% = 47,500. المعدل الفعلي 23.75% أقل من 25% بسبب الفرق الدائم.</div></div>`},
+  {t:'مخصص الديون بطريقة الأعمار', tag:'Receivables',
+   q:`<table class="t"><tr><th>عمر الدين</th><th>الرصيد</th><th>نسبة عدم التحصيل</th></tr>
+      <tr><td>غير مستحق</td><td class="en">$200,000</td><td class="en">1%</td></tr><tr><td>31 إلى 60 يومًا</td><td class="en">$50,000</td><td class="en">5%</td></tr>
+      <tr><td>61 إلى 90 يومًا</td><td class="en">$30,000</td><td class="en">20%</td></tr><tr><td>أكثر من 90 يومًا</td><td class="en">$10,000</td><td class="en">50%</td></tr></table>
+      <p>رصيد المخصص قبل التسوية <span class="en">$4,000</span> دائن. احسب مصروف الديون المشكوك فيها.</p>`,
+   s:`<p><b>الرصيد المطلوب:</b> <span class="en">2,000 + 2,500 + 6,000 + 5,000 = $15,500</span></p>
+      <p><b>المصروف:</b> <span class="en">15,500 − 4,000 = $11,500</span></p>
+      <p>ولو كان رصيد المخصص قبل التسوية <b>مدينًا</b> بـ 1,000، لكان المصروف <span class="en">15,500 + 1,000 = $16,500</span>.</p>`},
+  {t:'الاعتراف بالإيراد: توزيع السعر', tag:'Revenue',
+   q:`<p>باعت شركة جهازًا مع عقد صيانة لمدة سنتين بسعر إجمالي <span class="en">$10,000</span>. سعر البيع المستقل للجهاز <span class="en">$9,000</span>، وللصيانة <span class="en">$3,000</span>. كيف يُعترف بالإيراد؟</p>`,
+   s:`<p><b>الخطوة 2:</b> التزاما أداء منفصلان: الجهاز، والصيانة.</p>
+      <p><b>الخطوة 4:</b> مجموع الأسعار المستقلة = 12,000.<br>الجهاز: <span class="en">10,000 × 9/12 = $7,500</span><br>الصيانة: <span class="en">10,000 × 3/12 = $2,500</span></p>
+      <p><b>الخطوة 5:</b> إيراد الجهاز 7,500 يُعترف به عند التسليم (في لحظة)، وإيراد الصيانة 2,500 يُوزَّع على سنتين بمعدل 1,250 في السنة (على مدى فترة).</p>`}
+],
+
+/* أسئلة التدريب تُسحب تلقائيًا من بنك الأسئلة (t:'1A') */
+practice: true
+};
+
+/* أهداف التعلم */
 const LOS = {};
+LOS['1A'] = [
+  'التعرف على القوائم المالية الأربع والإيضاحات، والغرض من كل منها ومستخدميها.',
+  'معرفة حدود القوائم المالية وأثرها على التحليل.',
+  'إعداد قائمة دخل متعددة المراحل، وتمييز بنود الدخل الشامل الآخر.',
+  'تصنيف التدفقات النقدية إلى تشغيلية واستثمارية وتمويلية، وإعداد التدفق التشغيلي بالطريقة غير المباشرة.',
+  'فهم أساسيات القوائم الموحدة، والاستبعادات البينية، وحقوق غير المسيطرين، وطريقة حقوق الملكية.',
+  'شرح مفهوم التقارير المتكاملة ورؤوس الأموال الستة.',
+  'المحاسبة عن الذمم المدينة ومخصص الديون بطريقتي النسبة من المبيعات والأعمار.',
+  'مقارنة طرق تقييم المخزون وأثرها على الربح والضريبة، وتطبيق LCNRV.',
+  'تصنيف الاستثمارات في الأوراق المالية ومعرفة أين يظهر التغير في قيمتها.',
+  'احتساب الإهلاك بالطرق المختلفة، وتطبيق اختبار الهبوط وفق المعيارين.',
+  'معالجة الأصول غير الملموسة والشهرة وتكاليف البحث والتطوير.',
+  'المحاسبة عن عقود الإيجار للمستأجر، والتمييز بين التمويلي والتشغيلي.',
+  'التمييز بين الفروقات المؤقتة والدائمة، وحساب الضرائب المؤجلة ومصروف الضريبة.',
+  'تحديد متى يُسجَّل الالتزام المحتمل ومتى يُفصح عنه فقط.',
+  'المحاسبة عن معاملات حقوق الملكية: إصدار الأسهم، أسهم الخزينة، التوزيعات، التجزئة.',
+  'تطبيق خطوات الاعتراف بالإيراد الخمس.',
+  'معرفة أهم الفروقات بين US GAAP و IFRS.',
+  'تقييم أثر الاختيارات المحاسبية على القوائم والنسب المالية.'
+];
 
 /* =========================================================
    2) بنك الأسئلة والحالات العملية وورقة القوانين
@@ -466,11 +968,111 @@ const BANK = [
    ex:'الفصل بين المهام يعني ألا يجمع شخص واحد بين: التفويض بالعملية (Authorization)، وتسجيلها (Recordkeeping)، وحيازة الأصل نفسه (Custody). من يجمع اثنتين منها يستطيع الاختلاس ثم إخفاءه.'},
   {id:'q12',t:'1B',q:'Using the high-low method: at the highest activity level of 5,000 units, total cost was $32,000; at the lowest level of 3,000 units, total cost was $24,000. What is the estimated total fixed cost?',
    o:['$20,000','$8,000','$4,000','$12,000'],a:3,
-   ex:'التكلفة المتغيرة للوحدة = (32,000 − 24,000) ÷ (5,000 − 3,000) = 4$. التكلفة الثابتة = 32,000 − (5,000 × 4) = 12,000$.'}
+   ex:'التكلفة المتغيرة للوحدة = (32,000 − 24,000) ÷ (5,000 − 3,000) = 4$. التكلفة الثابتة = 32,000 − (5,000 × 4) = 12,000$.'},
+  {id:'a1',t:'1A',q:'Under U.S. GAAP, how should interest paid on a bank loan be classified in the statement of cash flows?',
+   qAr:'وفق المعايير الأمريكية، كيف تُصنَّف الفوائد المدفوعة على قرض بنكي في قائمة التدفقات النقدية؟',
+   o:['Operating activities','Investing activities','Financing activities','It is not reported'],a:0,
+   ex:'وفق US GAAP: الفوائد المدفوعة والمقبوضة والتوزيعات المقبوضة كلها أنشطة تشغيلية. الفخ: كثيرون يختارون "تمويلي" لأن القرض نفسه تمويلي، لكن الفائدة تمر بقائمة الدخل فهي تشغيلية. أما IFRS فتسمح بتصنيفها تشغيلية أو تمويلية.'},
+  {id:'a2',t:'1A',q:'Which inventory cost flow method is prohibited under IFRS?',
+   qAr:'أي طريقة لتقييم المخزون ممنوعة وفق المعايير الدولية IFRS؟',
+   o:['FIFO','Weighted average','LIFO','Specific identification'],a:2,
+   ex:'IFRS تمنع LIFO، بينما US GAAP تسمح بها. وهذا من أشهر الفروقات بين المعيارين.'},
+  {id:'a3',t:'1A',q:'During a period of steadily rising prices, which inventory method will generally report the highest net income?',
+   qAr:'في فترة ارتفاع مستمر للأسعار، أي طريقة للمخزون تُظهر عادةً أعلى صافي دخل؟',
+   o:['LIFO','FIFO','Weighted average','All methods report the same income'],a:1,
+   ex:'مع FIFO تُحمَّل تكلفة المبيعات بالأسعار القديمة الأرخص، فتكون التكلفة أقل والربح أعلى. وفي المقابل تكون الضريبة أعلى أيضًا.'},
+  {id:'a4',t:'1A',q:'A company reports net income of $80,000, depreciation of $12,000, a gain on sale of equipment of $2,000, an increase in accounts receivable of $5,000, and an increase in accounts payable of $3,000. What is cash flow from operating activities under the indirect method?',
+   qAr:'شركة صافي دخلها 80,000$، والإهلاك 12,000$، وربح بيع معدات 2,000$، وزادت الذمم المدينة 5,000$، وزاد الدائنون 3,000$. كم النقد من الأنشطة التشغيلية بالطريقة غير المباشرة؟',
+   o:['$88,000','$92,000','$84,000','$98,000'],a:0,
+   ex:'80,000 + 12,000 (إهلاك) − 2,000 (ربح بيع) − 5,000 (زيادة ذمم) + 3,000 (زيادة دائنين) = 88,000$. الفخ: إضافة ربح البيع بدل طرحه تعطي 92,000.'},
+  {id:'a5',t:'1A',q:'A company faces a lawsuit. A loss is probable and is estimated to be between $100,000 and $300,000, with no amount in the range more likely than any other. Under U.S. GAAP, the company should:',
+   qAr:'شركة تواجه دعوى قضائية، والخسارة محتملة وتقديرها بين 100,000$ و300,000$ دون رقم أرجح من غيره. ماذا تفعل الشركة وفق المعايير الأمريكية؟',
+   o:['Accrue $100,000 and disclose the possible additional loss','Accrue $200,000','Accrue $300,000','Disclose only, with no accrual'],a:0,
+   ex:'في US GAAP، إذا كانت الخسارة محتملة وتقديرها مدى بلا رقم أفضل، تُسجَّل بالحد الأدنى (100,000) ويُفصح عن احتمال خسارة إضافية حتى 300,000. أما IFRS فتسجل منتصف المدى (200,000).'},
+  {id:'a6',t:'1A',q:'Under U.S. GAAP, the first step of the impairment test for long-lived assets held for use compares the carrying amount of the asset with:',
+   qAr:'وفق المعايير الأمريكية، الخطوة الأولى في اختبار هبوط قيمة الأصول طويلة الأجل المحتفظ بها للاستخدام تقارن القيمة الدفترية مع:',
+   o:['The asset\'s fair value','The sum of undiscounted future cash flows','The present value of future cash flows','The asset\'s value in use'],a:1,
+   ex:'الخطوة الأولى في US GAAP (اختبار الاسترداد) تستخدم مجموع التدفقات المستقبلية غير المخصومة. إذا كانت القيمة الدفترية أكبر منها، تُقاس الخسارة في الخطوة الثانية بالفرق عن القيمة العادلة. أما "القيمة الاستخدامية" فهي من مفاهيم IFRS.'},
+  {id:'a7',t:'1A',q:'Unrealized holding gains on available-for-sale debt securities are reported in:',
+   qAr:'أين تُعرض المكاسب غير المحققة على سندات الدين المتاحة للبيع؟',
+   o:['Net income','Other comprehensive income','Retained earnings directly','They are not recognized'],a:1,
+   ex:'سندات AFS تُقاس بالقيمة العادلة، والمكاسب والخسائر غير المحققة تذهب إلى الدخل الشامل الآخر (OCI). أما سندات المتاجرة والأسهم فتذهب مكاسبها إلى صافي الدخل.'},
+  {id:'a8',t:'1A',q:'An investor acquires 30% of the voting common stock of another company and is able to exercise significant influence. The investment should be accounted for using the:',
+   qAr:'مستثمر اشترى 30% من الأسهم العادية لشركة أخرى وأصبح له تأثير جوهري عليها. بأي طريقة يُحاسب عن هذا الاستثمار؟',
+   o:['Fair value method','Consolidation','Equity method','Cost method'],a:2,
+   ex:'الملكية بين 20% و50% مع تأثير جوهري تعني طريقة حقوق الملكية. أكثر من 50% (سيطرة) تعني التوحيد، وأقل من 20% تعني القيمة العادلة.'},
+  {id:'a9',t:'1A',q:'When depreciation for tax purposes exceeds depreciation for financial reporting purposes, the company will record:',
+   qAr:'عندما يكون الإهلاك الضريبي أكبر من الإهلاك المحاسبي، ماذا تسجل الشركة؟',
+   o:['A deferred tax asset','A deferred tax liability','A permanent difference','A valuation allowance'],a:1,
+   ex:'الإهلاك الضريبي الأكبر يعني ربحًا ضريبيًا أقل الآن، فتدفع الشركة ضريبة أقل اليوم وأكثر لاحقًا عندما ينعكس الفرق. هذا التزام ضريبي مؤجل (DTL).'},
+  {id:'a10',t:'1A',q:'Under ASC 842, a lessee signs a 3-year operating lease. Which of the following will appear on the lessee\'s balance sheet?',
+   qAr:'وفق ASC 842، وقّع مستأجر عقد إيجار تشغيلي مدته 3 سنوات. ماذا يظهر في ميزانية المستأجر؟',
+   o:['Nothing; only rent expense is recognized','A right-of-use asset and a lease liability','Only a lease liability','Only a prepaid rent asset'],a:1,
+   ex:'وفق ASC 842 يظهر كل عقد إيجار مدته أكثر من 12 شهرًا في الميزانية، تشغيليًا كان أو تمويليًا: أصل حق استخدام والتزام إيجار. الفرق بين النوعين في طريقة عرض المصروف في قائمة الدخل.'},
+  {id:'a11',t:'1A',q:'Under the five-step revenue recognition model, which step immediately follows identifying the performance obligations in the contract?',
+   qAr:'في نموذج الاعتراف بالإيراد ذي الخطوات الخمس، ما الخطوة التي تأتي مباشرة بعد تحديد التزامات الأداء؟',
+   o:['Identify the contract','Allocate the transaction price','Determine the transaction price','Recognize revenue'],a:2,
+   ex:'الترتيب: 1) تحديد العقد، 2) تحديد التزامات الأداء، 3) تحديد سعر المعاملة، 4) توزيع السعر، 5) الاعتراف بالإيراد.'},
+  {id:'a12',t:'1A',q:'An asset costs $40,000, has a salvage value of $4,000, and a 4-year useful life. Using the double-declining balance method, what is depreciation expense in Year 2?',
+   qAr:'أصل تكلفته 40,000$، وقيمته المتبقية 4,000$، وعمره 4 سنوات. كم إهلاك السنة الثانية بطريقة القسط المتناقص المضاعف؟',
+   o:['$10,000','$9,000','$18,000','$20,000'],a:0,
+   ex:'المعدل = 2 ÷ 4 = 50%. السنة 1: 40,000 × 50% = 20,000، فتصبح القيمة الدفترية 20,000. السنة 2: 20,000 × 50% = 10,000. لا تُطرح القيمة المتبقية في الحساب. أما 9,000 فهو القسط الثابت.'},
+  {id:'a13',t:'1A',q:'Using the aging method, a company estimates that the ending balance of its allowance for doubtful accounts should be $12,000. Before adjustment, the allowance has a $3,000 credit balance. What is bad debt expense for the period?',
+   qAr:'باستخدام طريقة الأعمار، قدّرت شركة أن رصيد مخصص الديون المشكوك فيها في آخر المدة يجب أن يكون 12,000$. وقبل التسوية كان للمخصص رصيد دائن 3,000$. كم مصروف الديون المشكوك فيها؟',
+   o:['$9,000','$12,000','$15,000','$3,000'],a:0,
+   ex:'طريقة الأعمار تحسب الرصيد المطلوب، والمصروف هو الفرق: 12,000 − 3,000 = 9,000. الفخ: اختيار 12,000 على أنه المصروف. ولو كان الرصيد مدينًا 3,000 لكان المصروف 15,000.'},
+  {id:'a14',t:'1A',q:'Which of the following is permitted under IFRS but NOT under U.S. GAAP?',
+   qAr:'أي مما يلي مسموح وفق IFRS وغير مسموح وفق US GAAP؟',
+   o:['Using the LIFO inventory method','Reversing a previously recognized inventory write-down','Capitalizing all research costs','Recognizing a gain contingency before it is realized'],a:1,
+   ex:'IFRS تسمح بعكس تخفيض المخزون في حدود التكلفة الأصلية، وUS GAAP تمنعه. أما LIFO فالعكس: مسموحة في GAAP فقط. وتكاليف البحث مصروف في المعيارين، والأرباح المحتملة لا تُسجَّل في أي منهما.'},
+  {id:'a15',t:'1A',q:'A parent company owns 80% of a subsidiary. The subsidiary reports net income of $100,000. In the consolidated income statement, the net income attributable to the noncontrolling interest is:',
+   qAr:'شركة أم تملك 80% من شركة تابعة صافي دخلها 100,000$. كم صافي الدخل المنسوب لحقوق غير المسيطرين في قائمة الدخل الموحدة؟',
+   o:['$0','$80,000','$100,000','$20,000'],a:3,
+   ex:'يُجمع دخل التابعة كاملًا (100,000) في القوائم الموحدة، ثم يُنسب 20% منه، أي 20,000، لحقوق غير المسيطرين، والباقي 80,000 لمساهمي الشركة الأم.'},
+  {id:'a16',t:'1A',q:'Which of the following is NOT one of the six capitals identified in the International &lt;IR&gt; Framework?',
+   qAr:'أي مما يلي ليس من رؤوس الأموال الستة في إطار التقارير المتكاملة؟',
+   o:['Natural capital','Intellectual capital','Political capital','Social and relationship capital'],a:2,
+   ex:'رؤوس الأموال الستة: المالي، والمصنَّع، والفكري، والبشري، والاجتماعي والعلاقات، والطبيعي. لا يوجد "رأس مال سياسي".'},
+  {id:'a17',t:'1A',q:'A company declares a 10% stock dividend. Under U.S. GAAP, this small stock dividend is recorded at the:',
+   qAr:'أعلنت شركة توزيع أسهم بنسبة 10%. وفق المعايير الأمريكية، بأي قيمة يُسجَّل هذا التوزيع الصغير؟',
+   o:['Par value of the shares','Fair value of the shares','Book value per share','No entry is required'],a:1,
+   ex:'توزيعات الأسهم الصغيرة (أقل من 20% إلى 25%) تُسجَّل بالقيمة العادلة، والكبيرة بالقيمة الاسمية. أما التجزئة فلا تحتاج قيدًا.'}
 ];
 
 /* الحالات العملية (CBQ) */
 const CASES = [
+  {id:'c2',part:1,t:'1A',title:'Atlas Trading — Inventory and Operating Cash Flow',
+   exhibits:[
+     {title:'Exhibit 1: Inventory Records (Periodic System)',html:`
+       <table>
+         <tr><th>Date</th><th>Units</th><th>Unit Cost</th></tr>
+         <tr><td>Beginning inventory, Jan 1</td><td>200</td><td>$20</td></tr>
+         <tr><td>Purchase, March</td><td>300</td><td>$22</td></tr>
+         <tr><td>Purchase, September</td><td>500</td><td>$25</td></tr>
+       </table>
+       <p>Atlas sold <b>700 units</b> during the year. Purchase prices have risen steadily.</p>`},
+     {title:'Exhibit 2: Selected Financial Data',html:`
+       <table>
+         <tr><th>Item</th><th>Amount</th></tr>
+         <tr><td>Net income</td><td>$90,000</td></tr>
+         <tr><td>Depreciation expense</td><td>$25,000</td></tr>
+         <tr><td>Loss on sale of equipment</td><td>$4,000</td></tr>
+         <tr><td>Increase in accounts receivable</td><td>$12,000</td></tr>
+         <tr><td>Increase in inventory</td><td>$8,000</td></tr>
+         <tr><td>Decrease in accounts payable</td><td>$6,000</td></tr>
+       </table>`}
+   ],
+   qs:[
+     {type:'num',q:'Using FIFO, what is the cost of goods sold for the year? (in $)',a:15600,tol:0.5,
+      ex:'FIFO: نبيع الأقدم أولًا: 200×20 + 300×22 + 200×25 = 4,000 + 6,600 + 5,000 = 15,600$.'},
+     {type:'num',q:'Using periodic LIFO, what is the cost of ending inventory? (in $)',a:6200,tol:0.5,
+      ex:'المتبقي 300 وحدة. في LIFO يبقى الأقدم في المخزون: 200×20 + 100×22 = 4,000 + 2,200 = 6,200$.'},
+     {type:'num',q:'Using the indirect method, what is net cash provided by operating activities? (in $)',a:93000,tol:0.5,
+      ex:'90,000 + 25,000 (إهلاك) + 4,000 (خسارة بيع) − 12,000 (زيادة ذمم) − 8,000 (زيادة مخزون) − 6,000 (نقص دائنين) = 93,000$.'},
+     {type:'mcq',q:'Atlas is subject to U.S. income taxes. Given rising prices, which method minimizes current income tax payments, and what reporting constraint applies?',
+      o:['FIFO; no constraint applies','LIFO; it must also be used for financial reporting (LIFO conformity rule)','Weighted average; it must be disclosed in the notes','LIFO; it may be used only for tax purposes'],a:1,
+      ex:'مع ارتفاع الأسعار تعطي LIFO أعلى تكلفة مبيعات وأقل ربح ضريبي. لكن قاعدة التوافق تُلزم من يستخدمها ضريبيًا أن يستخدمها في تقاريره المالية أيضًا.'}
+   ]},
   {id:'c1',part:2,t:'2C',title:'Nova Manufacturing — Pricing and Special Order',
    exhibits:[
      {title:'Exhibit 1: Budget Data',html:`
@@ -505,6 +1107,19 @@ const CASES = [
    3) ورقة القوانين
    ========================================================= */
 const FORMULAS = [
+  {g:'التقارير المالية الخارجية (1A)',items:[
+    {n:'المعادلة المحاسبية',f:'Assets = Liabilities + Equity',p:''},
+    {n:'القسط الثابت',f:'(Cost − Salvage) ÷ Useful life',p:''},
+    {n:'القسط المتناقص المضاعف',f:'DDB = (2 ÷ Life) × Beginning book value',p:'لا تُطرح القيمة المتبقية في الحساب، لكن لا تنزل القيمة الدفترية تحتها.'},
+    {n:'مجموع أرقام السنين',f:'SYD = (Cost − Salvage) × Remaining life ÷ [n(n+1)/2]',p:''},
+    {n:'وحدات الإنتاج',f:'(Cost − Salvage) × Units this year ÷ Total estimated units',p:''},
+    {n:'صافي القيمة القابلة للتحقق',f:'NRV = Expected selling price − Costs to complete and sell',p:'المخزون = الأقل من التكلفة وNRV.'},
+    {n:'مصروف الديون (طريقة الأعمار)',f:'Expense = Required ending allowance − Unadjusted credit balance',p:'إذا كان رصيد المخصص مدينًا فأضفه بدل طرحه.'},
+    {n:'هبوط القيمة US GAAP',f:'If CV > Undiscounted CF → Loss = CV − Fair value',p:''},
+    {n:'هبوط القيمة IFRS',f:'Loss = CV − max(FV − Costs to sell, Value in use)',p:''},
+    {n:'مصروف ضريبة الدخل',f:'Tax expense = Current tax payable + ΔDTL − ΔDTA',p:''},
+    {n:'التدفق التشغيلي (غير المباشرة)',f:'CFO = NI + Dep − Gains + Losses − ΔCurrent assets + ΔCurrent liabilities',p:''}
+  ]},
   {g:'الموازنات والتنبؤ (1B)',items:[
     {n:'طريقة الحد الأعلى والأدنى',f:'Variable rate = (High cost − Low cost) ÷ (High units − Low units)',p:'ثم: التكلفة الثابتة = التكلفة الكلية − (المعدل المتغير × الوحدات).'},
     {n:'معادلة الانحدار',f:'y = a + bx',p:'a التكلفة الثابتة، b التكلفة المتغيرة للوحدة، x مستوى النشاط.'},
@@ -574,7 +1189,7 @@ const FORMULAS = [
    4) الحفظ
    ========================================================= */
 const KEY = 'cma_ar_v1';
-let S = {done:{}, dark:false, examDate:'', los:{}, mistakes:[], history:[]};
+let S = {done:{}, dark:false, examDate:'', los:{}, mistakes:[], history:[], cards:{}};
 function load(){ try{ const d = JSON.parse(localStorage.getItem(KEY)); if(d) S = Object.assign(S,d); }catch(e){} }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 load();
@@ -756,7 +1371,7 @@ function viewTopic(id, sec){
   const done = (S.done[id] || {})[s.k];
   const losList = LOS[id] || [];
   const losDone = losList.filter((_,i) => (S.los[id] || {})[i]).length;
-  const body = (CONTENT[id] && CONTENT[id][s.k]) ? CONTENT[id][s.k] : `
+  const body = (CONTENT[id] && CONTENT[id][s.k]) ? sectionHTML(id, s.k) : `
     <div class="empty">
       <div class="ib">${ic(s.ic,'lg')}</div>
       <h3>${s.ar}</h3>
@@ -793,6 +1408,119 @@ function viewTopic(id, sec){
     <button class="btn ${done ? 'ghost' : 'navy'}" onclick="toggleDone('${id}','${s.k}')">
       ${done ? 'إلغاء علامة الإكمال' : ic('check') + ' تحديد القسم كمكتمل'}
     </button>`;
+  if(CONTENT[id] && CONTENT[id][s.k]){
+    if(s.k === 'cards') mountCards(id);
+    if(s.k === 'practice') mountPractice(id);
+  }
+}
+
+/* ===== عرض أقسام المحتوى ===== */
+function jump(a){ const e = document.getElementById(a); if(e) e.scrollIntoView({behavior:'smooth', block:'start'}); }
+
+function sectionHTML(id, k){
+  const c = CONTENT[id];
+  if(k === 'detailed' || k === 'summary') return `<div class="doc prose">${c[k]}</div>`;
+  if(k === 'map') return mapHTML(c.map);
+  if(k === 'examples') return examplesHTML(c.examples);
+  return '<div id="secBox"></div>';
+}
+
+function mapHTML(m){
+  return `<div class="mm-center"><b>${m.center}</b><span>${m.en}</span></div><div class="mm-stem"></div>
+    <div class="mm-grid">${m.branches.map(b => `<div class="mm-branch" style="--c:${b.c}"><h4>${b.t}</h4>
+      <div class="chips">${b.items.map(x => `<span>${x}</span>`).join('')}</div></div>`).join('')}</div>`;
+}
+
+function examplesHTML(list){
+  return `<p class="muted" style="margin-bottom:12px">حاول حل كل مثال بنفسك أولًا، ثم اضغط «أظهر الحل».</p>` +
+    list.map((e,i) => `<div class="exm"><div class="hd"><span class="n">${i+1}</span><b>${e.t}</b><span class="pill en">${e.tag}</span></div>
+      <div class="bd prose doc">${e.q}<details><summary>${ic('left','sm')} أظهر الحل</summary><div class="sol">${e.s}</div></details></div></div>`).join('');
+}
+
+/* البطاقات */
+let CD = null;
+function mountCards(id){ CD = {id, i:0, flip:false, onlyNew:false}; drawCards(); }
+function cardIdx(){
+  const all = CONTENT[CD.id].cards.map((_,i) => i);
+  const known = S.cards[CD.id] || {};
+  return CD.onlyNew ? all.filter(i => !known[i]) : all;
+}
+function drawCards(){
+  const box = document.getElementById('secBox'); if(!box) return;
+  const list = CONTENT[CD.id].cards, known = S.cards[CD.id] || {};
+  const idx = cardIdx(), nk = list.filter((_,i) => known[i]).length;
+  if(CD.i >= idx.length) CD.i = 0;
+  const top = `<div class="fc-top">
+      <div class="seg-ctl"><button class="${!CD.onlyNew?'on':''}" onclick="CD.onlyNew=false;CD.i=0;CD.flip=false;drawCards()">كل البطاقات</button>
+        <button class="${CD.onlyNew?'on':''}" onclick="CD.onlyNew=true;CD.i=0;CD.flip=false;drawCards()">غير المحفوظة</button></div>
+      <span class="pill ok">حفظت <span class="en">${nk}/${list.length}</span></span></div>`;
+  if(!idx.length){ box.innerHTML = top + `<div class="empty"><div class="ib">${ic('check','lg')}</div><h3>أحسنت!</h3><p>حفظت كل البطاقات في هذا الموضوع.</p></div>`; return; }
+  const c = list[idx[CD.i]];
+  box.innerHTML = top + `
+    <div class="fc ${CD.flip ? 'flip' : ''}" onclick="CD.flip=!CD.flip;this.classList.toggle('flip')">
+      <div class="fc-in">
+        <div class="fc-face"><span class="k pill en">${CD.i+1} / ${idx.length}</span><b>${c.f}</b><span class="hint">اضغط لرؤية الإجابة</span></div>
+        <div class="fc-face fc-back"><b>${c.b}</b><span class="hint">اضغط للرجوع</span></div>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn ghost" onclick="rateCard(false)">${ic('repeat','sm')} راجعها لاحقًا</button>
+      <button class="btn ok" onclick="rateCard(true)">${ic('check','sm')} حفظتها</button>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn ghost sm" onclick="CD.i=(CD.i-1+cardIdx().length)%cardIdx().length;CD.flip=false;drawCards()">${ic('right','sm')} السابقة</button>
+      <button class="btn ghost sm" onclick="CD.i=Math.floor(Math.random()*cardIdx().length);CD.flip=false;drawCards()">${ic('repeat','sm')} عشوائي</button>
+      <button class="btn ghost sm" onclick="CD.i=(CD.i+1)%cardIdx().length;CD.flip=false;drawCards()">التالية ${ic('left','sm')}</button>
+    </div>`;
+}
+function rateCard(ok){
+  const idx = cardIdx(), real = idx[CD.i];
+  S.cards[CD.id] = S.cards[CD.id] || {};
+  if(ok) S.cards[CD.id][real] = 1; else delete S.cards[CD.id][real];
+  save();
+  CD.flip = false;
+  if(!(ok && CD.onlyNew)) CD.i = (CD.i + 1) % Math.max(1, idx.length);
+  drawCards();
+}
+
+/* التدريب التفاعلي */
+let PR = null;
+function mountPractice(id){ PR = {id, qs:shuffle(BANK.filter(q => q.t === id)), i:0, ans:{}, ar:false}; drawPractice(); }
+function drawPractice(){
+  const box = document.getElementById('secBox'); if(!box) return;
+  const n = PR.qs.length;
+  const correct = PR.qs.filter(q => PR.ans[q.id] === q.a).length;
+  if(PR.i >= n){
+    const p = Math.round(correct/n*100);
+    box.innerHTML = `<div style="text-align:center;padding:10px 0">
+      <div class="score-ring" style="--p:${p};--c:${p >= 70 ? 'var(--ok)' : 'var(--bad)'}"><div><b>${p}%</b><span class="en">${correct}/${n}</span></div></div>
+      <h3 style="margin-bottom:6px">${p >= 70 ? 'أداء ممتاز' : 'تحتاج مراجعة أكثر'}</h3>
+      <p class="muted">${p >= 70 ? 'أنت جاهز لهذا الموضوع في الامتحان.' : 'راجع الشرح المفصّل والفخاخ، ثم أعد التدريب.'} الأسئلة الخاطئة أُضيفت إلى «أخطائي».</p>
+      <button class="btn navy" style="margin-top:14px" onclick="mountPractice('${PR.id}')">${ic('repeat','sm')} أعد التدريب</button></div>`;
+    return;
+  }
+  const q = PR.qs[PR.i], v = PR.ans[q.id], done = v !== undefined;
+  box.innerHTML = `
+    <div class="pr-top"><span class="en muted">${PR.i+1}/${n}</span><div class="bar"><i style="width:${PR.i/n*100}%"></i></div>
+      <span class="pill ok en">${correct} ✓</span></div>
+    <div class="q-text">${q.q}</div>
+    ${q.qAr ? `<button class="btn ghost sm" style="margin-top:10px" onclick="PR.ar=!PR.ar;drawPractice()">${PR.ar ? 'إخفاء الترجمة' : 'ترجم السؤال'}</button>
+      ${PR.ar ? `<div class="ar-q">${q.qAr}</div>` : ''}` : ''}
+    <div class="opts">${q.o.map((o,k) => {
+      let cl = '';
+      if(done){ cl = 'locked'; if(k === q.a) cl += ' right'; else if(k === v) cl += ' wrong'; }
+      return `<div class="opt ${cl}" ${done ? '' : `onclick="prPick(${k})"`}><span class="rd"></span><span class="lt">${L[k]}.</span><span class="txt">${o}</span></div>`;
+    }).join('')}</div>
+    ${done ? `<div class="fb ${v === q.a ? 'ok' : 'bad'}"><b>${v === q.a ? 'إجابة صحيحة' : 'إجابة خاطئة. الصحيحة: ' + L[q.a]}</b>${q.ex}</div>
+      <button class="btn navy" style="margin-top:12px" onclick="PR.i++;PR.ar=false;drawPractice()">${PR.i === n-1 ? 'عرض النتيجة' : 'السؤال التالي'} ${ic('left','sm')}</button>` : ''}`;
+}
+function prPick(k){
+  const q = PR.qs[PR.i];
+  PR.ans[q.id] = k;
+  const mi = S.mistakes.indexOf(q.id);
+  if(k === q.a){ if(mi > -1) S.mistakes.splice(mi,1); }
+  else if(mi === -1) S.mistakes.push(q.id);
+  save(); drawPractice();
 }
 
 function toggleDone(id, k){
@@ -1351,7 +2079,7 @@ function viewSettings(){
         <a href="https://wa.me/962779221235" target="_blank">واتساب</a>
         <a href="https://instagram.com/dahshansoft" target="_blank">إنستغرام</a>
       </div>
-      <div class="muted en" style="margin-top:12px;font-size:12px">Version 1.2</div>
+      <div class="muted en" style="margin-top:12px;font-size:12px">Version 1.3</div>
     </div>`;
 }
 
@@ -1362,7 +2090,7 @@ function toggleDark(el){
 }
 function resetAll(){
   if(confirm('هل تريد مسح كل التقدّم والأخطاء ونتائج الامتحانات؟')){
-    S.done = {}; S.los = {}; S.mistakes = []; S.history = []; save(); toast('تم مسح التقدّم');
+    S.done = {}; S.los = {}; S.mistakes = []; S.history = []; S.cards = {}; save(); toast('تم مسح التقدّم');
   }
 }
 
