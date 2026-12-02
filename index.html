@@ -2749,6 +2749,849 @@ LOS['2B'] = [
   'شرح أسعار الصرف وأنواع التعرض لمخاطر العملات وأدوات تمويل التجارة الدولية.'
 ];
 
+/* ================= 2C: تحليل القرارات ================= */
+CONTENT['2C'] = {
+detailed: `
+<div class="toc">
+  <a href="javascript:void(0)" onclick="jump('i1')">1. تحليل التكلفة والحجم والربح</a>
+  <a href="javascript:void(0)" onclick="jump('i2')">2. تعدد المنتجات والضريبة</a>
+  <a href="javascript:void(0)" onclick="jump('i3')">3. التكاليف الملائمة</a>
+  <a href="javascript:void(0)" onclick="jump('i4')">4. القرارات قصيرة الأجل</a>
+  <a href="javascript:void(0)" onclick="jump('i5')">5. التسعير</a>
+  <a href="javascript:void(0)" onclick="jump('i6')">6. هياكل السوق والمرونة</a>
+</div>
+<div class="callout tip">${ic('info','sm')}<div><b>عن هذا الموضوع:</b> هو <b>أثقل موضوع في الامتحان كله: 25% من الجزء الثاني</b>. القاعدة التي تحل معظم أسئلته: <b>قارن فقط الإيرادات والتكاليف التي تختلف بين البدائل في المستقبل</b>، وتجاهل كل ما عدا ذلك.</div></div>
+
+<h3 id="i1">1. تحليل التكلفة والحجم والربح <span class="term">Cost-Volume-Profit (CVP)</span></h3>
+<p>المعادلة الأساسية: <span class="fx-inline">Profit = (P − VC) × Q − FC</span></p>
+<table class="t">
+  <tr><th>المفهوم</th><th>القانون</th></tr>
+  <tr><td>هامش المساهمة للوحدة <span class="term">CM per Unit</span></td><td class="en">Price − Variable cost per unit</td></tr>
+  <tr><td>نسبة هامش المساهمة <span class="term">CM Ratio</span></td><td class="en">CM per unit ÷ Price</td></tr>
+  <tr><td>التعادل بالوحدات</td><td class="en">FC ÷ CM per unit</td></tr>
+  <tr><td>التعادل بالقيمة</td><td class="en">FC ÷ CM ratio</td></tr>
+  <tr><td>الوحدات لتحقيق ربح مستهدف</td><td class="en">(FC + Target profit) ÷ CM per unit</td></tr>
+  <tr><td>هامش الأمان <span class="term">Margin of Safety</span></td><td class="en">Actual (or budgeted) sales − Breakeven sales</td></tr>
+  <tr><td>نسبة هامش الأمان</td><td class="en">Margin of safety ÷ Actual sales</td></tr>
+</table>
+<p><b>افتراضات CVP:</b> السعر والتكلفة المتغيرة للوحدة ثابتان، والتكاليف الثابتة ثابتة داخل المدى الملائم، والمبيعات = الإنتاج، ومزيج المبيعات ثابت.</p>
+<p><b>الرافعة التشغيلية:</b> الشركة ذات التكاليف الثابتة العالية لها نقطة تعادل أعلى ومخاطرة أكبر، لكن أرباحها تقفز بسرعة بعد تجاوز التعادل. و<b>تحليل الحساسية</b> يدرس أثر تغير السعر أو التكلفة على نقطة التعادل والربح.</p>
+
+<h3 id="i2">2. تعدد المنتجات والضريبة</h3>
+<h4>أ. التعادل لعدة منتجات</h4>
+<p>نستخدم <b>هامش المساهمة المرجّح</b> بنسب مزيج المبيعات:</p>
+<p><span class="fx-inline">Weighted CM per unit = Σ (CM of each product × its share in the mix)</span></p>
+<p>ثم التعادل الكلي بالوحدات = التكاليف الثابتة ÷ هامش المساهمة المرجّح، ونوزعه على المنتجات بنسب المزيج.</p>
+<div class="callout trap"><b class="lbl">فخ</b><div>إذا تغير المزيج نحو المنتج ذي الهامش الأعلى تنخفض نقطة التعادل، والعكس صحيح.</div></div>
+<h4>ب. الربح المستهدف بعد الضريبة</h4>
+<p>نحول الربح بعد الضريبة إلى ربح قبل الضريبة أولًا:</p>
+<p><span class="fx-inline">Pre-tax profit = After-tax profit ÷ (1 − t)</span></p>
+
+<h3 id="i3">3. التكاليف الملائمة <span class="term">Relevant Costs</span></h3>
+<p>التكلفة <b>الملائمة</b> للقرار هي التي تتوفر فيها صفتان: <b>مستقبلية</b>، و<b>تختلف بين البدائل</b>.</p>
+<table class="t">
+  <tr><th>نوع التكلفة</th><th>ملائمة؟</th><th>السبب</th></tr>
+  <tr><td>الغارقة <span class="term">Sunk Cost</span></td><td class="minus">لا</td><td>حدثت في الماضي ولا يغيرها أي قرار (مثل تكلفة آلة قديمة)</td></tr>
+  <tr><td>تكلفة الفرصة البديلة <span class="term">Opportunity Cost</span></td><td class="plus">نعم</td><td>المنفعة التي نخسرها من أفضل بديل لم نختره</td></tr>
+  <tr><td>الثابتة القابلة للتجنب <span class="term">Avoidable Fixed</span></td><td class="plus">نعم</td><td>تختفي إذا اتخذنا القرار (مثل راتب مشرف خاص بالمنتج)</td></tr>
+  <tr><td>الثابتة غير القابلة للتجنب والموزعة <span class="term">Allocated Common</span></td><td class="minus">لا</td><td>تبقى في كل الأحوال</td></tr>
+  <tr><td>التكاليف المتغيرة التي تختلف</td><td class="plus">نعم</td><td>تتغير بالقرار</td></tr>
+</table>
+<p>وتسمى المقارنة بين البدائل <b>التحليل الحدي أو التفاضلي</b> <span class="term">Marginal / Incremental Analysis</span>.</p>
+
+<h3 id="i4">4. القرارات قصيرة الأجل</h3>
+<table class="t">
+  <tr><th>القرار</th><th>القاعدة</th></tr>
+  <tr><td>الطلبية الخاصة <span class="term">Special Order</span></td><td>مع طاقة فائضة: اقبل إذا كان السعر أكبر من التكلفة المتغيرة الملائمة (+ أي تكاليف إضافية). وبكامل الطاقة: أضف هامش المساهمة الضائع من المبيعات العادية</td></tr>
+  <tr><td>التصنيع أم الشراء <span class="term">Make or Buy</span></td><td>قارن سعر الشراء بالتكاليف التي <b>نتجنبها</b> إذا اشترينا (المتغيرة + الثابتة القابلة للتجنب)، وأضف أي استخدام بديل للطاقة المحررة</td></tr>
+  <tr><td>البيع أم التشغيل الإضافي <span class="term">Sell or Process Further</span></td><td>شغّل إذا كان الإيراد الإضافي أكبر من التكلفة الإضافية</td></tr>
+  <tr><td>إضافة أو إغلاق قطاع <span class="term">Add / Drop Segment</span></td><td>أغلق فقط إذا كان هامش المساهمة الضائع أقل من التكاليف الثابتة التي ستُوفَّر. التكاليف المشتركة الموزعة لا تدخل</td></tr>
+  <tr><td>الموارد المحدودة <span class="term">Constrained Resource</span></td><td>رتّب المنتجات حسب <b>هامش المساهمة لكل وحدة من المورد المحدود</b>، لا حسب هامش الوحدة</td></tr>
+</table>
+<div class="callout key"><b class="lbl">العوامل النوعية</b><div>الأرقام ليست كل شيء: في قرار الشراء من الخارج مثلًا، فكّر في الجودة، والاعتماد على المورد، وأسرار التصنيع، ومعنويات الموظفين. وفي الطلبية الخاصة: هل ستغضب العملاء الحاليين الذين يدفعون السعر الكامل؟</div></div>
+
+<h3 id="i5">5. التسعير <span class="term">Pricing</span></h3>
+<table class="t">
+  <tr><th>الأسلوب</th><th>الفكرة</th></tr>
+  <tr><td>التكلفة + هامش <span class="term">Cost-plus</span></td><td>السعر = التكلفة × (1 + نسبة الإضافة). بسيط لكنه يتجاهل الطلب والمنافسة</td></tr>
+  <tr><td>التسعير المستهدف <span class="term">Target Pricing</span></td><td>نبدأ بالسعر الذي يقبله السوق</td></tr>
+  <tr><td>التكلفة المستهدفة <span class="term">Target Costing</span></td><td>التكلفة المستهدفة = السعر المستهدف − الربح المطلوب. ثم نصمم المنتج ليحققها، فالتكلفة تتحدد من السعر لا العكس</td></tr>
+  <tr><td>القشط <span class="term">Price Skimming</span></td><td>سعر مرتفع عند الإطلاق للعملاء المستعدين للدفع، ثم يُخفَّض تدريجيًا. يناسب المنتجات المبتكرة</td></tr>
+  <tr><td>الاختراق <span class="term">Penetration Pricing</span></td><td>سعر منخفض عند الإطلاق للحصول على حصة سوقية كبيرة بسرعة</td></tr>
+</table>
+<p><b>دورة حياة المنتج</b>: التقديم، النمو، النضج، الانحدار، والسعر يتغير بحسب المرحلة والمنافسة.</p>
+<div class="callout trap"><b class="lbl">فخ</b><div>نسبة الإضافة على التكلفة ليست نسبة الربح من السعر. إضافة 25% على التكلفة تعني أن الربح 20% من السعر.</div></div>
+
+<h3 id="i6">6. هياكل السوق ومرونة الطلب</h3>
+<table class="t">
+  <tr><th>الهيكل</th><th>الخصائص</th><th>السيطرة على السعر</th></tr>
+  <tr><td>المنافسة الكاملة <span class="term">Perfect Competition</span></td><td>بائعون كثيرون جدًا ومنتج متطابق</td><td>لا توجد، الشركة تقبل سعر السوق</td></tr>
+  <tr><td>المنافسة الاحتكارية <span class="term">Monopolistic Competition</span></td><td>بائعون كثيرون ومنتجات <b>متمايزة</b> (مطاعم، ملابس)</td><td>قليلة</td></tr>
+  <tr><td>احتكار القلة <span class="term">Oligopoly</span></td><td>بائعون قليلون، وقرارات كل منهم تؤثر على الآخرين (طيران، اتصالات)</td><td>كبيرة لكنها مترابطة</td></tr>
+  <tr><td>الاحتكار <span class="term">Monopoly</span></td><td>بائع واحد بلا بدائل قريبة</td><td>كاملة تقريبًا</td></tr>
+</table>
+<p><b>مرونة الطلب السعرية</b> <span class="term">Price Elasticity</span> = نسبة تغير الكمية ÷ نسبة تغير السعر (بالقيمة المطلقة).</p>
+<table class="t">
+  <tr><th>المرونة</th><th>رفع السعر يؤدي إلى</th></tr>
+  <tr><td>أكبر من 1: <b>مرن</b> <span class="term">Elastic</span></td><td>انخفاض الإيراد الكلي</td></tr>
+  <tr><td>أقل من 1: <b>غير مرن</b> <span class="term">Inelastic</span></td><td>ارتفاع الإيراد الكلي</td></tr>
+  <tr><td>تساوي 1: مرونة أحادية</td><td>لا تغير في الإيراد</td></tr>
+</table>
+`,
+summary: `
+<div class="sum-grid">
+  <div class="sum-box"><h4>CVP</h4><ul><li>التعادل = الثابتة ÷ هامش الوحدة.</li><li>بالقيمة = الثابتة ÷ نسبة الهامش.</li><li>هامش الأمان = المبيعات − التعادل.</li></ul></div>
+  <div class="sum-box"><h4>تعدد المنتجات والضريبة</h4><ul><li>هامش مرجّح بنسب المزيج.</li><li>المزيج نحو الهامش الأعلى يخفض التعادل.</li><li>قبل الضريبة = بعد الضريبة ÷ (1 − t).</li></ul></div>
+  <div class="sum-box"><h4>الملائمة</h4><ul><li>مستقبلية وتختلف بين البدائل.</li><li>الغارقة غير ملائمة أبدًا.</li><li>تكلفة الفرصة البديلة ملائمة دائمًا.</li></ul></div>
+  <div class="sum-box"><h4>القرارات</h4><ul><li>طاقة فائضة: السعر أكبر من المتغيرة.</li><li>الشراء: مقابل التكاليف التي نتجنبها.</li><li>المورد المحدود: الهامش لكل وحدة منه.</li></ul></div>
+  <div class="sum-box"><h4>القطاعات</h4><ul><li>أغلق إذا كان الهامش الضائع أقل من الثابتة الموفَّرة.</li><li>المشتركة الموزعة لا تدخل.</li><li>لا تنسَ العوامل النوعية.</li></ul></div>
+  <div class="sum-box"><h4>التسعير</h4><ul><li>التكلفة المستهدفة = السعر − الربح.</li><li>القشط: سعر مرتفع للمبتكر.</li><li>الاختراق: سعر منخفض للحصة السوقية.</li></ul></div>
+  <div class="sum-box"><h4>الأسواق والمرونة</h4><ul><li>احتكار القلة: قرارات مترابطة.</li><li>المنافسة الاحتكارية: منتجات متمايزة.</li><li>مرن: رفع السعر يخفض الإيراد.</li></ul></div>
+</div>`,
+cards: [
+  {f:'Contribution Margin Ratio', b:'هامش المساهمة للوحدة ÷ سعر البيع'},
+  {f:'Breakeven in Units', b:'التكاليف الثابتة ÷ هامش المساهمة للوحدة'},
+  {f:'Breakeven in Dollars', b:'التكاليف الثابتة ÷ نسبة هامش المساهمة'},
+  {f:'Margin of Safety', b:'المبيعات الفعلية أو المخططة − مبيعات التعادل'},
+  {f:'ربح مستهدف بعد الضريبة', b:'اقسمه على (1 − معدل الضريبة) لتحصل على الربح قبل الضريبة'},
+  {f:'Weighted Average CM', b:'مجموع (هامش كل منتج × نسبته في مزيج المبيعات)'},
+  {f:'Relevant Cost', b:'تكلفة مستقبلية تختلف بين البدائل'},
+  {f:'Sunk Cost', b:'تكلفة حدثت في الماضي، وغير ملائمة لأي قرار'},
+  {f:'Opportunity Cost', b:'المنفعة الضائعة من أفضل بديل لم نختره، وهي ملائمة'},
+  {f:'Special Order (excess capacity)', b:'اقبل إذا كان السعر أكبر من التكلفة المتغيرة الملائمة'},
+  {f:'Make or Buy', b:'قارن سعر الشراء بالتكاليف التي نتجنبها (المتغيرة + الثابتة القابلة للتجنب) + استخدام الطاقة المحررة'},
+  {f:'Drop a Segment', b:'أغلق فقط إذا كان هامش المساهمة الضائع أقل من التكاليف الثابتة الموفَّرة'},
+  {f:'Constrained Resource', b:'رتّب المنتجات حسب هامش المساهمة لكل وحدة من المورد المحدود'},
+  {f:'Target Costing', b:'التكلفة المستهدفة = سعر السوق المستهدف − الربح المطلوب'},
+  {f:'Price Skimming', b:'سعر مرتفع عند الإطلاق ثم يُخفَّض تدريجيًا'},
+  {f:'Penetration Pricing', b:'سعر منخفض عند الإطلاق للحصول على حصة سوقية سريعًا'},
+  {f:'Oligopoly', b:'بائعون قليلون، وقرارات كل منهم تؤثر على الآخرين'},
+  {f:'Monopolistic Competition', b:'بائعون كثيرون بمنتجات متمايزة'},
+  {f:'Price Elasticity', b:'نسبة تغير الكمية ÷ نسبة تغير السعر'},
+  {f:'Elastic Demand (>1)', b:'رفع السعر يخفض الإيراد الكلي'},
+  {f:'Inelastic Demand (<1)', b:'رفع السعر يرفع الإيراد الكلي'}
+],
+map: {center:'تحليل القرارات', en:'Decision Analysis', branches:[
+  {t:'CVP', c:'#1e40af', items:['هامش المساهمة','التعادل','الربح المستهدف','هامش الأمان','الافتراضات']},
+  {t:'متقدم', c:'#0f766e', items:['تعدد المنتجات','الهامش المرجّح','الضريبة','الحساسية','الرافعة التشغيلية']},
+  {t:'الملائمة', c:'#7c3aed', items:['الغارقة','الفرصة البديلة','القابلة للتجنب','المشتركة']},
+  {t:'القرارات', c:'#b45309', items:['الطلبية الخاصة','التصنيع أم الشراء','التشغيل الإضافي','إغلاق قطاع','المورد المحدود']},
+  {t:'التسعير', c:'#be123c', items:['التكلفة + هامش','التكلفة المستهدفة','القشط','الاختراق','دورة الحياة']},
+  {t:'الأسواق', c:'#15803d', items:['المنافسة الكاملة','المنافسة الاحتكارية','احتكار القلة','الاحتكار','المرونة']}
+]},
+examples: [
+  {t:'التعادل لمنتجين', tag:'Multi-product CVP',
+   q:`<p>شركة تبيع A وB بنسبة 3 إلى 2. المنتج A: السعر 20$ والتكلفة المتغيرة 12$. المنتج B: السعر 30$ والتكلفة المتغيرة 15$. التكاليف الثابتة 108,000$. احسب نقطة التعادل لكل منتج.</p>`,
+   s:`<p>هامش A = 8$، وهامش B = 15$.</p>
+      <p>الهامش المرجّح = <span class="en">(3×8 + 2×15) ÷ 5 = 54 ÷ 5 = $10.80</span></p>
+      <p>التعادل الكلي = <span class="en">108,000 ÷ 10.80 = 10,000</span> وحدة: A = 6,000، وB = 4,000.</p>
+      <p>التحقق: <span class="en">6,000×8 + 4,000×15 = 48,000 + 60,000 = 108,000</span> ✓</p>`},
+  {t:'الربح المستهدف بعد الضريبة', tag:'After-tax Target',
+   q:`<p>التكاليف الثابتة 200,000$، وهامش الوحدة 25$، والربح المطلوب بعد الضريبة 60,000$، والضريبة 25%. كم وحدة يجب بيعها؟</p>`,
+   s:`<p>الربح قبل الضريبة = <span class="en">60,000 ÷ 0.75 = $80,000</span></p><p>الوحدات = <span class="en">(200,000 + 80,000) ÷ 25 = 11,200</span> وحدة</p>`},
+  {t:'التصنيع أم الشراء', tag:'Make or Buy',
+   q:`<p>تصنع الشركة 10,000 قطعة سنويًا بتكلفة للوحدة: مواد 6$، وأجور 4$، ومتغيرة غير مباشرة 2$، وثابتة موزعة 5$ (منها 2$ راتب مشرف سيُستغنى عنه إذا توقف التصنيع). مورد خارجي يعرض القطعة بـ 13$. ماذا تفعل الشركة؟</p>`,
+   s:`<p>التكلفة الملائمة للتصنيع = <span class="en">6 + 4 + 2 + 2 = $14</span>. أما 3$ الباقية من الثابتة فستبقى في كل الأحوال.</p>
+      <p>الشراء بـ 13$ يوفر <span class="en">1 × 10,000 = $10,000</span> سنويًا، فالأفضل الشراء.</p>
+      <p>ولو أمكن تأجير المساحة المحررة بـ 15,000$ سنويًا، يرتفع الوفر إلى 25,000$.</p>
+      <div class="callout trap"><b class="lbl">فخ</b><div>من يقارن 13$ بالتكلفة الكاملة 17$ يظن الوفر 40,000$، وهذا خطأ لأن جزءًا من الثابتة لن يختفي.</div></div>`},
+  {t:'المورد المحدود', tag:'Constrained Resource',
+   q:`<p>ساعات الآلات المتاحة 2,000 ساعة. المنتج X: هامشه 30$ ويحتاج 3 ساعات، والطلب عليه 1,000 وحدة. المنتج Y: هامشه 20$ ويحتاج ساعة واحدة، والطلب عليه 1,500 وحدة. ما خطة الإنتاج المثلى؟</p>`,
+   s:`<p>الهامش لكل ساعة: X = <span class="en">30 ÷ 3 = $10</span>، وY = <span class="en">20 ÷ 1 = $20</span>.</p>
+      <p>نبدأ بـ Y رغم أن هامش وحدته أقل: 1,500 وحدة تستهلك 1,500 ساعة. تبقى 500 ساعة تكفي 166 وحدة من X.</p>
+      <p>هامش المساهمة الكلي = <span class="en">1,500×20 + 166×30 = 30,000 + 4,980 = $34,980</span></p>`},
+  {t:'إغلاق قطاع خاسر؟', tag:'Drop Segment',
+   q:`<p>قطاع مبيعاته 300,000$، وتكاليفه المتغيرة 210,000$، وتكاليفه الثابتة الخاصة القابلة للتجنب 60,000$، ونصيبه من التكاليف المشتركة 50,000$، فيظهر بخسارة 20,000$. هل نغلقه؟</p>`,
+   s:`<p>إذا أغلقناه: نخسر هامش مساهمة 90,000$، ونوفر 60,000$ فقط. فينخفض ربح الشركة الكلي <b class="en">$30,000</b>.</p>
+      <p>إذن <b>لا نغلقه</b>. التكاليف المشتركة (50,000) ستبقى وتُوزَّع على القطاعات الأخرى.</p>`},
+  {t:'مرونة الطلب والتكلفة المستهدفة', tag:'Pricing',
+   q:`<p>(1) رفعت الشركة السعر من 10$ إلى 11$، فانخفضت الكمية من 1,000 إلى 850 وحدة. احسب المرونة وأثرها على الإيراد. (2) سعر السوق لمنتج جديد 100$، والشركة تريد ربحًا 20% من السعر. ما التكلفة المستهدفة؟</p>`,
+   s:`<p>(1) تغير السعر +10%، وتغير الكمية −15%، فالمرونة = 1.5 (مرن). الإيراد انخفض من 10,000$ إلى <span class="en">11 × 850 = $9,350</span>.</p>
+      <p>(2) التكلفة المستهدفة = <span class="en">100 − 20 = $80</span>. وعلى المهندسين تصميم المنتج بهذه التكلفة.</p>`}
+],
+practice: true,
+qs: [
+  {id:'i1',q:'Which of the following costs is irrelevant in deciding whether to replace an old machine?',qAr:'أي التكاليف التالية غير ملائمة عند تقرير استبدال آلة قديمة؟',
+   o:['The purchase price of the new machine','The book value of the old machine','The disposal value of the old machine','The operating costs of the new machine'],a:1,
+   ex:'القيمة الدفترية للآلة القديمة تكلفة غارقة: دُفعت في الماضي ولا يغيرها أي قرار. أما قيمة بيعها الآن فملائمة.'},
+  {id:'i2',q:'The benefit forgone by choosing one alternative over the next best alternative is a(n):',qAr:'المنفعة التي نخسرها عند اختيار بديل بدل أفضل بديل آخر تسمى:',
+   o:['Sunk cost','Opportunity cost','Fixed cost','Allocated cost'],a:1,
+   ex:'تكلفة الفرصة البديلة لا تُسجل في الدفاتر، لكنها ملائمة دائمًا للقرار.'},
+  {id:'i3',q:'Fixed costs are $120,000 and the contribution margin ratio is 40%. What are breakeven sales in dollars?',qAr:'التكاليف الثابتة 120,000$، ونسبة هامش المساهمة 40%. كم مبيعات التعادل بالقيمة؟',
+   o:['$48,000','$200,000','$300,000','$168,000'],a:2,
+   ex:'التعادل بالقيمة = 120,000 ÷ 0.40 = 300,000$.'},
+  {id:'i4',q:'Budgeted sales are $500,000 and breakeven sales are $400,000. What is the margin of safety percentage?',qAr:'المبيعات المخططة 500,000$، ومبيعات التعادل 400,000$. كم نسبة هامش الأمان؟',
+   o:['20%','25%','80%','100,000%'],a:0,
+   ex:'هامش الأمان = 100,000$، والنسبة = 100,000 ÷ 500,000 = 20%. الفخ: القسمة على التعادل تعطي 25%.'},
+  {id:'i5',q:'A company sells products A and B in a 2:1 ratio. A has a contribution margin of $10 per unit and B $16 per unit. Fixed costs are $72,000. What is the total breakeven point in units?',qAr:'شركة تبيع A وB بنسبة 2 إلى 1. هامش A 10$ للوحدة، وهامش B 16$. التكاليف الثابتة 72,000$. كم نقطة التعادل الكلية بالوحدات؟',
+   o:['6,000 units','5,538 units','7,200 units','4,500 units'],a:0,
+   ex:'الهامش المرجّح = (2×10 + 1×16) ÷ 3 = 12$. التعادل = 72,000 ÷ 12 = 6,000 وحدة (4,000 من A و2,000 من B).'},
+  {id:'i6',q:'Fixed costs are $90,000, the contribution margin is $15 per unit, the tax rate is 30%, and the target after-tax profit is $21,000. How many units must be sold?',qAr:'التكاليف الثابتة 90,000$، وهامش الوحدة 15$، والضريبة 30%، والربح المستهدف بعد الضريبة 21,000$. كم وحدة يجب بيعها؟',
+   o:['7,400 units','8,000 units','6,000 units','10,000 units'],a:1,
+   ex:'الربح قبل الضريبة = 21,000 ÷ 0.7 = 30,000. الوحدات = (90,000 + 30,000) ÷ 15 = 8,000. الفخ: عدم تحويل الربح يعطي 7,400.'},
+  {id:'i7',q:'In a make-or-buy decision, which of the following costs is relevant?',qAr:'في قرار التصنيع أم الشراء، أي التكاليف التالية ملائمة؟',
+   o:['Allocated common fixed overhead that will continue','Depreciation on equipment already owned with no alternative use','Fixed costs that will be avoided if the part is purchased','Past research costs for the part'],a:2,
+   ex:'الملائم هو ما يتغير بالقرار: التكاليف المتغيرة والثابتة القابلة للتجنب. أما المشتركة المستمرة والغارقة فلا.'},
+  {id:'i8',q:'When a single resource limits production, the company should give priority to the product with the highest:',qAr:'عندما يحد مورد واحد من الإنتاج، يجب أن تعطي الشركة الأولوية للمنتج ذي أعلى:',
+   o:['Selling price','Contribution margin per unit','Contribution margin per unit of the constrained resource','Gross margin percentage'],a:2,
+   ex:'المهم هو ما يحققه كل منتج من كل وحدة من المورد النادر، لا هامش الوحدة نفسها.'},
+  {id:'i9',q:'A segment shows a net loss after allocated common costs, but it has a positive segment margin, and the common costs will continue if it is dropped. The company should:',qAr:'قطاع يظهر بخسارة بعد التكاليف المشتركة الموزعة، لكن هامش القطاع موجب، والتكاليف المشتركة ستبقى إذا أُغلق. ماذا تفعل الشركة؟',
+   o:['Drop the segment immediately','Keep the segment because it covers its own costs and contributes to common costs','Reallocate common costs to show a profit','Raise prices only in that segment'],a:1,
+   ex:'هامش القطاع الموجب يعني أنه يغطي تكاليفه الخاصة ويساهم في تغطية المشتركة. إغلاقه يخفض ربح الشركة.'},
+  {id:'i10',q:'A company with excess capacity receives a one-time special order. Ignoring qualitative factors, it should accept the order if the offered price exceeds:',qAr:'شركة لديها طاقة فائضة تلقت طلبية خاصة لمرة واحدة. مع تجاهل العوامل النوعية، تقبل الطلبية إذا كان السعر المعروض أكبر من:',
+   o:['Full absorption cost per unit','Relevant variable (incremental) cost per unit','Average selling price','Total fixed cost divided by order quantity'],a:1,
+   ex:'مع الطاقة الفائضة لا تتغير التكاليف الثابتة، فأي سعر أعلى من التكلفة الإضافية الملائمة يزيد الربح.'},
+  {id:'i11',q:'If the price elasticity of demand for a product is 1.8, a price increase will:',qAr:'إذا كانت مرونة الطلب السعرية لمنتج 1.8، فإن رفع السعر:',
+   o:['Increase total revenue','Decrease total revenue','Leave total revenue unchanged','Increase the quantity demanded'],a:1,
+   ex:'المرونة أكبر من 1 تعني طلبًا مرنًا: الكمية تنخفض بنسبة أكبر من ارتفاع السعر، فينخفض الإيراد الكلي.'},
+  {id:'i12',q:'Setting a low initial price to gain market share quickly is called:',qAr:'تحديد سعر منخفض عند الإطلاق للحصول على حصة سوقية بسرعة يسمى:',
+   o:['Price skimming','Penetration pricing','Cost-plus pricing','Peak-load pricing'],a:1,
+   ex:'التسعير الاختراقي يجذب عملاء كثيرين بسرعة. أما القشط فيبدأ بسعر مرتفع.'},
+  {id:'i13',q:'Under target costing, the target cost is calculated as:',qAr:'وفق التكلفة المستهدفة، كيف تُحسب التكلفة المستهدفة؟',
+   o:['Full cost plus a markup','Target price minus desired profit','Variable cost plus fixed cost','Competitor\'s cost minus 10%'],a:1,
+   ex:'نبدأ بالسعر الذي يقبله السوق، ونطرح الربح المطلوب، فنحصل على أقصى تكلفة مسموحة.'},
+  {id:'i14',q:'A market structure with a few large sellers whose pricing decisions are interdependent is:',qAr:'هيكل السوق الذي فيه بائعون كبار قليلون وقرارات تسعيرهم مترابطة هو:',
+   o:['Perfect competition','Monopolistic competition','Oligopoly','Monopoly'],a:2,
+   ex:'في احتكار القلة يراقب كل بائع الآخرين، لأن تغيير سعره يستدعي ردة فعل منهم.'},
+  {id:'i15',q:'Which is an important qualitative factor in a decision to outsource production of a component?',qAr:'أي مما يلي عامل نوعي مهم في قرار الاستعانة بمورد خارجي لإنتاج مكوّن؟',
+   o:['The variable cost per unit','The supplier\'s reliability and quality','The allocated overhead rate','The book value of existing equipment'],a:1,
+   ex:'العوامل النوعية لا تظهر في الأرقام مباشرة، مثل جودة المورد والتزامه بالمواعيد والاعتماد عليه.'},
+  {id:'i16',q:'A product costs $80 and the company adds a 25% markup on cost. What is the selling price, and what is the profit as a percentage of price?',qAr:'تكلفة منتج 80$، والشركة تضيف 25% على التكلفة. كم سعر البيع، وكم نسبة الربح من السعر؟',
+   o:['$100; 25%','$100; 20%','$105; 25%','$106.67; 25%'],a:1,
+   ex:'السعر = 80 × 1.25 = 100$. الربح 20$ يمثل 20% من السعر، وليس 25%.'}
+]
+};
+LOS['2C'] = [
+  'حساب هامش المساهمة ونسبته ونقطة التعادل بالوحدات وبالقيمة.',
+  'حساب المبيعات اللازمة لتحقيق ربح مستهدف قبل الضريبة وبعدها.',
+  'حساب هامش الأمان وتفسيره.',
+  'تطبيق التعادل على عدة منتجات بالهامش المرجّح وأثر تغير المزيج.',
+  'معرفة افتراضات تحليل CVP وتطبيق تحليل الحساسية.',
+  'التمييز بين التكاليف الملائمة وغير الملائمة.',
+  'اتخاذ قرارات الطلبية الخاصة والتصنيع أم الشراء والتشغيل الإضافي.',
+  'تقييم قرار إضافة أو إغلاق قطاع.',
+  'تخصيص الموارد المحدودة لتعظيم هامش المساهمة.',
+  'مراعاة العوامل النوعية في القرارات.',
+  'المقارنة بين أساليب التسعير والتكلفة المستهدفة.',
+  'التمييز بين هياكل السوق وأثرها على التسعير.',
+  'حساب مرونة الطلب السعرية وأثرها على الإيراد.'
+];
+
+/* ================= 2D: إدارة المخاطر ================= */
+CONTENT['2D'] = {
+detailed: `
+<div class="toc">
+  <a href="javascript:void(0)" onclick="jump('j1')">1. أنواع المخاطر</a>
+  <a href="javascript:void(0)" onclick="jump('j2')">2. تقييم المخاطر</a>
+  <a href="javascript:void(0)" onclick="jump('j3')">3. القياس الكمي</a>
+  <a href="javascript:void(0)" onclick="jump('j4')">4. الاستجابة للمخاطر</a>
+  <a href="javascript:void(0)" onclick="jump('j5')">5. إطار COSO ERM</a>
+</div>
+<div class="callout tip">${ic('info','sm')}<div><b>عن هذا الموضوع:</b> وزنه 10% من الجزء الثاني. ركّز على: أنواع المخاطر، والفرق بين الرغبة في المخاطرة والتحمّل، والمخاطر الكامنة والمتبقية، والاستجابات الأربع، وتفسير القيمة المعرضة للخطر.</div></div>
+
+<h3 id="j1">1. أنواع المخاطر <span class="term">Types of Risk</span></h3>
+<table class="t">
+  <tr><th>النوع</th><th>المعنى</th><th>أمثلة</th></tr>
+  <tr><td>الأخطار <span class="term">Hazard Risk</span></td><td>أحداث تسبب خسارة فقط</td><td>حريق، فيضان، إصابة عمل، دعوى</td></tr>
+  <tr><td>المالية <span class="term">Financial Risk</span></td><td>تقلبات الأسواق والائتمان والسيولة</td><td>أسعار الفائدة، الصرف، السلع، عجز العميل عن السداد</td></tr>
+  <tr><td>التشغيلية <span class="term">Operational Risk</span></td><td>فشل الأشخاص أو العمليات أو الأنظمة أو أحداث خارجية</td><td>تعطل النظام، احتيال موظف، خطأ في الشحن</td></tr>
+  <tr><td>الاستراتيجية <span class="term">Strategic Risk</span></td><td>قرارات خاطئة أو تغيرات في بيئة المنافسة</td><td>منافس بتقنية جديدة، دخول سوق خاطئ</td></tr>
+  <tr><td>الالتزام والقانونية <span class="term">Compliance / Legal</span></td><td>مخالفة القوانين والأنظمة</td><td>غرامات، إيقاف ترخيص</td></tr>
+  <tr><td>السمعة <span class="term">Reputational</span></td><td>فقدان ثقة العملاء والمجتمع</td><td>فضيحة، منتج معيب</td></tr>
+</table>
+<ul>
+  <li><b>المخاطرة البحتة</b> <span class="term">Pure Risk</span>: فيها خسارة أو لا شيء، وعادة يمكن التأمين عليها.</li>
+  <li><b>المخاطرة المضاربية</b> <span class="term">Speculative Risk</span>: فيها ربح أو خسارة، مثل الاستثمار ودخول سوق جديد.</li>
+</ul>
+
+<h3 id="j2">2. تحديد المخاطر وتقييمها</h3>
+<p>أساليب التحديد: العصف الذهني، والمقابلات، وقوائم الفحص، وتحليل السيناريوهات، وتحليل العمليات.</p>
+<p>ثم يُقيَّم كل خطر ببعدين: <b>الاحتمال</b> <span class="term">Likelihood</span> و<b>الأثر</b> <span class="term">Impact</span>، ويُعرض على <b>خريطة حرارية</b> <span class="term">Risk Heat Map</span>: المخاطر عالية الاحتمال وعالية الأثر في المنطقة الحمراء، وتحتاج تدخلًا عاجلًا.</p>
+<table class="t">
+  <tr><th>المفهوم</th><th>المعنى</th></tr>
+  <tr><td>المخاطر الكامنة <span class="term">Inherent Risk</span></td><td>الخطر قبل أي إجراء أو ضابط</td></tr>
+  <tr><td>المخاطر المتبقية <span class="term">Residual Risk</span></td><td>الخطر الباقي <b>بعد</b> تطبيق الضوابط والاستجابات</td></tr>
+  <tr><td>الرغبة في المخاطرة <span class="term">Risk Appetite</span></td><td>حجم المخاطرة الإجمالي الذي تقبله الشركة سعيًا لتحقيق القيمة، ويحدده مجلس الإدارة</td></tr>
+  <tr><td>تحمّل المخاطرة <span class="term">Risk Tolerance</span></td><td>الانحراف المقبول عن هدف محدد (مثل: نقبل نقص المبيعات حتى 5% عن الهدف)</td></tr>
+  <tr><td>القدرة على المخاطرة <span class="term">Risk Capacity</span></td><td>أقصى مخاطرة تستطيع الشركة تحملها قبل أن تتعرض لضرر جسيم</td></tr>
+</table>
+<div class="callout key"><b class="lbl">الهدف</b><div>أن تبقى <b>المخاطر المتبقية</b> ضمن <b>الرغبة في المخاطرة</b>. فإذا تجاوزتها، نحتاج استجابة إضافية.</div></div>
+
+<h3 id="j3">3. القياس الكمي للمخاطر</h3>
+<ul>
+  <li><b>الخسارة المتوقعة</b> <span class="term">Expected Loss</span> = الاحتمال × الأثر المالي. تفيد في ترتيب المخاطر ومقارنتها بتكلفة الاستجابة.</li>
+  <li><b>القيمة المعرضة للخطر</b> <span class="term">Value at Risk (VaR)</span>: أقصى خسارة متوقعة خلال فترة محددة <b>عند مستوى ثقة معين</b>. مثال: VaR يومي بثقة 95% = مليون دولار يعني أن هناك احتمال 5% فقط أن تتجاوز خسارة اليوم مليون دولار.</li>
+  <li><b>التدفق النقدي المعرض للخطر</b> <span class="term">Cash Flow at Risk</span> و<b>الأرباح المعرضة للخطر</b> <span class="term">Earnings at Risk</span>: نفس فكرة VaR لكن على التدفقات النقدية أو الأرباح.</li>
+  <li><b>اختبار الضغط</b> <span class="term">Stress Testing</span>: ماذا يحدث في سيناريو متطرف لكنه ممكن (مثل أزمة مالية حادة)؟</li>
+  <li><b>تحليل السيناريوهات</b>: تقييم النتائج في سيناريوهات متفائلة ومتوقعة ومتشائمة.</li>
+</ul>
+<div class="callout trap"><b class="lbl">فخ</b><div>VaR <b>لا يخبرك</b> بحجم الخسارة إذا تجاوزت الحد، بل فقط باحتمال تجاوزه. لذلك يُكمَّل باختبار الضغط.</div></div>
+
+<h3 id="j4">4. الاستجابة للمخاطر <span class="term">Risk Responses</span></h3>
+<table class="t">
+  <tr><th>الاستجابة</th><th>المعنى</th><th>مثال</th></tr>
+  <tr><td>التجنب <span class="term">Avoid</span></td><td>ترك النشاط المسبب للخطر</td><td>الانسحاب من دولة غير مستقرة</td></tr>
+  <tr><td>التخفيف <span class="term">Reduce / Mitigate</span></td><td>تقليل الاحتمال أو الأثر</td><td>أنظمة إطفاء، تدريب، ضوابط داخلية، تنويع</td></tr>
+  <tr><td>المشاركة أو النقل <span class="term">Share / Transfer</span></td><td>نقل جزء من الخطر لطرف آخر</td><td><b>التأمين</b>، التحوط بالمشتقات، الاستعانة بمصادر خارجية، المشاريع المشتركة</td></tr>
+  <tr><td>القبول <span class="term">Accept / Retain</span></td><td>تحمّل الخطر دون إجراء</td><td>مخاطر صغيرة تكلفة علاجها أكبر من أثرها</td></tr>
+</table>
+<p>والاختيار يعتمد على <b>التكلفة مقابل العائد</b>: لا ننفق على الاستجابة أكثر من الخسارة التي تمنعها، مع مراعاة الرغبة في المخاطرة.</p>
+
+<h3 id="j5">5. إدارة المخاطر المؤسسية <span class="term">Enterprise Risk Management (ERM)</span></h3>
+<p>بدل أن يدير كل قسم مخاطره منفردًا، تنظر ERM إلى <b>كل المخاطر معًا</b> على مستوى الشركة، وتربطها <b>بالاستراتيجية والأداء</b>. ومن فوائدها: قرارات أفضل، وتقليل المفاجآت، واستغلال الفرص، وتخصيص أفضل لرأس المال.</p>
+<h4>إطار COSO ERM 2017 <span class="term">Integrating with Strategy and Performance</span></h4>
+<p>خمسة مكونات و<b>20 مبدأ</b>:</p>
+<ol class="steps-list">
+  <li><b>الحوكمة والثقافة</b> <span class="term">Governance &amp; Culture</span></li>
+  <li><b>الاستراتيجية ووضع الأهداف</b> <span class="term">Strategy &amp; Objective-Setting</span>: وفيها تحديد الرغبة في المخاطرة</li>
+  <li><b>الأداء</b> <span class="term">Performance</span>: تحديد المخاطر وتقييمها وترتيبها والاستجابة لها</li>
+  <li><b>المراجعة والتعديل</b> <span class="term">Review &amp; Revision</span></li>
+  <li><b>المعلومات والتواصل والتقارير</b> <span class="term">Information, Communication &amp; Reporting</span></li>
+</ol>
+<div class="callout trap"><b class="lbl">فخ</b><div>لا تخلط بين الإطارين: <b>COSO للرقابة الداخلية</b> (2013) فيه 5 مكونات و<b>17</b> مبدأ، و<b>COSO ERM</b> (2017) فيه 5 مكونات و<b>20</b> مبدأ.</div></div>
+<h4>الأدوار ونموذج الخطوط الثلاثة <span class="term">Three Lines Model</span></h4>
+<table class="t">
+  <tr><th>الخط</th><th>من؟</th><th>الدور</th></tr>
+  <tr><td>الأول</td><td>الإدارة التشغيلية</td><td>تملك المخاطر وتديرها يوميًا</td></tr>
+  <tr><td>الثاني</td><td>إدارة المخاطر والالتزام، ومدير المخاطر <span class="term">CRO</span></td><td>تضع الأطر وتراقب وتدعم</td></tr>
+  <tr><td>الثالث</td><td>التدقيق الداخلي</td><td>يقدم تأكيدًا مستقلًا للمجلس</td></tr>
+</table>
+<p>ومجلس الإدارة يشرف على المخاطر ويعتمد الرغبة في المخاطرة. ويرتبط بذلك <b>تخطيط استمرارية الأعمال</b> <span class="term">Business Continuity Planning</span> و<b>إدارة الأزمات</b>.</p>
+`,
+summary: `
+<div class="sum-grid">
+  <div class="sum-box"><h4>الأنواع</h4><ul><li>أخطار، مالية، تشغيلية، استراتيجية، التزام، سمعة.</li><li>البحتة خسارة فقط، والمضاربية ربح أو خسارة.</li><li>التشغيلية: أشخاص، عمليات، أنظمة، أحداث خارجية.</li></ul></div>
+  <div class="sum-box"><h4>التقييم</h4><ul><li>الاحتمال × الأثر على خريطة حرارية.</li><li>الكامنة قبل الضوابط، والمتبقية بعدها.</li><li>الرغبة إجمالية، والتحمّل لهدف محدد.</li></ul></div>
+  <div class="sum-box"><h4>القياس</h4><ul><li>الخسارة المتوقعة = الاحتمال × الأثر.</li><li>VaR: أقصى خسارة عند مستوى ثقة.</li><li>اختبار الضغط للسيناريوهات المتطرفة.</li></ul></div>
+  <div class="sum-box"><h4>الاستجابة</h4><ul><li>التجنب: ترك النشاط.</li><li>التخفيف: ضوابط وتنويع.</li><li>النقل: تأمين وتحوط. القبول: للمخاطر الصغيرة.</li></ul></div>
+  <div class="sum-box"><h4>COSO ERM</h4><ul><li>5 مكونات و20 مبدأ.</li><li>حوكمة، استراتيجية، أداء، مراجعة، معلومات.</li><li>يربط المخاطر بالاستراتيجية.</li></ul></div>
+  <div class="sum-box"><h4>الخطوط الثلاثة</h4><ul><li>الأول: الإدارة التشغيلية.</li><li>الثاني: إدارة المخاطر والالتزام.</li><li>الثالث: التدقيق الداخلي.</li></ul></div>
+</div>`,
+cards: [
+  {f:'Hazard Risk', b:'أحداث تسبب خسارة فقط، مثل الحريق والفيضان والإصابات'},
+  {f:'Operational Risk', b:'خطر الخسارة من فشل الأشخاص أو العمليات أو الأنظمة أو أحداث خارجية'},
+  {f:'Strategic Risk', b:'خطر من قرارات استراتيجية خاطئة أو تغير بيئة المنافسة'},
+  {f:'Pure vs Speculative Risk', b:'البحتة: خسارة أو لا شيء. المضاربية: ربح أو خسارة'},
+  {f:'Inherent Risk', b:'الخطر قبل تطبيق أي ضوابط أو استجابات'},
+  {f:'Residual Risk', b:'الخطر الباقي بعد تطبيق الضوابط والاستجابات'},
+  {f:'Risk Appetite', b:'حجم المخاطرة الإجمالي الذي تقبله الشركة سعيًا لتحقيق القيمة'},
+  {f:'Risk Tolerance', b:'الانحراف المقبول عن هدف محدد'},
+  {f:'Risk Heat Map', b:'خريطة تضع كل خطر حسب احتماله وأثره، والمنطقة الحمراء للعالي في الاثنين'},
+  {f:'Expected Loss', b:'الاحتمال × الأثر المالي'},
+  {f:'Value at Risk', b:'أقصى خسارة متوقعة خلال فترة محددة عند مستوى ثقة معين'},
+  {f:'Stress Testing', b:'تقييم أثر سيناريو متطرف لكنه ممكن'},
+  {f:'Avoid', b:'ترك النشاط المسبب للخطر'},
+  {f:'Reduce / Mitigate', b:'تقليل احتمال الخطر أو أثره بالضوابط والتنويع'},
+  {f:'Share / Transfer', b:'نقل جزء من الخطر لطرف آخر: التأمين، التحوط، الاستعانة بمصادر خارجية'},
+  {f:'Accept', b:'تحمّل الخطر دون إجراء، عندما تكون تكلفة العلاج أكبر من الأثر'},
+  {f:'مكونات COSO ERM 2017', b:'الحوكمة والثقافة، الاستراتيجية والأهداف، الأداء، المراجعة والتعديل، المعلومات والتواصل والتقارير'},
+  {f:'عدد مبادئ COSO ERM 2017', b:'20 مبدأ'},
+  {f:'Three Lines Model', b:'الأول الإدارة التشغيلية، الثاني إدارة المخاطر والالتزام، الثالث التدقيق الداخلي'}
+],
+map: {center:'إدارة المخاطر', en:'Risk Management', branches:[
+  {t:'الأنواع', c:'#1e40af', items:['الأخطار','المالية','التشغيلية','الاستراتيجية','الالتزام','السمعة']},
+  {t:'التقييم', c:'#0f766e', items:['الاحتمال والأثر','الخريطة الحرارية','الكامنة','المتبقية','الرغبة والتحمّل']},
+  {t:'القياس', c:'#7c3aed', items:['الخسارة المتوقعة','VaR','CFaR و EaR','اختبار الضغط','السيناريوهات']},
+  {t:'الاستجابة', c:'#b45309', items:['التجنب','التخفيف','النقل والمشاركة','القبول','التكلفة والعائد']},
+  {t:'ERM', c:'#be123c', items:['COSO ERM 2017','5 مكونات و20 مبدأ','ربط المخاطر بالاستراتيجية']},
+  {t:'الأدوار', c:'#15803d', items:['مجلس الإدارة','مدير المخاطر','الخطوط الثلاثة','استمرارية الأعمال']}
+]},
+examples: [
+  {t:'ترتيب المخاطر بالخسارة المتوقعة', tag:'Expected Loss',
+   q:`<p>ثلاثة مخاطر: (A) احتمال 10% وأثر 500,000$. (B) احتمال 40% وأثر 100,000$. (C) احتمال 2% وأثر 3,000,000$. رتّبها حسب الخسارة المتوقعة.</p>`,
+   s:`<p>A = <span class="en">$50,000</span>، B = <span class="en">$40,000</span>، C = <span class="en">$60,000</span>. الترتيب: C ثم A ثم B.</p>
+      <div class="callout trap"><b class="lbl">انتبه</b><div>الخطر C احتماله صغير جدًا لكن أثره كارثي، وقد يحتاج اهتمامًا خاصًا (مثل التأمين) حتى لو كانت خسارته المتوقعة قريبة من غيره، لأنه قد يهدد بقاء الشركة.</div></div>`},
+  {t:'المخاطر الكامنة والمتبقية', tag:'Residual Risk',
+   q:`<p>خطر احتيال في المدفوعات خسارته المتوقعة 200,000$ سنويًا قبل أي ضوابط. طبقت الشركة فصلًا بين المهام وموافقة مزدوجة فانخفضت الخسارة المتوقعة إلى 30,000$. ورغبة الشركة في المخاطرة لهذا النوع 50,000$. ما الكامنة والمتبقية؟ وهل نحتاج إجراء إضافيًا؟</p>`,
+   s:`<p>الكامنة = 200,000$، والمتبقية = 30,000$. المتبقية أقل من الرغبة (50,000$)، فلا حاجة لإجراء إضافي.</p>`},
+  {t:'تفسير القيمة المعرضة للخطر', tag:'VaR',
+   q:`<p>VaR الشهري لمحفظة استثمارات الشركة بمستوى ثقة 99% هو 2 مليون دولار. ماذا يعني ذلك؟</p>`,
+   s:`<p>يعني أن هناك احتمال 99% ألا تتجاوز خسارة الشهر 2 مليون دولار، أي احتمال 1% فقط أن تكون الخسارة أكبر. ولا يخبرنا كم ستكون الخسارة في تلك الحالة النادرة.</p>`},
+  {t:'اختيار الاستجابة المناسبة', tag:'Responses',
+   q:`<p>ما الاستجابة في كل حالة؟ (1) شراء تأمين ضد الحريق. (2) التوقف عن بيع منتج تسبب في دعاوى قضائية. (3) تركيب نظام نسخ احتياطي تلقائي. (4) تجاهل خطر تلف أدوات مكتبية رخيصة. (5) عقد آجل لتثبيت سعر الصرف.</p>`,
+   s:`<p>(1) نقل، (2) تجنب، (3) تخفيف، (4) قبول، (5) نقل أو مشاركة عبر التحوط.</p>`},
+  {t:'هل نشتري التأمين؟', tag:'Cost-benefit',
+   q:`<p>مستودع قيمته 500,000$، واحتمال احتراقه في السنة 2%، وقسط التأمين السنوي 15,000$. ماذا تقول الأرقام؟</p>`,
+   s:`<p>الخسارة المتوقعة = <span class="en">2% × 500,000 = $10,000</span>، وهي أقل من القسط (15,000$).</p>
+      <p>حسابيًا التأمين أغلى. لكن إذا كانت خسارة 500,000$ دفعة واحدة تهدد سيولة الشركة أو تتجاوز قدرتها على المخاطرة، فالتأمين مبرر. القرار يعتمد على الرغبة في المخاطرة لا على الأرقام وحدها.</p>`}
+],
+practice: true,
+qs: [
+  {id:'j1',q:'Purchasing an insurance policy to cover potential losses from a fire is an example of which risk response?',qAr:'شراء وثيقة تأمين لتغطية خسائر محتملة من حريق مثال على أي استجابة للمخاطر؟',
+   o:['Avoidance','Reduction','Sharing (transfer)','Acceptance'],a:2,
+   ex:'التأمين ينقل الأثر المالي للخطر إلى شركة التأمين، فهو مشاركة أو نقل.'},
+  {id:'j2',q:'A company decides to stop selling a product line in a politically unstable country. This response is:',qAr:'قررت شركة التوقف عن بيع خط منتجات في دولة غير مستقرة سياسيًا. هذه الاستجابة:',
+   o:['Avoidance','Reduction','Sharing','Acceptance'],a:0,
+   ex:'ترك النشاط المسبب للخطر بالكامل هو التجنب.'},
+  {id:'j3',q:'The level of risk remaining after management has implemented risk responses is called:',qAr:'مستوى المخاطر الباقي بعد أن تطبق الإدارة استجاباتها يسمى:',
+   o:['Inherent risk','Residual risk','Risk appetite','Systematic risk'],a:1,
+   ex:'المخاطر المتبقية هي ما يبقى بعد الضوابط. والكامنة هي قبلها.'},
+  {id:'j4',q:'The broad amount of risk an organization is willing to accept in pursuit of value is its:',qAr:'الحجم العام من المخاطرة الذي تقبله المنظمة سعيًا لتحقيق القيمة هو:',
+   o:['Risk tolerance','Risk appetite','Risk capacity','Residual risk'],a:1,
+   ex:'الرغبة في المخاطرة نظرة إجمالية يحددها المجلس. أما التحمّل فهو الانحراف المقبول عن هدف محدد.'},
+  {id:'j5',q:'A one-day 95% value at risk (VaR) of $2 million means that:',qAr:'قيمة معرضة للخطر ليوم واحد بمستوى ثقة 95% مقدارها 2 مليون دولار تعني أن:',
+   o:['The maximum possible loss is $2 million','There is a 5% probability that the one-day loss will exceed $2 million','The expected daily loss is $2 million','There is a 95% probability of losing $2 million'],a:1,
+   ex:'VaR يعني أن الخسارة لن تتجاوز 2 مليون باحتمال 95%، أي احتمال 5% أن تتجاوزها. وليس الحد الأقصى المطلق للخسارة.'},
+  {id:'j6',q:'A risk has a 5% probability of occurring and would cause a $400,000 loss. What is the expected loss?',qAr:'خطر احتمال حدوثه 5% ويسبب خسارة 400,000$. كم الخسارة المتوقعة؟',
+   o:['$400,000','$20,000','$80,000','$380,000'],a:1,
+   ex:'الخسارة المتوقعة = 5% × 400,000 = 20,000$.'},
+  {id:'j7',q:'Which of the following is one of the five components of the 2017 COSO Enterprise Risk Management framework?',qAr:'أي مما يلي من المكونات الخمسة لإطار COSO لإدارة المخاطر المؤسسية 2017؟',
+   o:['Control activities','Governance and culture','Monitoring activities','Segregation of duties'],a:1,
+   ex:'مكونات ERM 2017: الحوكمة والثقافة، والاستراتيجية ووضع الأهداف، والأداء، والمراجعة والتعديل، والمعلومات والتواصل والتقارير. أما أنشطة الرقابة والمتابعة فمن إطار الرقابة الداخلية.'},
+  {id:'j8',q:'A failure of the company\'s order-processing system that halts sales for two days is an example of:',qAr:'تعطل نظام معالجة الطلبات في الشركة وتوقف المبيعات يومين مثال على:',
+   o:['Strategic risk','Operational risk','Market risk','Credit risk'],a:1,
+   ex:'المخاطر التشغيلية تنشأ من فشل الأنظمة أو العمليات أو الأشخاص أو أحداث خارجية.'},
+  {id:'j9',q:'Under the Three Lines Model, which function provides independent assurance to the board?',qAr:'في نموذج الخطوط الثلاثة، أي وظيفة تقدم تأكيدًا مستقلًا لمجلس الإدارة؟',
+   o:['Operational management','Risk management function','Compliance function','Internal audit'],a:3,
+   ex:'التدقيق الداخلي هو الخط الثالث، ويقدم تأكيدًا مستقلًا. الإدارة التشغيلية هي الأول، والمخاطر والالتزام هما الثاني.'},
+  {id:'j10',q:'Which of the following is an example of a pure (hazard) risk?',qAr:'أي مما يلي مثال على مخاطرة بحتة (أخطار)؟',
+   o:['Launching a new product','Investing in the stock market','Damage to a warehouse from a flood','Entering a foreign market'],a:2,
+   ex:'المخاطرة البحتة فيها خسارة أو لا شيء، مثل الفيضان. أما البقية فمضاربية فيها احتمال ربح أيضًا.'},
+  {id:'j11',q:'Evaluating the effect of an extreme but plausible scenario, such as a severe financial crisis, on the company is called:',qAr:'تقييم أثر سيناريو متطرف لكنه ممكن، مثل أزمة مالية حادة، على الشركة يسمى:',
+   o:['Stress testing','Benchmarking','Variance analysis','Regression analysis'],a:0,
+   ex:'اختبار الضغط يكمّل VaR لأنه يقيس الخسائر في الحالات النادرة الشديدة.'}
+]
+};
+LOS['2D'] = [
+  'التمييز بين أنواع المخاطر: الأخطار والمالية والتشغيلية والاستراتيجية والالتزام والسمعة.',
+  'التمييز بين المخاطرة البحتة والمضاربية.',
+  'تطبيق أساليب تحديد المخاطر وتقييمها بالاحتمال والأثر.',
+  'التمييز بين المخاطر الكامنة والمتبقية.',
+  'شرح الرغبة في المخاطرة والتحمّل والقدرة على المخاطرة.',
+  'حساب الخسارة المتوقعة وتفسير القيمة المعرضة للخطر.',
+  'شرح اختبار الضغط وتحليل السيناريوهات.',
+  'اختيار الاستجابة المناسبة: التجنب أو التخفيف أو النقل أو القبول.',
+  'شرح مزايا إدارة المخاطر المؤسسية ومكونات إطار COSO ERM 2017.',
+  'شرح أدوار المجلس ومدير المخاطر ونموذج الخطوط الثلاثة.'
+];
+
+/* ================= 2E: قرارات الاستثمار ================= */
+CONTENT['2E'] = {
+detailed: `
+<div class="toc">
+  <a href="javascript:void(0)" onclick="jump('k1')">1. عملية الموازنة الرأسمالية</a>
+  <a href="javascript:void(0)" onclick="jump('k2')">2. التدفقات النقدية الملائمة</a>
+  <a href="javascript:void(0)" onclick="jump('k3')">3. طرق التقييم</a>
+  <a href="javascript:void(0)" onclick="jump('k4')">4. NPV مقابل IRR</a>
+  <a href="javascript:void(0)" onclick="jump('k5')">5. تحليل المخاطر والخيارات الحقيقية</a>
+</div>
+<div class="callout tip">${ic('info','sm')}<div><b>عن هذا الموضوع:</b> وزنه 10% من الجزء الثاني، لكنه مرتبط بقوة بالحالات العملية (CBQ). أكثر ما يُخطئ فيه الطلاب: <b>حساب التدفقات النقدية بعد الضريبة</b>، ونسيان رأس المال العامل، وإدخال الفوائد في التدفقات. استخدم الحاسبة المالية في التطبيق للتدرب.</div></div>
+
+<h3 id="k1">1. عملية الموازنة الرأسمالية <span class="term">Capital Budgeting Process</span></h3>
+<p>هي تخطيط الاستثمارات طويلة الأجل (آلات، مصانع، منتجات جديدة). ومراحلها:</p>
+<ol class="steps-list">
+  <li>تحديد الفرص والمشاريع المقترحة.</li>
+  <li>تقدير التدفقات النقدية.</li>
+  <li>تقييم المشاريع (NPV، IRR...) واختيارها.</li>
+  <li>التنفيذ والمتابعة.</li>
+  <li><b>المراجعة اللاحقة</b> <span class="term">Post-audit</span>: مقارنة النتائج الفعلية بالتقديرات، لتحسين التقديرات القادمة وكشف التفاؤل المبالغ فيه.</li>
+</ol>
+
+<h3 id="k2">2. التدفقات النقدية الملائمة <span class="term">Relevant Cash Flows</span></h3>
+<div class="callout key"><b class="lbl">القواعد الذهبية</b><div>
+• التدفقات <b>النقدية</b> لا الأرباح المحاسبية.<br>
+• التدفقات <b>الإضافية</b> فقط: ما يتغير بسبب المشروع.<br>
+• <b>بعد الضريبة</b>.<br>
+• التكاليف الغارقة <b>تُستبعد</b>، وتكاليف الفرصة البديلة <b>تُضاف</b>.<br>
+• <b>تكاليف التمويل (الفوائد) لا تُطرح</b>، لأنها موجودة في معدل الخصم.<br>
+• التضخم: إما تدفقات اسمية مع معدل اسمي، أو حقيقية مع معدل حقيقي، دون خلط.
+</div></div>
+<table class="t">
+  <tr><th>المرحلة</th><th>المكونات</th></tr>
+  <tr><td><b>الاستثمار المبدئي</b> (السنة 0)</td><td>سعر الأصل + الشحن والتركيب + <b>زيادة رأس المال العامل</b> − صافي بيع الأصل القديم بعد الضريبة</td></tr>
+  <tr><td><b>التدفقات التشغيلية</b> (كل سنة)</td><td class="en">(Revenue − Cash expenses) × (1 − t) + Depreciation × t</td></tr>
+  <tr><td><b>التدفق النهائي</b> (آخر سنة)</td><td>قيمة بيع الأصل بعد الضريبة + <b>استرداد رأس المال العامل</b></td></tr>
+</table>
+<ul>
+  <li><b>الوفر الضريبي من الإهلاك</b> <span class="term">Depreciation Tax Shield</span> = الإهلاك × معدل الضريبة. الإهلاك ليس نقدًا، لكنه يخفض الضريبة المدفوعة.</li>
+  <li><b>قيمة البيع بعد الضريبة</b> = سعر البيع − الضريبة على الربح (أو + الوفر على الخسارة)، والربح = سعر البيع − القيمة الدفترية.</li>
+</ul>
+<div class="callout trap"><b class="lbl">فخ</b><div>رأس المال العامل يُدفع في البداية <b>ويُسترد</b> في النهاية، ولا يُهلك ولا تُفرض عليه ضريبة. وكثيرون ينسون استرداده.</div></div>
+
+<h3 id="k3">3. طرق التقييم</h3>
+<table class="t">
+  <tr><th>الطريقة</th><th>القانون والقاعدة</th><th>المزايا والعيوب</th></tr>
+  <tr><td>صافي القيمة الحالية <span class="term">NPV</span></td><td>القيمة الحالية للتدفقات − الاستثمار. <b>اقبل إذا كانت أكبر من صفر</b></td><td>الأفضل نظريًا: يقيس الزيادة في ثروة المساهمين بالدولار</td></tr>
+  <tr><td>معدل العائد الداخلي <span class="term">IRR</span></td><td>المعدل الذي يجعل NPV = صفر. <b>اقبل إذا كان أكبر من تكلفة رأس المال</b></td><td>سهل الفهم كنسبة، لكن له مشاكل مع المشاريع المتعارضة</td></tr>
+  <tr><td>مؤشر الربحية <span class="term">PI</span></td><td>القيمة الحالية للتدفقات ÷ الاستثمار. <b>اقبل إذا كان أكبر من 1</b></td><td>الأفضل عند <b>ترشيد رأس المال</b> <span class="term">Capital Rationing</span></td></tr>
+  <tr><td>فترة الاسترداد <span class="term">Payback</span></td><td>الزمن لاسترداد الاستثمار من التدفقات</td><td>بسيطة وتقيس السيولة، لكنها تتجاهل القيمة الزمنية وما بعد الاسترداد</td></tr>
+  <tr><td>فترة الاسترداد المخصومة <span class="term">Discounted Payback</span></td><td>نفس الفكرة بتدفقات مخصومة</td><td>تراعي القيمة الزمنية، لكنها تتجاهل ما بعد الاسترداد</td></tr>
+  <tr><td>معدل العائد المحاسبي <span class="term">ARR</span></td><td class="en">Average annual net income ÷ Investment (initial or average)</td><td>يستخدم الأرباح لا النقد، ويتجاهل القيمة الزمنية</td></tr>
+</table>
+
+<h3 id="k4">4. NPV مقابل IRR</h3>
+<p>للمشاريع <b>المستقلة</b> تعطي الطريقتان نفس القرار. أما المشاريع <b>المتعارضة</b> <span class="term">Mutually Exclusive</span> فقد تختلفان بسبب:</p>
+<ul>
+  <li><b>اختلاف الحجم</b>: مشروع صغير بـ IRR عالٍ مقابل مشروع كبير يضيف قيمة أكبر بالدولار.</li>
+  <li><b>اختلاف توقيت التدفقات</b>.</li>
+  <li><b>افتراض إعادة الاستثمار</b>: NPV يفترض إعادة استثمار التدفقات بتكلفة رأس المال (واقعي)، وIRR يفترضها بمعدل IRR نفسه (متفائل غالبًا).</li>
+  <li><b>تعدد IRR</b>: إذا تغيرت إشارة التدفقات أكثر من مرة قد يوجد أكثر من IRR.</li>
+</ul>
+<div class="callout key"><b class="lbl">القاعدة</b><div>عند التعارض: <b>اتبع NPV</b> دائمًا.</div></div>
+
+<h3 id="k5">5. تحليل المخاطر والخيارات الحقيقية</h3>
+<table class="t">
+  <tr><th>الأسلوب</th><th>الفكرة</th></tr>
+  <tr><td>تحليل الحساسية <span class="term">Sensitivity</span></td><td>تغيير متغير واحد (المبيعات مثلًا) لمعرفة أثره على NPV، وتحديد المتغيرات الحرجة</td></tr>
+  <tr><td>تحليل السيناريوهات <span class="term">Scenario</span></td><td>تغيير عدة متغيرات معًا: متفائل، متوقع، متشائم</td></tr>
+  <tr><td>المحاكاة <span class="term">Monte Carlo</span></td><td>آلاف التشغيلات العشوائية لمعرفة توزيع NPV واحتمال أن يكون سالبًا</td></tr>
+  <tr><td>معدل الخصم المعدّل بالمخاطر <span class="term">Risk-adjusted Discount Rate</span></td><td>رفع معدل الخصم للمشاريع الأخطر</td></tr>
+  <tr><td>معادلات التأكد <span class="term">Certainty Equivalents</span></td><td>تخفيض التدفقات غير المؤكدة إلى ما يعادلها من تدفقات مؤكدة، ثم الخصم بالمعدل الخالي من المخاطر</td></tr>
+</table>
+<h4>الخيارات الحقيقية <span class="term">Real Options</span></h4>
+<p>المرونة في المشروع لها قيمة يتجاهلها NPV التقليدي:</p>
+<ul>
+  <li><b>خيار التوسع</b> <span class="term">Option to Expand</span>: التوسع إذا نجح المشروع.</li>
+  <li><b>خيار التخلي</b> <span class="term">Option to Abandon</span>: إيقاف المشروع وبيع أصوله إذا فشل.</li>
+  <li><b>خيار التأجيل</b> <span class="term">Option to Delay</span>: الانتظار حتى تتضح المعلومات.</li>
+  <li><b>خيار المرونة</b>: تغيير المدخلات أو المنتجات حسب الظروف.</li>
+</ul>
+<p>قيمة المشروع الحقيقية = NPV التقليدي + قيمة الخيارات الحقيقية. لذلك قد يُقبل مشروع NPV التقليدي له سالب قليلًا إذا كانت خياراته قيّمة.</p>
+`,
+summary: `
+<div class="sum-grid">
+  <div class="sum-box"><h4>العملية</h4><ul><li>تحديد، تقدير، تقييم، تنفيذ، مراجعة لاحقة.</li><li>المراجعة اللاحقة تكشف التقديرات المتفائلة.</li></ul></div>
+  <div class="sum-box"><h4>التدفقات</h4><ul><li>نقدية، إضافية، بعد الضريبة.</li><li>الغارقة لا، والفرصة البديلة نعم، والفوائد لا.</li><li>رأس المال العامل يُدفع ويُسترد.</li></ul></div>
+  <div class="sum-box"><h4>القوانين</h4><ul><li>التشغيلي = (الإيراد − النقدية)(1 − t) + الإهلاك × t.</li><li>الوفر الضريبي = الإهلاك × t.</li><li>البيع بعد الضريبة = السعر − ضريبة الربح.</li></ul></div>
+  <div class="sum-box"><h4>الطرق</h4><ul><li>NPV أكبر من صفر، وIRR أكبر من التكلفة، وPI أكبر من 1.</li><li>الاسترداد يتجاهل القيمة الزمنية وما بعده.</li><li>ARR يستخدم الأرباح.</li></ul></div>
+  <div class="sum-box"><h4>NPV و IRR</h4><ul><li>التعارض بسبب الحجم أو التوقيت أو إعادة الاستثمار.</li><li>عند التعارض: اتبع NPV.</li><li>ترشيد رأس المال: PI.</li></ul></div>
+  <div class="sum-box"><h4>المخاطر</h4><ul><li>الحساسية متغير واحد، والسيناريوهات عدة متغيرات.</li><li>المحاكاة: توزيع NPV.</li><li>الخيارات الحقيقية تضيف قيمة: توسع، تخلٍّ، تأجيل.</li></ul></div>
+</div>`,
+cards: [
+  {f:'Post-audit', b:'مقارنة النتائج الفعلية للمشروع بالتقديرات بعد تنفيذه'},
+  {f:'هل تُطرح الفوائد من تدفقات المشروع؟', b:'لا، تكلفة التمويل موجودة في معدل الخصم'},
+  {f:'Sunk Cost في الموازنة الرأسمالية', b:'تُستبعد، مثل دراسة سوق دُفعت تكلفتها مسبقًا'},
+  {f:'Net Working Capital', b:'تدفق خارج في بداية المشروع، ويُسترد في نهايته'},
+  {f:'After-tax Operating Cash Flow', b:'(الإيراد − المصروفات النقدية) × (1 − t) + الإهلاك × t'},
+  {f:'Depreciation Tax Shield', b:'الإهلاك × معدل الضريبة'},
+  {f:'After-tax Salvage Value', b:'سعر البيع − الضريبة على (سعر البيع − القيمة الدفترية)'},
+  {f:'NPV Decision Rule', b:'اقبل إذا كانت NPV أكبر من صفر'},
+  {f:'IRR', b:'معدل الخصم الذي يجعل NPV = صفر، ونقبل إذا كان أكبر من تكلفة رأس المال'},
+  {f:'Profitability Index', b:'القيمة الحالية للتدفقات ÷ الاستثمار، ويُستخدم عند ترشيد رأس المال'},
+  {f:'عيوب فترة الاسترداد', b:'تتجاهل القيمة الزمنية للنقود والتدفقات بعد فترة الاسترداد'},
+  {f:'Accounting Rate of Return', b:'متوسط صافي الربح السنوي ÷ الاستثمار، ويتجاهل القيمة الزمنية'},
+  {f:'افتراض إعادة الاستثمار في NPV', b:'بتكلفة رأس المال، وهو افتراض واقعي'},
+  {f:'افتراض إعادة الاستثمار في IRR', b:'بمعدل IRR نفسه، وهو متفائل غالبًا'},
+  {f:'تعارض NPV و IRR', b:'اتبع NPV'},
+  {f:'Sensitivity Analysis', b:'تغيير متغير واحد لمعرفة أثره على NPV'},
+  {f:'Certainty Equivalent', b:'تحويل التدفقات غير المؤكدة إلى ما يعادلها مؤكدًا، ثم الخصم بالمعدل الخالي من المخاطر'},
+  {f:'Option to Abandon', b:'حق إيقاف المشروع وبيع أصوله إذا فشل، ويرفع قيمته'},
+  {f:'Option to Delay', b:'حق انتظار المعلومات قبل الاستثمار'}
+],
+map: {center:'قرارات الاستثمار', en:'Investment Decisions', branches:[
+  {t:'العملية', c:'#1e40af', items:['تحديد الفرص','تقدير التدفقات','التقييم','التنفيذ','المراجعة اللاحقة']},
+  {t:'التدفقات', c:'#0f766e', items:['المبدئي','التشغيلي','النهائي','رأس المال العامل','الوفر الضريبي']},
+  {t:'الطرق', c:'#7c3aed', items:['NPV','IRR','PI','الاسترداد','الاسترداد المخصوم','ARR']},
+  {t:'المقارنة', c:'#b45309', items:['الحجم','التوقيت','إعادة الاستثمار','تعدد IRR','ترشيد رأس المال']},
+  {t:'المخاطر', c:'#be123c', items:['الحساسية','السيناريوهات','المحاكاة','المعدل المعدّل','معادلات التأكد']},
+  {t:'الخيارات الحقيقية', c:'#15803d', items:['التوسع','التخلي','التأجيل','المرونة']}
+]},
+examples: [
+  {t:'صافي القيمة الحالية ومعدل العائد الداخلي', tag:'NPV / IRR',
+   q:`<p>مشروع يحتاج 100,000$ الآن، ويعطي تدفقات: 30,000$ ثم 40,000$ ثم 50,000$ ثم 20,000$. تكلفة رأس المال 10%. احسب NPV، وهل IRR أكبر من 10%؟</p>`,
+   s:`<table class="t"><tr><th>السنة</th><th>التدفق</th><th>القيمة الحالية بـ 10%</th></tr>
+      <tr><td class="en">1</td><td class="en">30,000</td><td class="en">27,273</td></tr><tr><td class="en">2</td><td class="en">40,000</td><td class="en">33,058</td></tr>
+      <tr><td class="en">3</td><td class="en">50,000</td><td class="en">37,566</td></tr><tr><td class="en">4</td><td class="en">20,000</td><td class="en">13,660</td></tr>
+      <tr class="sum"><td colspan="2">المجموع</td><td class="en">111,557</td></tr></table>
+      <p>NPV = <span class="en">111,557 − 100,000 = $11,557</span>، فنقبل المشروع. ولأن NPV موجبة عند 10%، فإن IRR أكبر من 10% (يساوي تقريبًا 15.3%).</p>
+      <p class="muted">جرّبها في الحاسبة المالية في التطبيق: قسم NPV و IRR.</p>`},
+  {t:'التدفق التشغيلي بعد الضريبة', tag:'Operating CF',
+   q:`<p>الإيرادات السنوية للمشروع 80,000$، والمصروفات النقدية 30,000$، والإهلاك 20,000$، والضريبة 25%. احسب التدفق النقدي السنوي.</p>`,
+   s:`<p><b>الطريقة الأولى:</b> <span class="en">(80,000 − 30,000) × 0.75 + 20,000 × 0.25 = 37,500 + 5,000 = $42,500</span></p>
+      <p><b>الطريقة الثانية:</b> صافي الربح = <span class="en">(80,000 − 30,000 − 20,000) × 0.75 = 22,500</span>، ثم نضيف الإهلاك: <span class="en">22,500 + 20,000 = $42,500</span></p>`},
+  {t:'الاستثمار المبدئي', tag:'Initial Investment',
+   q:`<p>آلة جديدة سعرها 200,000$، وشحنها وتركيبها 10,000$، وتحتاج زيادة في رأس المال العامل 15,000$. ستُباع الآلة القديمة بـ 30,000$، وقيمتها الدفترية 40,000$. الضريبة 25%. احسب صافي الاستثمار المبدئي.</p>`,
+   s:`<p>خسارة بيع القديمة = 10,000$، ووفرها الضريبي = <span class="en">10,000 × 25% = $2,500</span></p>
+      <p>صافي الاستثمار = <span class="en">200,000 + 10,000 + 15,000 − 30,000 − 2,500 = $192,500</span></p>`},
+  {t:'التدفق النهائي', tag:'Terminal CF',
+   q:`<p>في نهاية المشروع ستُباع الآلة بـ 25,000$ وقيمتها الدفترية صفر، ويُسترد رأس المال العامل 15,000$. الضريبة 25%. كم التدفق النهائي (إضافة إلى تدفق السنة الأخيرة التشغيلي)؟</p>`,
+   s:`<p>ضريبة الربح = <span class="en">25,000 × 25% = $6,250</span>، فقيمة البيع بعد الضريبة = 18,750$.</p>
+      <p>التدفق النهائي = <span class="en">18,750 + 15,000 = $33,750</span></p>`},
+  {t:'الاسترداد والاسترداد المخصوم ومؤشر الربحية', tag:'Payback / PI',
+   q:`<p>مشروع يحتاج 100,000$ ويعطي 40,000$ سنويًا لأربع سنوات. تكلفة رأس المال 10%. احسب فترة الاسترداد، والاسترداد المخصوم، ومؤشر الربحية.</p>`,
+   s:`<p><b>الاسترداد:</b> <span class="en">100,000 ÷ 40,000 = 2.5</span> سنة</p>
+      <table class="t"><tr><th>السنة</th><th>القيمة الحالية</th><th>التراكمي</th></tr>
+      <tr><td class="en">1</td><td class="en">36,364</td><td class="en">36,364</td></tr><tr><td class="en">2</td><td class="en">33,058</td><td class="en">69,421</td></tr>
+      <tr><td class="en">3</td><td class="en">30,053</td><td class="en">99,474</td></tr><tr><td class="en">4</td><td class="en">27,321</td><td class="en">126,795</td></tr></table>
+      <p><b>الاسترداد المخصوم:</b> <span class="en">3 + (100,000 − 99,474) ÷ 27,321 ≈ 3.02</span> سنة</p>
+      <p><b>مؤشر الربحية:</b> <span class="en">126,795 ÷ 100,000 = 1.27</span>، وNPV = 26,795$.</p>`},
+  {t:'معدل العائد المحاسبي', tag:'ARR',
+   q:`<p>مشروع يحتاج 100,000$، ومتوسط صافي ربحه السنوي 15,000$. احسب ARR على أساس الاستثمار المبدئي.</p>`,
+   s:`<p>ARR = <span class="en">15,000 ÷ 100,000 = 15%</span>. ولو استُخدم متوسط الاستثمار (100,000 ÷ 2 = 50,000) يصبح 30%. وعيب ARR أنه يستخدم الأرباح المحاسبية ويتجاهل القيمة الزمنية.</p>`}
+],
+practice: true,
+qs: [
+  {id:'k1',q:'A project has a positive net present value. This means that:',qAr:'مشروع صافي قيمته الحالية موجب. ماذا يعني ذلك؟',
+   o:['Its IRR is lower than the cost of capital','It is expected to increase shareholder wealth','Its payback period is less than one year','Its accounting income will be positive every year'],a:1,
+   ex:'NPV الموجب يعني أن المشروع يعطي عائدًا أعلى من تكلفة رأس المال، فيزيد ثروة المساهمين، وIRR أكبر من تكلفة رأس المال.'},
+  {id:'k2',q:'Which statement about reinvestment assumptions is correct?',qAr:'أي عبارة صحيحة عن افتراضات إعادة الاستثمار؟',
+   o:['NPV assumes cash flows are reinvested at the IRR','IRR assumes cash flows are reinvested at the cost of capital','NPV assumes cash flows are reinvested at the cost of capital','Both methods assume reinvestment at the risk-free rate'],a:2,
+   ex:'NPV يفترض إعادة الاستثمار بتكلفة رأس المال (واقعي)، وIRR بمعدل IRR نفسه. لذلك يُفضَّل NPV عند التعارض.'},
+  {id:'k3',q:'A project generates annual revenues of $100,000, cash operating expenses of $40,000, and depreciation of $20,000. The tax rate is 30%. What is the annual after-tax operating cash flow?',qAr:'مشروع إيراداته السنوية 100,000$، ومصروفاته النقدية 40,000$، وإهلاكه 20,000$، والضريبة 30%. كم التدفق النقدي التشغيلي السنوي بعد الضريبة؟',
+   o:['$28,000','$42,000','$48,000','$60,000'],a:2,
+   ex:'(100,000 − 40,000) × 0.7 + 20,000 × 0.3 = 42,000 + 6,000 = 48,000$. الفخ: 28,000 هو صافي الربح قبل إضافة الإهلاك.'},
+  {id:'k4',q:'Annual depreciation on a new machine is $50,000 and the tax rate is 40%. What is the annual depreciation tax shield?',qAr:'الإهلاك السنوي لآلة جديدة 50,000$، والضريبة 40%. كم الوفر الضريبي السنوي من الإهلاك؟',
+   o:['$50,000','$30,000','$20,000','$12,500'],a:2,
+   ex:'الوفر الضريبي = 50,000 × 40% = 20,000$.'},
+  {id:'k5',q:'A project costs $120,000 and generates cash inflows of $40,000 in Year 1, $50,000 in Year 2, and $60,000 in Year 3. What is the payback period?',qAr:'مشروع تكلفته 120,000$، وتدفقاته 40,000$ في السنة الأولى، و50,000$ في الثانية، و60,000$ في الثالثة. كم فترة الاسترداد؟',
+   o:['2.0 years','2.5 years','3.0 years','2.4 years'],a:1,
+   ex:'بعد سنتين استرددنا 90,000، ويبقى 30,000 من تدفق السنة الثالثة (60,000)، أي نصف سنة. الاسترداد = 2.5 سنة.'},
+  {id:'k6',q:'The present value of a project\'s future cash inflows is $150,000 and the initial investment is $120,000. What is the profitability index?',qAr:'القيمة الحالية للتدفقات المستقبلية لمشروع 150,000$، والاستثمار المبدئي 120,000$. كم مؤشر الربحية؟',
+   o:['0.80','1.25','30,000','1.20'],a:1,
+   ex:'PI = 150,000 ÷ 120,000 = 1.25. وNPV = 30,000.'},
+  {id:'k7',q:'When capital is limited and a company must choose among several independent projects, which method is most useful for ranking them?',qAr:'عندما يكون رأس المال محدودًا وعلى الشركة الاختيار بين عدة مشاريع مستقلة، أي طريقة هي الأفضل لترتيبها؟',
+   o:['Payback period','Profitability index','Accounting rate of return','IRR only'],a:1,
+   ex:'مؤشر الربحية يقيس القيمة المتحققة لكل دولار مستثمر، فيساعد على تعظيم NPV الكلي بميزانية محدودة.'},
+  {id:'k8',q:'A company paid $25,000 last year for a market study for a proposed project. In evaluating the project now, this cost should be:',qAr:'دفعت شركة العام الماضي 25,000$ لدراسة سوق لمشروع مقترح. عند تقييم المشروع الآن، هذه التكلفة:',
+   o:['Included as an initial outflow','Excluded because it is a sunk cost','Spread over the project life','Included only if the project is accepted'],a:1,
+   ex:'دراسة السوق دُفعت ولا يغيرها قبول المشروع أو رفضه، فهي تكلفة غارقة وتُستبعد.'},
+  {id:'k9',q:'In capital budgeting, interest payments on debt used to finance a project should be:',qAr:'في الموازنة الرأسمالية، الفوائد على الدين المستخدم لتمويل المشروع:',
+   o:['Deducted from the project\'s cash flows','Excluded from cash flows because financing costs are reflected in the discount rate','Added to the initial investment','Included only in the final year'],a:1,
+   ex:'معدل الخصم (WACC) يتضمن تكلفة التمويل، فطرح الفوائد من التدفقات يعني احتسابها مرتين.'},
+  {id:'k10',q:'An increase in net working capital required by a new project is treated as:',qAr:'الزيادة في رأس المال العامل التي يحتاجها مشروع جديد تُعالج على أنها:',
+   o:['A tax-deductible expense','An initial cash outflow that is recovered at the end of the project','A depreciable asset','A sunk cost'],a:1,
+   ex:'رأس المال العامل تدفق خارج في البداية، ويُسترد في نهاية المشروع، ولا يُهلك.'},
+  {id:'k11',q:'Equipment with a book value of $10,000 is sold for $30,000 at the end of a project. The tax rate is 25%. What is the after-tax cash flow from the sale?',qAr:'معدات قيمتها الدفترية 10,000$ بيعت بـ 30,000$ في نهاية المشروع، والضريبة 25%. كم التدفق النقدي من البيع بعد الضريبة؟',
+   o:['$30,000','$22,500','$25,000','$20,000'],a:2,
+   ex:'الربح = 20,000، والضريبة عليه 5,000. التدفق بعد الضريبة = 30,000 − 5,000 = 25,000$. الفخ: 22,500 = 30,000 × 75%.'},
+  {id:'k12',q:'A major weakness of the payback method is that it:',qAr:'من العيوب الرئيسية لطريقة فترة الاسترداد أنها:',
+   o:['Is difficult to compute','Ignores cash flows after the payback period','Uses accounting income','Requires an estimate of the cost of capital'],a:1,
+   ex:'فترة الاسترداد تتجاهل ما بعد الاسترداد والقيمة الزمنية للنقود، فقد ترفض مشروعًا مربحًا جدًا على المدى الطويل.'},
+  {id:'k13',q:'When NPV and IRR give conflicting rankings for mutually exclusive projects, the company should generally choose the project with the:',qAr:'عندما يعطي NPV وIRR ترتيبًا متعارضًا لمشروعين متعارضين، أي مشروع تختار الشركة عادةً؟',
+   o:['Higher IRR','Higher NPV','Shorter payback','Lower initial investment'],a:1,
+   ex:'NPV يقيس الزيادة في الثروة بالدولار ويفترض إعادة استثمار واقعية، فهو المعيار عند التعارض.'},
+  {id:'k14',q:'The option to terminate a project and sell its assets if it performs poorly is called a(n):',qAr:'حق إنهاء المشروع وبيع أصوله إذا كان أداؤه ضعيفًا يسمى:',
+   o:['Option to expand','Option to abandon','Option to delay','Call option on the stock'],a:1,
+   ex:'خيار التخلي يحد من الخسائر، فيرفع القيمة الحقيقية للمشروع فوق NPV التقليدي.'}
+]
+};
+LOS['2E'] = [
+  'شرح مراحل الموازنة الرأسمالية وأهمية المراجعة اللاحقة.',
+  'تحديد التدفقات النقدية الملائمة واستبعاد الغارقة والتمويلية.',
+  'حساب الاستثمار المبدئي متضمنًا رأس المال العامل وبيع الأصل القديم.',
+  'حساب التدفقات التشغيلية بعد الضريبة والوفر الضريبي من الإهلاك.',
+  'حساب التدفق النهائي وقيمة البيع بعد الضريبة.',
+  'حساب NPV وIRR ومؤشر الربحية وتطبيق قواعد القرار.',
+  'حساب فترة الاسترداد والاسترداد المخصوم ومعدل العائد المحاسبي.',
+  'شرح أسباب تعارض NPV وIRR وكيفية حله.',
+  'تطبيق ترشيد رأس المال.',
+  'تطبيق تحليل الحساسية والسيناريوهات والمحاكاة ومعدلات الخصم المعدّلة بالمخاطر.',
+  'شرح الخيارات الحقيقية وأثرها على قيمة المشروع.'
+];
+
+/* ================= 2F: أخلاقيات المهنة ================= */
+CONTENT['2F'] = {
+detailed: `
+<div class="toc">
+  <a href="javascript:void(0)" onclick="jump('l1')">1. قائمة IMA للأخلاقيات</a>
+  <a href="javascript:void(0)" onclick="jump('l2')">2. المعايير الأربعة</a>
+  <a href="javascript:void(0)" onclick="jump('l3')">3. حل التعارض الأخلاقي</a>
+  <a href="javascript:void(0)" onclick="jump('l4')">4. الأخلاق في المنظمة</a>
+  <a href="javascript:void(0)" onclick="jump('l5')">5. الاحتيال والتبليغ</a>
+  <a href="javascript:void(0)" onclick="jump('l6')">6. الاستدامة والمسؤولية الاجتماعية</a>
+</div>
+<div class="callout tip">${ic('info','sm')}<div><b>عن هذا الموضوع:</b> وزنه 15% من الجزء الثاني، ويأتي غالبًا في <b>حالات عملية</b>: موقف يتعرض له محاسب، والمطلوب تحديد المعيار المنتهك وخطوات الحل الصحيحة. احفظ قائمة IMA جيدًا، فهي أساس كل أسئلة هذا الموضوع.</div></div>
+
+<h3 id="l1">1. قائمة IMA لممارسة المهنة الأخلاقية <span class="term">IMA Statement of Ethical Professional Practice</span></h3>
+<p>يلتزم أعضاء معهد المحاسبين الإداريين بأربعة <b>مبادئ شاملة</b> <span class="term">Overarching Principles</span>:</p>
+<table class="t">
+  <tr><th>المبدأ</th><th>المعنى</th></tr>
+  <tr><td>الأمانة <span class="term">Honesty</span></td><td>الصدق في كل التعاملات</td></tr>
+  <tr><td>العدالة <span class="term">Fairness</span></td><td>الإنصاف وعدم التحيز</td></tr>
+  <tr><td>الموضوعية <span class="term">Objectivity</span></td><td>الاعتماد على الحقائق لا المشاعر أو المصالح</td></tr>
+  <tr><td>المسؤولية <span class="term">Responsibility</span></td><td>تحمّل نتائج الأفعال والقرارات</td></tr>
+</table>
+<div class="callout trap"><b class="lbl">أشهر فخ</b><div>لا تخلط بين <b>المبادئ</b> الأربعة (أمانة، عدالة، موضوعية، مسؤولية) و<b>المعايير</b> الأربعة (كفاءة، سرية، نزاهة، مصداقية). "السرية" و"النزاهة" معايير وليست مبادئ.</div></div>
+
+<h3 id="l2">2. المعايير الأربعة <span class="term">Standards</span></h3>
+<table class="t">
+  <tr><th>المعيار</th><th>ماذا يتطلب؟</th></tr>
+  <tr><td><b>الكفاءة</b> <span class="term">Competence</span></td><td>
+    • الحفاظ على المعرفة والمهارات المهنية وتطويرها.<br>
+    • أداء العمل وفق القوانين والأنظمة والمعايير الفنية.<br>
+    • تقديم معلومات لدعم القرار دقيقة وواضحة وموجزة وفي وقتها.<br>
+    • التعرف على المخاطر والمساعدة في إدارتها.</td></tr>
+  <tr><td><b>السرية</b> <span class="term">Confidentiality</span></td><td>
+    • الحفاظ على سرية المعلومات إلا إذا صُرّح بالإفصاح أو تطلبه القانون.<br>
+    • إبلاغ الأطراف المعنية بالاستخدام الصحيح للمعلومات السرية ومتابعة الالتزام.<br>
+    • عدم استخدام المعلومات السرية لتحقيق مكسب غير أخلاقي أو غير قانوني (مثل التداول بناءً على معلومات داخلية).</td></tr>
+  <tr><td><b>النزاهة</b> <span class="term">Integrity</span></td><td>
+    • تخفيف <b>تعارض المصالح</b> الفعلي، والتواصل لتجنب التعارض الظاهري، وإبلاغ الأطراف بأي تعارض محتمل.<br>
+    • الامتناع عن أي سلوك يعيق أداء الواجبات بشكل أخلاقي (مثل قبول هدايا تؤثر على القرار).<br>
+    • عدم المشاركة في أي نشاط يسيء إلى المهنة.<br>
+    • المساهمة في ثقافة أخلاقية إيجابية، وتقديم نزاهة المهنة على المصالح الشخصية.</td></tr>
+  <tr><td><b>المصداقية</b> <span class="term">Credibility</span></td><td>
+    • إيصال المعلومات بعدالة وموضوعية.<br>
+    • تقديم كل المعلومات الملائمة التي قد تؤثر على فهم المستخدم.<br>
+    • الإبلاغ عن أي تأخير أو قصور في المعلومات أو الرقابة الداخلية وفق سياسة المنظمة والقانون.<br>
+    • الإفصاح عن القيود المهنية التي تمنع الحكم السليم أو الأداء الناجح.</td></tr>
+</table>
+<div class="callout key"><b class="lbl">لتمييز المعيار في السؤال</b><div>
+• المحاسب لا يعرف المعيار الجديد أو لم يتدرب ← <b>الكفاءة</b>.<br>
+• أفشى معلومات أو استخدمها لمصلحته ← <b>السرية</b>.<br>
+• هدية، تعارض مصالح، سلوك يسيء للمهنة ← <b>النزاهة</b>.<br>
+• أخفى معلومة مهمة، أو قدّم تقريرًا مضللًا، أو لم يبلغ عن ضعف في الرقابة ← <b>المصداقية</b>.
+</div></div>
+
+<h3 id="l3">3. حل التعارض الأخلاقي <span class="term">Resolution of Ethical Issues</span></h3>
+<ol class="steps-list">
+  <li><b>اتبع سياسات المنظمة</b> المعتمدة لحل هذه المشكلات أولًا.</li>
+  <li>إذا لم تحلها السياسات: <b>ناقش المشكلة مع رئيسك المباشر</b>، إلا إذا كان متورطًا فيها، فتنتقل إلى <b>المستوى الأعلى</b> منه.</li>
+  <li>إذا لم تُحل: ارفعها تدريجيًا إلى المستويات الأعلى، حتى <b>لجنة التدقيق</b> أو <b>مجلس الإدارة</b>.</li>
+  <li>يمكنك في أي وقت إجراء <b>نقاش سري مع مستشار الأخلاقيات في IMA</b> <span class="term">IMA Ethics Counselor</span> أو مستشار محايد، لفهم الخيارات المتاحة.</li>
+  <li>يمكنك <b>استشارة محاميك الخاص</b> لمعرفة التزاماتك وحقوقك القانونية.</li>
+</ol>
+<div class="callout trap"><b class="lbl">مهم جدًا</b><div><b>لا تتواصل مع جهات خارج المنظمة</b> (الصحافة، الجهات الرقابية، الشرطة) إلا إذا كان القانون يلزمك، أو كان هناك انتهاك واضح للقانون. وفي أسئلة الامتحان، الخيار "أبلغ الصحافة" أو "اتصل بهيئة الأوراق المالية مباشرة" غالبًا خاطئ.</div></div>
+
+<h3 id="l4">4. الأخلاق على مستوى المنظمة <span class="term">Ethical Considerations for the Organization</span></h3>
+<ul>
+  <li><b>نبرة الإدارة العليا</b> <span class="term">Tone at the Top</span>: الموظفون يقلدون ما تفعله الإدارة لا ما تقوله. فالقدوة الأخلاقية للقيادة أهم عامل في ثقافة الشركة.</li>
+  <li><b>الثقافة الأخلاقية</b>: قيم مشتركة، و<b>ميثاق سلوك</b> <span class="term">Code of Conduct</span> مكتوب، وتدريب دوري، ومكافأة السلوك الأخلاقي ومحاسبة المخالفين.</li>
+  <li><b>القيادة الأخلاقية</b>: القائد يتصرف بنزاهة ويشجع النقاش المفتوح دون خوف من الانتقام.</li>
+  <li><b>خط التبليغ</b> <span class="term">Ethics Hotline</span>: وسيلة سرية، ويفضَّل أن تديرها جهة مستقلة، للتبليغ عن المخالفات.</li>
+  <li>ضغوط الأهداف غير الواقعية والمكافآت المرتبطة بالأرقام فقط قد تدفع الموظفين للتلاعب.</li>
+  <li>احترام <b>حقوق الإنسان</b> و<b>التنوع</b> والمعاملة العادلة للموظفين والموردين.</li>
+</ul>
+
+<h3 id="l5">5. الاحتيال والتبليغ عن المخالفات</h3>
+<h4>مثلث الاحتيال <span class="term">Fraud Triangle</span></h4>
+<table class="t">
+  <tr><th>العنصر</th><th>المعنى</th><th>مثال</th></tr>
+  <tr><td>الضغط أو الحافز <span class="term">Pressure / Incentive</span></td><td>دافع مالي أو شخصي</td><td>ديون شخصية، أهداف مبيعات قاسية</td></tr>
+  <tr><td>الفرصة <span class="term">Opportunity</span></td><td>ضعف الرقابة يسمح بالاحتيال</td><td>لا فصل بين المهام، لا مراجعة</td></tr>
+  <tr><td>التبرير <span class="term">Rationalization</span></td><td>إقناع النفس بأن الفعل مقبول</td><td>"سأعيد المال لاحقًا"، "الشركة لا تقدّرني"</td></tr>
+</table>
+<div class="callout key"><b class="lbl">للحفظ</b><div>العنصر الذي تستطيع المنظمة التحكم فيه أكثر هو <b>الفرصة</b>، بالرقابة الداخلية القوية.</div></div>
+<h4>حماية المبلّغين <span class="term">Whistleblower Protection</span></h4>
+<ul>
+  <li><b>قانون ساربينز أوكسلي</b>: يحمي موظفي الشركات العامة الذين يبلّغون عن الاحتيال من الفصل أو الانتقام، ويُلزم لجنة التدقيق بإنشاء آلية لاستلام الشكاوى بسرية.</li>
+  <li><b>قانون دود فرانك</b> <span class="term">Dodd-Frank Act</span>: يضيف <b>مكافأة مالية</b> للمبلّغ الذي يقدم معلومات أصلية تؤدي إلى عقوبات من SEC تتجاوز مليون دولار، وتتراوح بين 10% و30% من العقوبات المحصّلة.</li>
+  <li><b>قانون FCPA</b>: يمنع رشوة المسؤولين الأجانب (راجع موضوع 1E).</li>
+</ul>
+
+<h3 id="l6">6. الاستدامة والمسؤولية الاجتماعية <span class="term">Sustainability &amp; Social Responsibility</span></h3>
+<ul>
+  <li><b>المسؤولية الاجتماعية للشركات</b> <span class="term">CSR</span>: التزام الشركة بالتصرف بشكل يفيد المجتمع، لا الربح فقط.</li>
+  <li><b>الخط الأساسي الثلاثي</b> <span class="term">Triple Bottom Line</span>: قياس الأداء بثلاثة أبعاد: <b>الناس</b> <span class="term">People</span>، و<b>الكوكب</b> <span class="term">Planet</span>، و<b>الربح</b> <span class="term">Profit</span>.</li>
+  <li><b>معايير ESG</b>: البيئية <span class="term">Environmental</span>، والاجتماعية <span class="term">Social</span>، والحوكمة <span class="term">Governance</span>. ويستخدمها المستثمرون بشكل متزايد لتقييم الشركات.</li>
+  <li><b>أصحاب المصلحة</b> <span class="term">Stakeholders</span>: ليسوا المساهمين فقط، بل الموظفون والعملاء والموردون والمجتمع والبيئة.</li>
+  <li>دور المحاسب الإداري: قياس الأداء غير المالي والتقرير عنه، ومراعاة الأثر البيئي والاجتماعي في القرارات.</li>
+</ul>
+`,
+summary: `
+<div class="sum-grid">
+  <div class="sum-box"><h4>المبادئ الأربعة</h4><ul><li>الأمانة، العدالة، الموضوعية، المسؤولية.</li><li>السرية والنزاهة معايير لا مبادئ.</li></ul></div>
+  <div class="sum-box"><h4>المعايير الأربعة</h4><ul><li>الكفاءة: المعرفة والمهارة والمعلومات الدقيقة.</li><li>السرية: عدم الإفشاء أو الاستغلال.</li><li>النزاهة: تعارض المصالح والهدايا.</li><li>المصداقية: الإفصاح الكامل والعادل.</li></ul></div>
+  <div class="sum-box"><h4>حل التعارض</h4><ul><li>سياسات المنظمة أولًا.</li><li>الرئيس المباشر، أو الأعلى إذا كان متورطًا.</li><li>ثم لجنة التدقيق أو المجلس.</li><li>مستشار IMA ومحاميك متاحان بسرية.</li></ul></div>
+  <div class="sum-box"><h4>خارج المنظمة</h4><ul><li>لا تتواصل مع جهات خارجية.</li><li>إلا إذا ألزمك القانون، أو كان هناك انتهاك واضح له.</li></ul></div>
+  <div class="sum-box"><h4>المنظمة</h4><ul><li>نبرة الإدارة العليا هي الأهم.</li><li>ميثاق سلوك، تدريب، خط تبليغ سري.</li><li>الأهداف غير الواقعية تدفع للتلاعب.</li></ul></div>
+  <div class="sum-box"><h4>الاحتيال</h4><ul><li>ضغط، فرصة، تبرير.</li><li>المنظمة تتحكم في الفرصة.</li><li>دود فرانك: مكافأة 10% إلى 30%.</li></ul></div>
+  <div class="sum-box"><h4>الاستدامة</h4><ul><li>الناس، الكوكب، الربح.</li><li>ESG: بيئي، اجتماعي، حوكمة.</li><li>أصحاب المصلحة أوسع من المساهمين.</li></ul></div>
+</div>`,
+cards: [
+  {f:'مبادئ IMA الأربعة', b:'الأمانة، العدالة، الموضوعية، المسؤولية'},
+  {f:'معايير IMA الأربعة', b:'الكفاءة، السرية، النزاهة، المصداقية'},
+  {f:'Competence', b:'تطوير المعرفة، العمل وفق المعايير، معلومات دقيقة وفي وقتها، المساعدة في إدارة المخاطر'},
+  {f:'Confidentiality', b:'عدم إفشاء المعلومات إلا بتصريح أو بالقانون، وعدم استغلالها لمكسب شخصي'},
+  {f:'Integrity', b:'تخفيف تعارض المصالح، والامتناع عما يعيق الواجب أو يسيء للمهنة'},
+  {f:'Credibility', b:'إيصال المعلومات بعدالة، والإفصاح عن كل ما يؤثر على الفهم، والإبلاغ عن قصور الرقابة'},
+  {f:'قبول هدية قيّمة من مورد', b:'انتهاك لمعيار النزاهة (تعارض مصالح)'},
+  {f:'شراء أسهم بناءً على معلومات داخلية', b:'انتهاك لمعيار السرية'},
+  {f:'إخفاء معلومة تؤثر على قرار المستخدم', b:'انتهاك لمعيار المصداقية'},
+  {f:'عدم مواكبة المعايير المحاسبية الجديدة', b:'انتهاك لمعيار الكفاءة'},
+  {f:'أول خطوة لحل التعارض الأخلاقي', b:'اتباع سياسات المنظمة المعتمدة'},
+  {f:'الرئيس المباشر متورط', b:'ارفع المشكلة إلى المستوى الأعلى منه'},
+  {f:'التواصل مع جهات خارجية', b:'غير مناسب إلا إذا ألزم القانون أو كان هناك انتهاك واضح للقانون'},
+  {f:'IMA Ethics Counselor', b:'يمكن مناقشته بسرية لفهم الخيارات المتاحة'},
+  {f:'Tone at the Top', b:'الموقف الأخلاقي الذي تُظهره الإدارة العليا بأفعالها، وهو أساس الثقافة الأخلاقية'},
+  {f:'Fraud Triangle', b:'الضغط، الفرصة، التبرير'},
+  {f:'العنصر الذي تتحكم فيه المنظمة في مثلث الاحتيال', b:'الفرصة، بتقوية الرقابة الداخلية'},
+  {f:'Dodd-Frank Whistleblower Award', b:'10% إلى 30% من العقوبات التي تتجاوز مليون دولار'},
+  {f:'Triple Bottom Line', b:'الناس، الكوكب، الربح'},
+  {f:'ESG', b:'البيئية، الاجتماعية، الحوكمة'}
+],
+map: {center:'أخلاقيات المهنة', en:'Professional Ethics', branches:[
+  {t:'المبادئ', c:'#1e40af', items:['الأمانة','العدالة','الموضوعية','المسؤولية']},
+  {t:'المعايير', c:'#0f766e', items:['الكفاءة','السرية','النزاهة','المصداقية']},
+  {t:'حل التعارض', c:'#7c3aed', items:['سياسات المنظمة','الرئيس المباشر','المستوى الأعلى','لجنة التدقيق','مستشار IMA','المحامي']},
+  {t:'المنظمة', c:'#b45309', items:['نبرة الإدارة العليا','ميثاق السلوك','خط التبليغ','القيادة الأخلاقية']},
+  {t:'الاحتيال', c:'#be123c', items:['الضغط','الفرصة','التبرير','SOX','دود فرانك']},
+  {t:'الاستدامة', c:'#15803d', items:['CSR','الخط الثلاثي','ESG','أصحاب المصلحة']}
+]},
+examples: [
+  {t:'تحديد المعيار المنتهك', tag:'Standards',
+   q:`<p>حدد معيار IMA المنتهك في كل حالة: (1) محاسبة أخبرت أخاها بأن الشركة ستعلن أرباحًا قياسية، فاشترى أسهمها. (2) مدير مالي قبل رحلة مجانية من مورد يتنافس على عقد كبير. (3) محاسب أعد توقعات المبيعات دون أن يذكر أن أكبر عميل سيتوقف عن الشراء. (4) محاسب يطبق معيار الإيرادات القديم لأنه لم يطلع على الجديد.</p>`,
+   s:`<p>(1) <b>السرية</b>: استخدام معلومات سرية لمكسب غير قانوني.<br>(2) <b>النزاهة</b>: تعارض مصالح يؤثر على الحكم.<br>(3) <b>المصداقية</b>: إخفاء معلومة ملائمة تؤثر على فهم المستخدم.<br>(4) <b>الكفاءة</b>: عدم الحفاظ على المعرفة المهنية.</p>`},
+  {t:'خطوات حل التعارض', tag:'Resolution',
+   q:`<p>طلب المدير المالي من المحاسب سامي تأجيل تسجيل مصروفات كبيرة إلى السنة القادمة ليظهر الربح أعلى. ماذا يفعل سامي؟</p>`,
+   s:`<ol class="steps-list"><li>يراجع <b>سياسات الشركة</b> لحل التعارضات الأخلاقية.</li>
+      <li>رئيسه المباشر (المدير المالي) هو المتورط، فيرفع المشكلة إلى <b>المستوى الأعلى</b>: الرئيس التنفيذي.</li>
+      <li>إذا لم تُحل، يرفعها إلى <b>لجنة التدقيق</b> أو مجلس الإدارة.</li>
+      <li>يمكنه مناقشتها سرًا مع <b>مستشار الأخلاقيات في IMA</b>، واستشارة <b>محاميه</b>.</li>
+      <li><b>لا</b> يتصل بالصحافة أو بالجهات الرقابية إلا إذا ألزمه القانون أو كان هناك انتهاك واضح للقانون.</li></ol>`},
+  {t:'مثلث الاحتيال', tag:'Fraud Triangle',
+   q:`<p>موظفة في الحسابات عليها ديون كبيرة، وتعمل وحدها في استلام النقد وتسجيله دون مراجعة، وتقول لنفسها: "سأقترض المبلغ مؤقتًا وأعيده الشهر القادم". حدد عناصر المثلث، وما العنصر الذي تعالجه الشركة؟</p>`,
+   s:`<p><b>الضغط:</b> الديون الشخصية. <b>الفرصة:</b> غياب الفصل بين المهام والمراجعة. <b>التبرير:</b> "سأعيده لاحقًا".</p>
+      <p>الشركة تستطيع إزالة <b>الفرصة</b>: فصل استلام النقد عن التسجيل، ومطابقات مستقلة، وإجازات إلزامية.</p>`},
+  {t:'المبادئ أم المعايير؟', tag:'Principles vs Standards',
+   q:`<p>صنّف كل كلمة: الأمانة، الكفاءة، العدالة، السرية، الموضوعية، النزاهة، المسؤولية، المصداقية.</p>`,
+   s:`<p><b>المبادئ:</b> الأمانة، العدالة، الموضوعية، المسؤولية.</p><p><b>المعايير:</b> الكفاءة، السرية، النزاهة، المصداقية.</p>`}
+],
+practice: true,
+qs: [
+  {id:'l1',q:'A management accountant tells a friend about an unannounced merger, and the friend buys the company\'s stock. Which IMA standard has been violated?',qAr:'محاسب إداري أخبر صديقه عن اندماج لم يُعلن بعد، فاشترى الصديق أسهم الشركة. أي معيار من معايير IMA انتُهك؟',
+   o:['Competence','Confidentiality','Credibility','Objectivity'],a:1,
+   ex:'معيار السرية يمنع إفشاء المعلومات السرية واستخدامها لمكسب غير أخلاقي أو غير قانوني.'},
+  {id:'l2',q:'A purchasing manager accepts an expensive gift from a supplier who is bidding on a major contract. Which IMA standard is most directly involved?',qAr:'مدير مشتريات قبل هدية ثمينة من مورد يتنافس على عقد كبير. أي معيار من معايير IMA هو الأكثر ارتباطًا؟',
+   o:['Integrity','Confidentiality','Competence','Credibility'],a:0,
+   ex:'معيار النزاهة يتطلب تجنب تعارض المصالح والامتناع عن أي سلوك يعيق أداء الواجب بشكل أخلاقي.'},
+  {id:'l3',q:'An accountant fails to keep up with changes in accounting standards and continues to apply outdated rules. Which standard is violated?',qAr:'محاسب لم يواكب تغيرات المعايير المحاسبية واستمر في تطبيق قواعد قديمة. أي معيار انتُهك؟',
+   o:['Integrity','Credibility','Competence','Confidentiality'],a:2,
+   ex:'الكفاءة تتطلب الحفاظ على المعرفة والمهارات المهنية وتطويرها باستمرار.'},
+  {id:'l4',q:'An accountant prepares a report but omits information that could reasonably be expected to influence the user\'s decision. Which standard is violated?',qAr:'محاسب أعد تقريرًا لكنه حذف معلومات يُتوقع أن تؤثر على قرار المستخدم. أي معيار انتُهك؟',
+   o:['Credibility','Competence','Confidentiality','Responsibility'],a:0,
+   ex:'المصداقية تتطلب تقديم كل المعلومات الملائمة التي قد تؤثر على فهم المستخدم، وإيصالها بعدالة وموضوعية.'},
+  {id:'l5',q:'According to the IMA Statement, what is the first step an accountant should take when facing an ethical conflict?',qAr:'وفق قائمة IMA، ما أول خطوة يتخذها المحاسب عند مواجهة تعارض أخلاقي؟',
+   o:['Report the issue to the SEC','Follow the organization\'s established policies on resolving such conflicts','Resign immediately','Discuss the issue with the media'],a:1,
+   ex:'الخطوة الأولى اتباع سياسات المنظمة. ثم الرئيس المباشر، ثم المستويات الأعلى.'},
+  {id:'l6',q:'If an accountant\'s immediate supervisor is involved in an ethical violation, the accountant should:',qAr:'إذا كان الرئيس المباشر للمحاسب متورطًا في مخالفة أخلاقية، ماذا يفعل المحاسب؟',
+   o:['Discuss it with the supervisor anyway','Present the issue to the next higher level of management','Contact the police','Ignore the issue'],a:1,
+   ex:'عند تورط الرئيس المباشر، تُرفع المشكلة إلى المستوى الإداري الأعلى منه، وقد يصل الأمر إلى لجنة التدقيق.'},
+  {id:'l7',q:'Under the IMA Statement, communicating an ethical problem to authorities or individuals outside the organization is generally:',qAr:'وفق قائمة IMA، إبلاغ مشكلة أخلاقية لجهات أو أشخاص خارج المنظمة يكون عادةً:',
+   o:['The preferred first step','Not appropriate unless legally required or there is a clear violation of the law','Always required','Appropriate after discussing it with a coworker'],a:1,
+   ex:'التواصل الخارجي غير مناسب إلا إذا ألزم القانون أو كان هناك انتهاك واضح للقانون. ويجب استنفاد القنوات الداخلية أولًا.'},
+  {id:'l8',q:'Which of the following is NOT one of the four IMA ethical standards?',qAr:'أي مما يلي ليس من معايير IMA الأخلاقية الأربعة؟',
+   o:['Competence','Confidentiality','Honesty','Credibility'],a:2,
+   ex:'الأمانة مبدأ وليست معيارًا. والمعايير الأربعة: الكفاءة، والسرية، والنزاهة، والمصداقية.'},
+  {id:'l9',q:'Which element of the fraud triangle is most directly controllable by an organization?',qAr:'أي عنصر من مثلث الاحتيال تستطيع المنظمة التحكم فيه بشكل مباشر أكثر؟',
+   o:['Pressure','Rationalization','Opportunity','Personal financial difficulty'],a:2,
+   ex:'الفرصة تنشأ من ضعف الرقابة، والمنظمة تستطيع تقليلها بالفصل بين المهام والمراجعة والمطابقات.'},
+  {id:'l10',q:'The triple bottom line measures organizational performance in terms of:',qAr:'الخط الأساسي الثلاثي يقيس أداء المنظمة من حيث:',
+   o:['Revenue, expenses, and profit','People, planet, and profit','Assets, liabilities, and equity','Cost, quality, and time'],a:1,
+   ex:'الخط الثلاثي يضيف البعد الاجتماعي (الناس) والبيئي (الكوكب) إلى البعد المالي (الربح).'},
+  {id:'l11',q:'"Tone at the top" refers to:',qAr:'إلى ماذا تشير "نبرة الإدارة العليا"؟',
+   o:['The volume of management communications','The ethical attitude and behavior demonstrated by senior leadership','The company\'s pricing strategy','The external auditor\'s opinion'],a:1,
+   ex:'نبرة الإدارة العليا هي القدوة الأخلاقية للقيادة، وهي أهم عامل في بناء ثقافة أخلاقية.'},
+  {id:'l12',q:'Under the Dodd-Frank Act, a whistleblower who provides original information leading to SEC sanctions exceeding $1 million may receive:',qAr:'وفق قانون دود فرانك، المبلّغ الذي يقدم معلومات أصلية تؤدي إلى عقوبات من SEC تتجاوز مليون دولار قد يحصل على:',
+   o:['Nothing; only job protection is provided','10% to 30% of the monetary sanctions collected','A fixed award of $1 million','50% of the sanctions'],a:1,
+   ex:'دود فرانك يضيف مكافأة مالية من 10% إلى 30% من العقوبات المحصّلة، إضافة إلى الحماية من الانتقام.'},
+  {id:'l13',q:'An accountant who reports a significant deficiency in internal controls to management in accordance with company policy is fulfilling which standard?',qAr:'المحاسب الذي يبلّغ الإدارة عن قصور مهم في الرقابة الداخلية وفق سياسة الشركة يحقق أي معيار؟',
+   o:['Confidentiality','Credibility','Competence','Integrity'],a:1,
+   ex:'من متطلبات المصداقية الإبلاغ عن أي تأخير أو قصور في المعلومات أو الرقابة الداخلية وفق سياسة المنظمة والقانون.'}
+]
+};
+LOS['2F'] = [
+  'معرفة المبادئ الأربعة الشاملة في قائمة IMA.',
+  'شرح متطلبات معايير الكفاءة والسرية والنزاهة والمصداقية.',
+  'تحديد المعيار المنتهك في حالات عملية.',
+  'تطبيق خطوات حل التعارض الأخلاقي وفق قائمة IMA.',
+  'معرفة متى يكون التواصل مع جهات خارجية مناسبًا.',
+  'شرح أهمية نبرة الإدارة العليا والثقافة الأخلاقية وميثاق السلوك.',
+  'تحليل مثلث الاحتيال وتحديد إجراءات المنع.',
+  'معرفة حماية المبلّغين في قانوني ساربينز أوكسلي ودود فرانك.',
+  'شرح المسؤولية الاجتماعية والاستدامة والخط الثلاثي وESG.'
+];
+
 /*__MORE_CONTENT__*/
 
 /* =========================================================
