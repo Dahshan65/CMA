@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>CMA بالعربي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --surface2:#f1f3f6; --text:#0f172a; --text2:#475569; --muted:#94a3b8;
+  --line:#e2e8f0; --navy:#0b1f3a; --brand:#1e40af; --brand-2:#2563eb; --brand-soft:#eff4ff;
+  --p1:#1e40af; --p2:#0f766e; --accent:#b8860b;
+  --ok:#15803d; --ok-soft:#ecfdf3; --bad:#b91c1c; --bad-soft:#fef2f2; --warn:#b45309; --warn-soft:#fffbeb;
+  --r:12px; --sh:0 1px 2px rgba(15,23,42,.04),0 1px 3px rgba(15,23,42,.06);
+  --font:'IBM Plex Sans Arabic','Inter',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --latin:'Inter','IBM Plex Sans Arabic',system-ui,Arial,sans-serif;
+}
+body.dark{
+  --bg:#0b1220; --surface:#111a2e; --surface2:#17223a; --text:#e5eaf3; --text2:#a3b1c6; --muted:#6b7a92;
+  --line:#22304a; --navy:#0a1628; --brand:#60a5fa; --brand-2:#3b82f6; --brand-soft:#16264a;
+  --p1:#60a5fa; --p2:#2dd4bf; --ok-soft:#0f2a1c; --bad-soft:#2a1215; --warn-soft:#2a1f0c;
+  --sh:0 1px 2px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:76px;
+  font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select{font-family:inherit}
+.en{direction:ltr;unicode-bidi:isolate;font-family:var(--latin)}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+svg.i.sm{width:16px;height:16px}
+svg.i.lg{width:24px;height:24px}
+
+/* ===== الشريط العلوي ===== */
+.topbar{position:sticky;top:0;z-index:40;height:60px;background:var(--surface);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:12px;padding:0 16px}
+.topbar .back{width:36px;height:36px;border-radius:8px;display:none;place-items:center;color:var(--text2)}
+.topbar .back:hover{background:var(--surface2)}
+.brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.brand .mark{width:32px;height:32px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;
+  font-family:var(--latin);font-weight:700;font-size:10.5px;letter-spacing:.3px;flex-shrink:0}
+body.dark .brand .mark{background:var(--brand-2)}
+.brand .tt{min-width:0}
+.brand h1{font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.brand small{display:block;font-size:11px;color:var(--muted);font-family:var(--latin);line-height:1.2}
+
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px}
+body.wide .wrap{max-width:1160px}
+
+/* ===== عناصر عامة ===== */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:14px;box-shadow:var(--sh)}
+.eyebrow{font-family:var(--latin);font-size:11px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.h-sec{display:flex;align-items:center;justify-content:space-between;margin:26px 2px 12px}
+.h-sec h2{font-size:17px;font-weight:700}
+.muted{color:var(--text2);font-size:13px}
+.divider{height:1px;background:var(--line);margin:14px 0}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;
+  background:var(--surface2);color:var(--text2)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)} .pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)} .pill.brand{background:var(--brand-soft);color:var(--brand)}
+
+.bar{height:6px;background:var(--surface2);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand-2);border-radius:999px;transition:width .5s}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;padding:0 18px;border-radius:10px;
+  background:var(--brand-2);color:#fff;font-size:15px;font-weight:600;transition:.15s}
+.btn:hover{filter:brightness(1.06)}
+.btn.navy{background:var(--navy)} body.dark .btn.navy{background:var(--brand-2)}
+.btn.ghost{background:var(--surface);color:var(--text);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--surface2)}
+.btn.ok{background:var(--ok)} .btn.danger{background:var(--bad)}
+.btn.sm{width:auto;height:36px;font-size:13px;padding:0 14px;border-radius:8px}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.row{display:flex;gap:10px}.row>*{flex:1}
+
+.seg-ctl{display:inline-flex;background:var(--surface2);border-radius:10px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg-ctl button{height:34px;padding:0 14px;border-radius:7px;font-size:13px;font-weight:600;color:var(--text2)}
+.seg-ctl button.on{background:var(--surface);color:var(--text);box-shadow:var(--sh)}
+
+.inp{width:100%;height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);
+  font-size:15px;direction:ltr;text-align:left;font-family:var(--latin);outline:none;transition:.15s}
+.inp:focus{border-color:var(--brand-2);box-shadow:0 0 0 3px var(--brand-soft)}
+.inp.rtl{direction:rtl;text-align:right;font-family:var(--font)}
+input[type=date].inp{width:auto}
+label.lb{display:block;font-size:13px;font-weight:600;color:var(--text2);margin:12px 0 6px}
+
+/* ===== لوحة البداية ===== */
+.hero{background:var(--navy);color:#fff;border:none;padding:22px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 200px at 0% 0%,rgba(37,99,235,.35),transparent 60%)}
+.hero>*{position:relative}
+.hero .eyebrow{color:rgba(255,255,255,.55)}
+.hero h2{font-size:21px;font-weight:700;margin:4px 0 2px}
+.hero p{color:rgba(255,255,255,.7);font-size:14px}
+.hero-grid{display:flex;align-items:center;gap:18px;margin-top:18px}
+.ring{--p:0;width:92px;height:92px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;
+  background:conic-gradient(#60a5fa calc(var(--p)*1%),rgba(255,255,255,.12) 0)}
+.ring div{width:74px;height:74px;border-radius:50%;background:var(--navy);display:grid;place-items:center;text-align:center;line-height:1.1}
+.ring b{font-family:var(--latin);font-size:21px;font-weight:700}
+.ring span{font-size:10px;color:rgba(255,255,255,.6)}
+.kpis{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font-family:var(--latin);font-size:19px;font-weight:700}
+.kpi span{font-size:11px;color:rgba(255,255,255,.6)}
+
+.parts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.part-card{cursor:pointer;transition:.15s;padding:16px}
+.part-card:hover{border-color:var(--brand-2)}
+.part-card .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.code{font-family:var(--latin);font-weight:700;font-size:13px;width:40px;height:40px;border-radius:9px;display:grid;place-items:center;
+  color:#fff;flex-shrink:0;letter-spacing:.3px}
+.code.p1{background:var(--p1)} .code.p2{background:var(--p2)}
+body.dark .code{color:#0b1220}
+.part-card h3{font-size:15px;font-weight:700;line-height:1.4}
+.part-card .sub{font-size:12px;color:var(--text2);margin:2px 0 12px;min-height:38px}
+.part-card .foot{display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin-top:6px}
+
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 8px;text-align:center;box-shadow:var(--sh);transition:.15s}
+.tool:hover{border-color:var(--brand-2)}
+.tool .ib{width:40px;height:40px;margin:0 auto 8px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center}
+.tool b{font-size:13px;font-weight:600;display:block}
+.tool small{font-size:11px;color:var(--muted);display:block;margin-top:1px}
+
+/* ===== قوائم المواضيع ===== */
+.list{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.li{display:flex;align-items:center;gap:14px;padding:14px 16px;border-bottom:1px solid var(--line);cursor:pointer;transition:.12s}
+.li:last-child{border:none}
+.li:hover{background:var(--surface2)}
+.li .info{flex:1;min-width:0}
+.li h3{font-size:15px;font-weight:600}
+.li .en-sub{font-family:var(--latin);direction:ltr;text-align:right;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .meta{display:flex;align-items:center;gap:10px;margin-top:8px}
+.li .meta .bar{flex:1}
+.li .meta span{font-family:var(--latin);font-size:12px;color:var(--text2);min-width:34px}
+.li .chev{color:var(--muted)}
+
+.part-head{display:flex;gap:14px;align-items:flex-start}
+.part-head .code{width:52px;height:52px;font-size:18px;border-radius:12px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.fact{background:var(--surface2);border-radius:10px;padding:10px;text-align:center}
+.fact b{display:block;font-family:var(--latin);font-size:17px}
+.fact span{font-size:11px;color:var(--text2)}
+
+/* ===== صفحة الموضوع ===== */
+.tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:16px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{display:flex;align-items:center;gap:6px;padding:12px 14px;font-size:14px;font-weight:600;color:var(--text2);white-space:nowrap;
+  border-bottom:2px solid transparent;margin-bottom:-1px;position:relative}
+.tab.active{color:var(--brand);border-bottom-color:var(--brand-2)}
+.tab .dn{width:16px;height:16px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center}
+.tab .dn svg{width:11px;height:11px;stroke-width:3}
+.link-row{display:flex;align-items:center;gap:12px;cursor:pointer}
+.link-row .ib{width:40px;height:40px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center}
+
+.empty{text-align:center;padding:36px 12px;color:var(--text2)}
+.empty .ib{width:56px;height:56px;margin:0 auto 12px;border-radius:14px;background:var(--surface2);color:var(--muted);display:grid;place-items:center}
+.empty h3{color:var(--text);font-size:16px;margin-bottom:4px}
+
+/* ===== المحتوى النصي ===== */
+.prose h4{font-size:15px;font-weight:700;margin-bottom:4px}
+.prose p,.prose li{font-size:14px;line-height:1.9;color:var(--text)}
+.prose ul{padding-right:18px}
+.g-item{padding:14px 0;border-bottom:1px solid var(--line)}
+.g-item:first-child{padding-top:0}
+.g-item:last-child{border:none;padding-bottom:0}
+
+/* ===== الإعدادات ===== */
+.set-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.set-row:first-child{padding-top:0}.set-row:last-child{border:none;padding-bottom:0}
+.set-row .lbl{display:flex;align-items:center;gap:10px;font-weight:500}
+.set-row .lbl svg{color:var(--text2)}
+.switch{width:44px;height:26px;border-radius:999px;background:var(--line);position:relative;transition:.2s;flex-shrink:0}
+.switch::after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.switch.on{background:var(--brand-2)}.switch.on::after{right:21px}
+.dev{text-align:center}
+.dev .mark{width:44px;height:44px;margin:0 auto 8px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:var(--latin);font-weight:700}
+.dev .name{font-family:var(--latin);font-weight:700;font-size:16px}
+.dev .links{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.dev a{height:38px;padding:0 16px;border-radius:8px;display:inline-flex;align-items:center;text-decoration:none;font-weight:600;font-size:13px;
+  border:1px solid var(--line);color:var(--text);background:var(--surface)}
+
+/* ===== التنقل ===== */
+.nav{position:fixed;bottom:0;right:0;left:0;height:64px;background:var(--surface);border-top:1px solid var(--line);display:flex;z-index:30;
+  padding-bottom:env(safe-area-inset-bottom)}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);font-size:11px;font-weight:600}
+.nav button.active{color:var(--brand)}
+.nav .side-only{display:none}
+@media (min-width:1024px){
+  body{padding-bottom:0;padding-right:248px}
+  .nav{top:60px;bottom:0;left:auto;width:248px;height:auto;flex-direction:column;border-top:none;border-left:1px solid var(--line);padding:16px 12px;gap:2px}
+  .nav button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;height:42px;padding:0 12px;border-radius:8px;font-size:14px;color:var(--text2)}
+  .nav button:hover{background:var(--surface2)}
+  .nav button.active{background:var(--brand-soft);color:var(--brand)}
+  .nav .side-only{display:flex}
+  .nav .sep{height:1px;background:var(--line);margin:10px 4px}
+  .nav .cap{font-family:var(--latin);font-size:11px;font-weight:600;letter-spacing:1px;color:var(--muted);padding:6px 12px 4px;text-align:right}
+  .tools{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:1023px){ .nav .sep,.nav .cap{display:none} }
+body.exam-mode{padding-right:0 !important;padding-bottom:84px}
+body.exam-mode .nav{display:none}
+
+.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--navy);color:#fff;
+  padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;z-index:90;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.fade{animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== واجهة الامتحان (نمط Prometric) ===== */
+.xbar{background:var(--navy);color:#fff;border-radius:var(--r);padding:12px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  margin-bottom:12px;position:sticky;top:72px;z-index:20}
+.xbar .tm{display:flex;align-items:center;gap:6px;font-family:var(--latin);font-variant-numeric:tabular-nums;font-size:19px;font-weight:600}
+.xbar .tm.low{color:#fca5a5}
+.xbar .qn{font-family:var(--latin);font-size:14px;color:rgba(255,255,255,.75)}
+.xbar .sp{flex:1}
+.xbar .pace{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.1)}
+.xbar .pace.late{background:rgba(251,191,36,.18);color:#fcd34d}
+.xbar .flg{display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.25);font-size:13px;font-weight:600;color:#fff}
+.xbar .flg.on{background:#f59e0b;border-color:#f59e0b;color:#1f1300}
+.xprog{height:3px;background:var(--line);border-radius:999px;margin:-4px 0 14px;overflow:hidden}
+.xprog i{display:block;height:100%;background:var(--brand-2)}
+
+.q-card{padding:22px}
+.q-text{direction:ltr;text-align:left;font-family:var(--latin);font-size:16px;line-height:1.75;color:var(--text)}
+.opts{margin-top:18px}
+.opt{direction:ltr;display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;
+  cursor:pointer;font-family:var(--latin);font-size:15px;background:var(--surface);transition:.12s}
+.opt:hover{border-color:var(--brand-2)}
+.opt .rd{width:20px;height:20px;border-radius:50%;border:2px solid var(--muted);flex-shrink:0;position:relative}
+.opt .lt{font-weight:600;color:var(--text2);width:16px}
+.opt .txt{flex:1}
+.opt.sel{border-color:var(--brand-2);background:var(--brand-soft)}
+.opt.sel .rd{border-color:var(--brand-2)}
+.opt.sel .rd::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--brand-2)}
+.opt.struck .txt,.opt.struck .lt{text-decoration:line-through;opacity:.4}
+.opt .stk{color:var(--muted);padding:4px;border-radius:6px;display:grid;place-items:center}
+.opt .stk:hover{background:var(--surface2)}
+.opt.struck .stk{color:var(--bad)}
+.xfoot{position:fixed;bottom:0;right:0;left:0;background:var(--surface);border-top:1px solid var(--line);z-index:30;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.xfoot .in{max-width:1160px;margin:0 auto;display:flex;gap:10px}
+.xfoot .btn{height:44px}
+.end-link{display:flex;justify-content:center;margin-top:6px}
+.end-link button{font-size:13px;font-weight:600;color:var(--text2);text-decoration:underline;padding:8px}
+
+.navgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px}
+.navgrid button{height:42px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-family:var(--latin);font-weight:600;font-size:14px;position:relative}
+.navgrid button.ans{background:var(--brand-soft);border-color:var(--brand-2);color:var(--brand)}
+.navgrid button.cur{box-shadow:0 0 0 2px var(--navy)}
+body.dark .navgrid button.cur{box-shadow:0 0 0 2px #fff}
+.navgrid button.fl::after{content:"";position:absolute;top:4px;left:4px;width:7px;height:7px;border-radius:50%;background:#f59e0b}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--text2);margin-top:14px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:6px;vertical-align:middle}
+
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:80;display:flex;align-items:flex-end;justify-content:center}
+.modal .box{background:var(--surface);width:100%;max-width:640px;border-radius:16px 16px 0 0;padding:20px;max-height:82vh;overflow:auto}
+@media (min-width:700px){.modal{align-items:center}.modal .box{border-radius:16px}}
+
+/* الحالات العملية */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pane{min-width:0}
+.seg-m{display:none;margin-bottom:12px}
+.exhibit{direction:ltr;text-align:left;font-family:var(--latin);font-size:14px;line-height:1.7}
+.exhibit h4{font-size:14px;font-weight:700;margin-bottom:8px}
+.exhibit table{width:100%;border-collapse:collapse;margin:10px 0}
+.exhibit td,.exhibit th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
+.exhibit th{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--text2);font-weight:600}
+.exhibit td:last-child,.exhibit th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.cbq-q{padding:16px 0;border-bottom:1px solid var(--line)}
+.cbq-q:first-child{padding-top:0}.cbq-q:last-child{border:none}
+@media (max-width:820px){
+  .seg-m{display:flex}
+  .split{display:block}
+  .split.show-ex .pane.qs{display:none}
+  .split.show-qs .pane.exs{display:none}
+}
+
+/* النتيجة */
+.score-ring{--p:0;--c:var(--ok);width:150px;height:150px;border-radius:50%;margin:4px auto 14px;display:grid;place-items:center;
+  background:conic-gradient(var(--c) calc(var(--p)*1%),var(--surface2) 0)}
+.score-ring div{width:126px;height:126px;border-radius:50%;background:var(--surface);display:grid;place-items:center;text-align:center;line-height:1.15}
+.score-ring b{font-family:var(--latin);font-size:34px;font-weight:700;display:block}
+.score-ring span{font-size:12px;color:var(--text2)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl td,.tbl th{padding:11px 4px;border-bottom:1px solid var(--line);text-align:right}
+.tbl tr:last-child td{border:none}
+.tbl th{font-size:12px;font-weight:600;color:var(--text2)}
+.tbl .num{font-family:var(--latin);font-variant-numeric:tabular-nums}
+.rev{border:1px solid var(--line);border-right:3px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px;background:var(--surface)}
+.rev.good{border-right-color:var(--ok)}.rev.badq{border-right-color:var(--bad)}
+.rev .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.rev .ans{direction:ltr;text-align:left;font-family:var(--latin);font-size:13px;margin-top:8px;line-height:1.8}
+.rev .exp{font-size:14px;line-height:1.9;margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--surface2)}
+
+/* ورقة القوانين */
+.f-group{padding:0;overflow:hidden}
+.f-group summary{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;list-style:none;font-weight:600}
+.f-group summary::-webkit-details-marker{display:none}
+.f-group summary .cnt{margin-right:auto}
+.f-group summary .chev{color:var(--muted);transition:.2s}
+.f-group[open] summary .chev{transform:rotate(-90deg)}
+.f-body{padding:0 16px 6px}
+.f-item{border-top:1px solid var(--line);padding:12px 0}
+.f-item h4{font-size:14px;font-weight:600;margin-bottom:6px}
+.f-item .fx{direction:ltr;text-align:left;font-family:'JetBrains Mono','SFMono-Regular',Consolas,monospace;background:var(--surface2);
+  border-radius:8px;padding:9px 12px;font-size:13.5px;color:var(--text);overflow-x:auto;white-space:nowrap}
+.f-item p{font-size:13px;color:var(--text2);margin-top:6px;line-height:1.8}
+
+/* الحاسبة */
+.calc-screen{direction:ltr;text-align:right;font-family:var(--latin);background:var(--navy);color:#fff;border-radius:10px;
+  padding:14px 16px;font-size:28px;font-variant-numeric:tabular-nums;min-height:76px;word-break:break-all;margin-bottom:12px}
+.calc-screen small{display:block;font-size:13px;color:rgba(255,255,255,.5);min-height:18px}
+.keys{direction:ltr;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.keys button{height:54px;border-radius:10px;background:var(--surface2);font-family:var(--latin);font-size:19px;font-weight:500}
+.keys button:active{filter:brightness(.95)}
+.keys button.op{background:var(--brand-soft);color:var(--brand);font-weight:600}
+.keys button.eq{background:var(--brand-2);color:#fff}
+.tvm-row{display:grid;grid-template-columns:56px 1fr 84px;gap:8px;align-items:center;margin-bottom:8px;direction:ltr}
+.tvm-row label{font-family:var(--latin);font-weight:700;font-size:14px}
+.tvm-row button{height:44px;border-radius:10px;background:var(--navy);color:#fff;font-weight:600;font-size:13px}
+body.dark .tvm-row button{background:var(--brand-2)}
+.result-box{background:var(--surface2);border-radius:10px;padding:14px;margin-top:12px;text-align:center;font-weight:600;font-size:16px}
+.note{display:flex;gap:10px;background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.8}
+
+/* أهداف التعلم */
+.los{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.los:last-child{border:none}
+.los .cb{width:20px;height:20px;border-radius:5px;border:2px solid var(--muted);flex-shrink:0;display:grid;place-items:center;color:#fff;margin-top:3px}
+.los.on .cb{background:var(--ok);border-color:var(--ok)}
+.los .cb svg{width:13px;height:13px;stroke-width:3}
+.los p{font-size:14px;line-height:1.8}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <button class="back" id="backBtn" onclick="history.back()" aria-label="رجوع"></button>
+  <div class="brand">
+    <div class="mark">CMA</div>
+    <div class="tt"><h1 id="title">CMA بالعربي</h1><small>by Dahshan Soft</small></div>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<nav class="nav" id="nav"></nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   0) الأيقونات (خطية بنمط احترافي)
+   ========================================================= */
+const IC = {
+  home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+  layers:'<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+  grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>',
+  calc:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/>',
+  sigma:'<path d="M18 7V4H6l6 8-6 8h12v-3"/>',
+  xcircle:'<circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/>',
+  repeat:'<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+  calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  gauge:'<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+  checklist:'<path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+  file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>',
+  flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  left:'<path d="m15 18-6-6 6-6"/>', right:'<path d="m9 18 6-6-6-6"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+  moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  trash:'<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+  award:'<circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/>',
+  clip:'<path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/>',
+  help:'<circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',
+  bookopen:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+  zap:'<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',
+  cards:'<rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/>',
+  network:'<circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M12 8v4M12 12l-5 4.5M12 12l5 4.5"/>',
+  pencil:'<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
+  scissors:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/>',
+  arrowR:'<path d="M5 12h14M13 5l7 7-7 7"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>',
+  alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/>'
+};
+const ic = (n, c='') => `<svg class="i ${c}" viewBox="0 0 24 24">${IC[n] || ''}</svg>`;
+document.getElementById('backBtn').innerHTML = ic('arrowR');
+
+/* =========================================================
+   1) بيانات الامتحان والمواضيع
+   ========================================================= */
+const PARTS = {
+  1:{ar:'التخطيط المالي والأداء والتحليلات', en:'Financial Planning, Performance, and Analytics'},
+  2:{ar:'الإدارة المالية الاستراتيجية', en:'Strategic Financial Management'}
+};
+
+const TOPICS = [
+  {id:'1A',part:1,weight:15,ar:'التقارير المالية الخارجية',en:'External Financial Reporting Decisions'},
+  {id:'1B',part:1,weight:20,ar:'التخطيط والموازنات والتنبؤ',en:'Planning, Budgeting, and Forecasting'},
+  {id:'1C',part:1,weight:20,ar:'إدارة الأداء',en:'Performance Management'},
+  {id:'1D',part:1,weight:15,ar:'إدارة التكاليف',en:'Cost Management'},
+  {id:'1E',part:1,weight:15,ar:'الرقابة الداخلية',en:'Internal Controls'},
+  {id:'1F',part:1,weight:15,ar:'التكنولوجيا وتحليل البيانات',en:'Technology and Analytics'},
+  {id:'2A',part:2,weight:20,ar:'تحليل القوائم المالية',en:'Financial Statement Analysis'},
+  {id:'2B',part:2,weight:20,ar:'تمويل الشركات',en:'Corporate Finance'},
+  {id:'2C',part:2,weight:25,ar:'تحليل القرارات',en:'Decision Analysis'},
+  {id:'2D',part:2,weight:10,ar:'إدارة المخاطر',en:'Risk Management'},
+  {id:'2E',part:2,weight:10,ar:'قرارات الاستثمار',en:'Investment Decisions'},
+  {id:'2F',part:2,weight:15,ar:'أخلاقيات المهنة',en:'Professional Ethics'}
+];
+
+const SECTIONS = [
+  {k:'detailed', ic:'bookopen', ar:'الشرح المفصّل'},
+  {k:'summary',  ic:'zap',      ar:'الملخص'},
+  {k:'cards',    ic:'cards',    ar:'البطاقات'},
+  {k:'map',      ic:'network',  ar:'الخريطة الذهنية'},
+  {k:'examples', ic:'calc',     ar:'أمثلة محلولة'},
+  {k:'practice', ic:'pencil',   ar:'تدريب'}
+];
+
+/* محتوى الأقسام: يُملأ لاحقًا موضوعًا بعد موضوع */
+const CONTENT = {};
+
+/* أهداف التعلم (LOS): LOS['1A'] = ['الهدف الأول', 'الهدف الثاني', ...] */
+const LOS = {};
+
+/* =========================================================
+   2) بنك الأسئلة والحالات العملية وورقة القوانين
+   ========================================================= */
+const BANK = [
+  {id:'q1',t:'1C',q:'Garden Co. has a standard price of $4.00 per pound for direct materials. During the month, the company purchased and used 10,000 pounds at $4.20 per pound. The standard quantity allowed for actual output was 9,700 pounds. What is the direct materials price variance?',
+   o:['$2,000 unfavorable','$2,000 favorable','$1,940 unfavorable','$1,200 unfavorable'],a:0,
+   ex:'انحراف السعر = (السعر الفعلي − السعر المعياري) × الكمية الفعلية = (4.20 − 4.00) × 10,000 = 2,000$. وهو غير مواتٍ لأن الشركة دفعت أكثر من المعيار. الفخ: استخدام الكمية المعيارية (9,700) بدل الكمية الفعلية، فتحصل على 1,940.'},
+  {id:'q2',t:'1C',q:'Using the same data (standard price $4.00/lb, actual quantity used 10,000 lb, standard quantity allowed 9,700 lb), what is the direct materials quantity (usage) variance?',
+   o:['$1,260 unfavorable','$1,200 favorable','$1,200 unfavorable','$800 unfavorable'],a:2,
+   ex:'انحراف الكمية = (الكمية الفعلية − الكمية المعيارية) × السعر المعياري = (10,000 − 9,700) × 4.00 = 1,200$ غير مواتٍ، لأن الشركة استخدمت مواد أكثر من المسموح. الفخ: الضرب في السعر الفعلي 4.20 فتحصل على 1,260.'},
+  {id:'q3',t:'2C',q:'A company sells a product for $50 per unit. Variable costs are $30 per unit and total fixed costs are $120,000. What is the breakeven point in units?',
+   o:['2,400 units','4,000 units','6,000 units','3,000 units'],a:2,
+   ex:'هامش المساهمة للوحدة = 50 − 30 = 20$. نقطة التعادل = التكاليف الثابتة ÷ هامش المساهمة للوحدة = 120,000 ÷ 20 = 6,000 وحدة.'},
+  {id:'q4',t:'2C',q:'Using the same company (price $50, variable cost $30, fixed costs $120,000), how many units must be sold to earn an operating income of $40,000?',
+   o:['8,000 units','6,000 units','2,000 units','5,333 units'],a:0,
+   ex:'الوحدات المطلوبة = (التكاليف الثابتة + الربح المستهدف) ÷ هامش المساهمة للوحدة = (120,000 + 40,000) ÷ 20 = 8,000 وحدة.'},
+  {id:'q5',t:'2A',q:'A company has current assets of $300,000, of which $100,000 is inventory (there are no prepaid expenses). Current liabilities are $150,000. What is the quick (acid-test) ratio?',
+   o:['2.00','1.33','0.67','1.50'],a:1,
+   ex:'النسبة السريعة تستبعد المخزون: (300,000 − 100,000) ÷ 150,000 = 1.33. الفخ: الخيار 2.00 هو النسبة الجارية وليس السريعة.'},
+  {id:'q6',t:'2B',q:'Annual demand for a part is 8,000 units. The cost of placing one order is $50 and the annual carrying cost is $2 per unit. What is the economic order quantity (EOQ)?',
+   o:['400 units','894 units','632 units','200 units'],a:2,
+   ex:'EOQ = √(2 × الطلب السنوي × تكلفة الطلبية ÷ تكلفة الاحتفاظ) = √(2 × 8,000 × 50 ÷ 2) = √400,000 ≈ 632 وحدة. الفخ: نسيان القسمة على تكلفة الاحتفاظ يعطي 894.'},
+  {id:'q7',t:'2E',q:'A project requires an initial investment of $100,000 and generates equal annual after-tax cash inflows of $30,000 for 5 years. What is the payback period?',
+   o:['3.00 years','5.00 years','3.33 years','2.50 years'],a:2,
+   ex:'فترة الاسترداد = الاستثمار المبدئي ÷ التدفق النقدي السنوي = 100,000 ÷ 30,000 = 3.33 سنة. هذه الطريقة لا تأخذ القيمة الزمنية للنقود في الحسبان.'},
+  {id:'q8',t:'2B',q:'The risk-free rate is 4%, the expected market return is 10%, and a stock has a beta of 1.2. Using the CAPM, what is the required rate of return on the stock?',
+   o:['12.0%','11.2%','16.0%','7.2%'],a:1,
+   ex:'نموذج CAPM: العائد المطلوب = العائد الخالي من المخاطر + بيتا × (عائد السوق − العائد الخالي من المخاطر) = 4% + 1.2 × (10% − 4%) = 11.2%. الفخ: ضرب بيتا في عائد السوق كاملًا يعطي 16%.'},
+  {id:'q9',t:'1D',q:'A company produced 10,000 units and sold 8,000 units during its first year. Fixed manufacturing overhead was $50,000. There were no beginning inventories. How does operating income under absorption costing compare with variable costing?',
+   o:['Absorption income is $10,000 higher','Variable income is $10,000 higher','Absorption income is $50,000 higher','They are equal'],a:0,
+   ex:'التكلفة الثابتة للوحدة = 50,000 ÷ 10,000 = 5$. زاد المخزون 2,000 وحدة، فبقي معها في المخزون 2,000 × 5 = 10,000$ من التكاليف الثابتة. لذلك يكون دخل التكلفة الكلية (Absorption) أعلى بـ 10,000$. القاعدة: الإنتاج أكبر من المبيعات ← دخل التكلفة الكلية أعلى.'},
+  {id:'q10',t:'2F',q:'Which of the following is NOT one of the overarching ethical principles in the IMA Statement of Ethical Professional Practice?',
+   o:['Honesty','Fairness','Confidentiality','Objectivity'],a:2,
+   ex:'المبادئ الأربعة الشاملة في قائمة IMA هي: الأمانة (Honesty)، والعدالة (Fairness)، والموضوعية (Objectivity)، والمسؤولية (Responsibility). أما السرية (Confidentiality) فهي من المعايير (Standards) وليست من المبادئ. هذا فخ متكرر في الامتحان.'},
+  {id:'q11',t:'1E',q:'Effective segregation of duties requires that which three functions be performed by different individuals?',
+   o:['Planning, organizing, and controlling','Authorization, recordkeeping, and custody of assets','Authorization, auditing, and reporting','Recording, reporting, and analyzing'],a:1,
+   ex:'الفصل بين المهام يعني ألا يجمع شخص واحد بين: التفويض بالعملية (Authorization)، وتسجيلها (Recordkeeping)، وحيازة الأصل نفسه (Custody). من يجمع اثنتين منها يستطيع الاختلاس ثم إخفاءه.'},
+  {id:'q12',t:'1B',q:'Using the high-low method: at the highest activity level of 5,000 units, total cost was $32,000; at the lowest level of 3,000 units, total cost was $24,000. What is the estimated total fixed cost?',
+   o:['$20,000','$8,000','$4,000','$12,000'],a:3,
+   ex:'التكلفة المتغيرة للوحدة = (32,000 − 24,000) ÷ (5,000 − 3,000) = 4$. التكلفة الثابتة = 32,000 − (5,000 × 4) = 12,000$.'}
+];
+
+/* الحالات العملية (CBQ) */
+const CASES = [
+  {id:'c1',part:2,t:'2C',title:'Nova Manufacturing — Pricing and Special Order',
+   exhibits:[
+     {title:'Exhibit 1: Budget Data',html:`
+       <p>Nova Manufacturing produces a single product. Budget data for next year:</p>
+       <table>
+         <tr><th>Item</th><th>Amount</th></tr>
+         <tr><td>Selling price per unit</td><td>$80</td></tr>
+         <tr><td>Variable manufacturing cost per unit</td><td>$45</td></tr>
+         <tr><td>Variable selling cost per unit</td><td>$3</td></tr>
+         <tr><td>Total fixed costs</td><td>$256,000</td></tr>
+         <tr><td>Expected sales</td><td>12,000 units</td></tr>
+         <tr><td>Practical capacity</td><td>15,000 units</td></tr>
+       </table>`},
+     {title:'Exhibit 2: Special Order Memo',html:`
+       <p><b>To:</b> Finance Manager<br><b>From:</b> Sales Director</p>
+       <p>A new customer has offered to buy <b>2,000 units</b> at <b>$60 per unit</b>. This order would be shipped directly by the customer, so no variable selling cost will be incurred. Accepting the order will not affect regular sales or total fixed costs.</p>`}
+   ],
+   qs:[
+     {type:'num',q:'What is the contribution margin per unit for regular sales? (in $)',a:32,tol:0.01,
+      ex:'هامش المساهمة = 80 − (45 + 3) = 32$.'},
+     {type:'num',q:'What is the breakeven point in units?',a:8000,tol:0.5,
+      ex:'نقطة التعادل = 256,000 ÷ 32 = 8,000 وحدة.'},
+     {type:'num',q:'What is the margin of safety in units at expected sales?',a:4000,tol:0.5,
+      ex:'هامش الأمان = المبيعات المتوقعة − مبيعات التعادل = 12,000 − 8,000 = 4,000 وحدة.'},
+     {type:'mcq',q:'What should Nova do regarding the special order, and what is the effect on operating income?',
+      o:['Reject it; the price is below the full cost per unit','Accept it; operating income increases by $24,000','Accept it; operating income increases by $30,000','Reject it; operating income decreases by $6,000'],a:2,
+      ex:'الطاقة تكفي (12,000 + 2,000 = 14,000 أقل من 15,000)، والتكاليف الثابتة لا تتغير، فهي غير ملائمة للقرار. التكلفة المتغيرة الملائمة = 45 فقط، لأن تكلفة البيع 3 لن تُدفع. الربح الإضافي = (60 − 45) × 2,000 = 30,000$. الفخ: طرح 48 بدل 45 يعطي 24,000.'}
+   ]}
+];
+
+/* =========================================================
+   3) ورقة القوانين
+   ========================================================= */
+const FORMULAS = [
+  {g:'الموازنات والتنبؤ (1B)',items:[
+    {n:'طريقة الحد الأعلى والأدنى',f:'Variable rate = (High cost − Low cost) ÷ (High units − Low units)',p:'ثم: التكلفة الثابتة = التكلفة الكلية − (المعدل المتغير × الوحدات).'},
+    {n:'معادلة الانحدار',f:'y = a + bx',p:'a التكلفة الثابتة، b التكلفة المتغيرة للوحدة، x مستوى النشاط.'},
+    {n:'منحنى التعلم (المتوسط التراكمي)',f:'Cumulative avg time × learning % each time output doubles',p:'مثال 80%: الوحدة الأولى 100 ساعة ← متوسط وحدتين 80 ← متوسط 4 وحدات 64.'},
+    {n:'المشتريات المطلوبة',f:'Purchases = Needed for production + Ending inv. − Beginning inv.',p:'وبنفس الفكرة: الإنتاج = المبيعات + مخزون آخر المدة − مخزون أول المدة.'}
+  ]},
+  {g:'إدارة الأداء والانحرافات (1C)',items:[
+    {n:'انحراف سعر المواد',f:'(AP − SP) × AQ',p:'AP السعر الفعلي، SP المعياري، AQ الكمية الفعلية.'},
+    {n:'انحراف كمية المواد',f:'(AQ − SQ) × SP',p:'SQ الكمية المعيارية المسموحة للإنتاج الفعلي.'},
+    {n:'انحراف معدل الأجور',f:'(AR − SR) × AH',p:'AR المعدل الفعلي، SR المعياري، AH الساعات الفعلية.'},
+    {n:'انحراف كفاءة العمالة',f:'(AH − SH) × SR',p:'SH الساعات المعيارية المسموحة.'},
+    {n:'انحراف حجم المبيعات',f:'(Actual units − Budgeted units) × Budgeted CM per unit',p:'يقيس أثر بيع كمية مختلفة عن الموازنة.'},
+    {n:'العائد على الاستثمار',f:'ROI = Operating income ÷ Invested assets',p:'نموذج DuPont: ROI = هامش الربح × معدل دوران الأصول.'},
+    {n:'الدخل المتبقي',f:'RI = Income − (Required rate × Invested assets)',p:'يشجع المدير على قبول أي مشروع يزيد عائده عن المعدل المطلوب.'}
+  ]},
+  {g:'إدارة التكاليف (1D)',items:[
+    {n:'الفرق بين التكلفة الكلية والمتغيرة',f:'Δ Income = Δ Inventory units × Fixed MOH per unit',p:'الإنتاج أكبر من المبيعات ← دخل التكلفة الكلية أعلى.'},
+    {n:'الوحدات المكافئة (المتوسط المرجّح)',f:'EU = Units completed + (Ending WIP × % complete)',p:'تُحسب لكل عنصر تكلفة على حدة: المواد والتحويل.'},
+    {n:'معدل التحميل على أساس الأنشطة',f:'Activity rate = Activity cost pool ÷ Cost driver quantity',p:'ABC يوزع التكاليف غير المباشرة حسب مسبّباتها.'}
+  ]},
+  {g:'تحليل القوائم المالية (2A)',items:[
+    {n:'النسبة الجارية',f:'Current assets ÷ Current liabilities',p:''},
+    {n:'النسبة السريعة',f:'(Cash + Marketable securities + Receivables) ÷ Current liabilities',p:'تستبعد المخزون والمصاريف المدفوعة مقدمًا.'},
+    {n:'معدل دوران الذمم وفترة التحصيل',f:'AR turnover = Credit sales ÷ Avg AR   |   DSO = 365 ÷ AR turnover',p:''},
+    {n:'معدل دوران المخزون',f:'Inventory turnover = COGS ÷ Avg inventory   |   DIO = 365 ÷ turnover',p:''},
+    {n:'دورة التحويل النقدي',f:'CCC = DIO + DSO − DPO',p:'DPO فترة سداد الموردين.'},
+    {n:'الدين إلى حقوق الملكية',f:'Total debt ÷ Total equity',p:''},
+    {n:'تغطية الفوائد',f:'TIE = EBIT ÷ Interest expense',p:''},
+    {n:'العائد على حقوق الملكية',f:'ROE = Net income ÷ Avg equity = Margin × Asset turnover × Equity multiplier',p:'هذه صيغة DuPont الموسعة.'},
+    {n:'ربحية السهم',f:'EPS = (Net income − Preferred dividends) ÷ Weighted avg common shares',p:''},
+    {n:'مضاعف الربحية وعائد التوزيعات',f:'P/E = Price ÷ EPS   |   Dividend yield = DPS ÷ Price',p:''}
+  ]},
+  {g:'تمويل الشركات (2B)',items:[
+    {n:'نموذج تسعير الأصول الرأسمالية',f:'k = Rf + β (Rm − Rf)',p:''},
+    {n:'نموذج النمو الثابت (جوردن)',f:'k = D1 ÷ P0 + g',p:'D1 توزيعات السنة القادمة = D0 × (1 + g).'},
+    {n:'تكلفة الدين بعد الضريبة',f:'kd (after tax) = kd × (1 − t)',p:'الفوائد تخفّض الضريبة، أما توزيعات الأسهم الممتازة فلا.'},
+    {n:'تكلفة الأسهم الممتازة',f:'kp = Preferred dividend ÷ Net issue price',p:''},
+    {n:'المتوسط المرجّح لتكلفة رأس المال',f:'WACC = Wd·kd(1−t) + Wp·kp + We·ke',p:'الأوزان بالقيم السوقية.'},
+    {n:'كمية الطلب الاقتصادية',f:'EOQ = √(2DS ÷ H)',p:'D الطلب السنوي، S تكلفة الطلبية، H تكلفة الاحتفاظ بالوحدة سنويًا.'},
+    {n:'تكلفة التنازل عن الخصم النقدي',f:'Cost = [d ÷ (1 − d)] × [365 ÷ (Pay days − Discount days)]',p:'مثال 2/10 net 30: 2/98 × 365/20 ≈ 37.2%.'},
+    {n:'الرافعة التشغيلية والمالية',f:'DOL = CM ÷ EBIT   |   DFL = EBIT ÷ (EBIT − Interest)',p:''}
+  ]},
+  {g:'تحليل القرارات (2C)',items:[
+    {n:'نقطة التعادل بالوحدات',f:'BE units = Fixed costs ÷ CM per unit',p:''},
+    {n:'نقطة التعادل بالقيمة',f:'BE $ = Fixed costs ÷ CM ratio',p:'نسبة هامش المساهمة = هامش المساهمة ÷ سعر البيع.'},
+    {n:'الربح المستهدف',f:'Units = (Fixed costs + Target profit) ÷ CM per unit',p:'إذا أُعطي الربح بعد الضريبة: اقسمه أولًا على (1 − t).'},
+    {n:'هامش الأمان',f:'MOS = Expected sales − Breakeven sales',p:''},
+    {n:'القرار الخاص',f:'Accept if Price > Relevant variable cost + Opportunity cost',p:'التكاليف الثابتة غير ملائمة ما لم تتغير بسبب القرار.'},
+    {n:'السعر المستهدف',f:'Target cost = Target price − Desired profit',p:''}
+  ]},
+  {g:'إدارة المخاطر (2D)',items:[
+    {n:'القيمة المتوقعة',f:'EV = Σ (Probability × Outcome)',p:''},
+    {n:'الخسارة المتوقعة',f:'Expected loss = Probability × Impact',p:'تُستخدم لترتيب المخاطر.'}
+  ]},
+  {g:'قرارات الاستثمار (2E)',items:[
+    {n:'صافي القيمة الحالية',f:'NPV = Σ CFt ÷ (1 + r)^t − Initial investment',p:'اقبل المشروع إذا كانت NPV أكبر من صفر.'},
+    {n:'معدل العائد الداخلي',f:'IRR: the rate where NPV = 0',p:'اقبل المشروع إذا كان IRR أكبر من تكلفة رأس المال.'},
+    {n:'مؤشر الربحية',f:'PI = PV of future cash flows ÷ Initial investment',p:''},
+    {n:'فترة الاسترداد',f:'Payback = Initial investment ÷ Annual cash flow',p:'عند تساوي التدفقات فقط. وإلا: اجمع التدفقات تراكميًا.'},
+    {n:'الوفر الضريبي من الإهلاك',f:'Tax shield = Depreciation × Tax rate',p:''},
+    {n:'التدفق النقدي التشغيلي بعد الضريبة',f:'CF = (Revenue − Cash expenses)(1 − t) + Depreciation × t',p:''}
+  ]}
+];
+
+
+/* =========================================================
+   4) الحفظ
+   ========================================================= */
+const KEY = 'cma_ar_v1';
+let S = {done:{}, dark:false, examDate:'', los:{}, mistakes:[], history:[]};
+function load(){ try{ const d = JSON.parse(localStorage.getItem(KEY)); if(d) S = Object.assign(S,d); }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+load();
+if(S.dark) document.body.classList.add('dark');
+
+function topicProgress(id){
+  const d = S.done[id] || {};
+  return Math.round(SECTIONS.filter(s => d[s.k]).length / SECTIONS.length * 100);
+}
+function partProgress(p){
+  const ts = TOPICS.filter(t => t.part == p);
+  return Math.round(ts.reduce((a,t) => a + topicProgress(t.id), 0) / ts.length);
+}
+function totalProgress(){ return Math.round((partProgress(1) + partProgress(2)) / 2); }
+function daysLeft(){
+  if(!S.examDate) return null;
+  const diff = new Date(S.examDate) - new Date(new Date().toDateString());
+  return Math.max(0, Math.ceil(diff / 86400000));
+}
+const topicOf = id => TOPICS.find(t => t.id === id);
+const partOfQ = q => topicOf(q.t).part;
+const L = ['A','B','C','D'];
+const code = (id, big) => `<span class="code p${id[0]}" ${big ? 'style="width:52px;height:52px;font-size:18px;border-radius:12px"' : ''}>${id}</span>`;
+
+/* =========================================================
+   5) التنقل
+   ========================================================= */
+const app = document.getElementById('app');
+function go(r){ location.hash = r; }
+window.addEventListener('hashchange', render);
+
+function buildNav(){
+  const main = [['home','home','الرئيسية'],['part/1','book','الجزء الأول'],['part/2','layers','الجزء الثاني'],['exam','target','الامتحان']];
+  const side = [['calc','calc','الحاسبة المالية'],['formulas','sigma','ورقة القوانين'],['mistakes','xcircle','أخطائي'],['guide','file','دليل المتقدّم']];
+  document.getElementById('nav').innerHTML =
+    `<div class="cap side-only">LEARN</div>` +
+    main.map(([r,i,t]) => `<button data-r="${r}" onclick="go('${r}')">${ic(i,'lg')}<span>${t}</span></button>`).join('') +
+    `<div class="sep side-only"></div><div class="cap side-only">TOOLS</div>` +
+    side.map(([r,i,t]) => `<button class="side-only" data-r="${r}" onclick="go('${r}')">${ic(i,'lg')}<span>${t}</span></button>`).join('') +
+    `<div class="sep side-only"></div>` +
+    `<button data-r="settings" onclick="go('settings')">${ic('grid','lg')}<span>المزيد</span></button>`;
+}
+buildNav();
+
+function setTitle(t, back){
+  document.getElementById('title').textContent = t;
+  document.getElementById('backBtn').style.display = back ? 'grid' : 'none';
+}
+function setNav(r){
+  document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.r === r));
+}
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function render(){
+  const h = (location.hash || '#home').slice(1);
+  const [page, arg, sub] = h.split('/');
+  if(EX && EX.active && page !== 'run'){
+    if(confirm('الخروج الآن سينهي الامتحان ولن تُحفظ نتيجته. هل أنت متأكد؟')) stopExam();
+    else { location.hash = 'run'; return; }
+  }
+  document.body.classList.toggle('exam-mode', page === 'run');
+  document.body.classList.toggle('wide', page === 'run');
+  const old = document.querySelector('.xfoot'); if(old && page !== 'run') old.remove();
+  window.scrollTo(0,0);
+  if(page === 'part')          viewPart(arg);
+  else if(page === 'topic')    viewTopic(arg, sub || 'detailed');
+  else if(page === 'los')      viewLOS(arg);
+  else if(page === 'exam')     viewExam();
+  else if(page === 'run')      viewRun();
+  else if(page === 'result')   viewResult();
+  else if(page === 'formulas') viewFormulas();
+  else if(page === 'calc')     viewCalc(arg || 'basic');
+  else if(page === 'mistakes') viewMistakes();
+  else if(page === 'guide')    viewGuide();
+  else if(page === 'settings') viewSettings();
+  else if(page === 'soon')     viewSoon(arg);
+  else                         viewHome();
+  app.classList.remove('fade'); void app.offsetWidth; app.classList.add('fade');
+}
+
+/* =========================================================
+   6) الشاشات العامة
+   ========================================================= */
+function viewHome(){
+  setTitle('CMA بالعربي', false); setNav('home');
+  const dl = daysLeft();
+  const last = S.history.length ? S.history[S.history.length-1].score : null;
+  const tools = [
+    ['exam','target','وضع الامتحان','محاكاة كاملة'],
+    ['calc','calc','الحاسبة المالية','TVM • NPV • IRR'],
+    ['formulas','sigma','ورقة القوانين','+45 قانونًا'],
+    ['mistakes','xcircle','أخطائي', S.mistakes.length + ' سؤالًا'],
+    ['soon/review','repeat','مراجعة البطاقات','تكرار متباعد'],
+    ['soon/plan','calendar','خطة الدراسة','حسب موعدك'],
+    ['soon/stats','gauge','مؤشر الجاهزية','فرصة النجاح'],
+    ['soon/day','checklist','يوم الامتحان','قائمة تحقق'],
+    ['guide','file','دليل المتقدّم','الشروط والتسجيل']
+  ];
+  app.innerHTML = `
+    <div class="card hero">
+      <div class="eyebrow">CERTIFIED MANAGEMENT ACCOUNTANT</div>
+      <h2>واصل طريقك نحو شهادة CMA</h2>
+      <p>شرح عربي متكامل، وتدريب على الامتحان بنظام IMA الجديد</p>
+      <div class="hero-grid">
+        <div class="ring" style="--p:${totalProgress()}"><div><b>${totalProgress()}%</b><span>الإنجاز</span></div></div>
+        <div class="kpis">
+          <div class="kpi"><b>${dl === null ? '—' : dl}</b><span>${dl === null ? 'حدّد موعد امتحانك' : 'يومًا حتى الامتحان'}</span></div>
+          <div class="kpi"><b>${last === null ? '—' : last}</b><span>آخر نتيجة من 500</span></div>
+          <div class="kpi"><b>${partProgress(1)}%</b><span>الجزء الأول</span></div>
+          <div class="kpi"><b>${partProgress(2)}%</b><span>الجزء الثاني</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="h-sec"><h2>جزءا الامتحان</h2><span class="eyebrow">EXAM PARTS</span></div>
+    <div class="parts">
+      ${[1,2].map(p => `
+        <div class="card part-card" onclick="go('part/${p}')">
+          <div class="top"><span class="code p${p}">P${p}</span><span class="muted en">6 sections</span></div>
+          <h3>الجزء ${p === 1 ? 'الأول' : 'الثاني'}</h3>
+          <div class="sub">${PARTS[p].ar}</div>
+          <div class="bar"><i style="width:${partProgress(p)}%"></i></div>
+          <div class="foot"><span>التقدّم</span><span class="en">${partProgress(p)}%</span></div>
+        </div>`).join('')}
+    </div>
+
+    <div class="h-sec"><h2>أدوات المذاكرة</h2><span class="eyebrow">STUDY TOOLS</span></div>
+    <div class="tools">
+      ${tools.map(([r,i,t,s]) => `<button class="tool" onclick="go('${r}')"><span class="ib">${ic(i)}</span><b>${t}</b><small>${s}</small></button>`).join('')}
+    </div>`;
+}
+
+function viewPart(p){
+  p = Number(p) === 2 ? 2 : 1;
+  setTitle('الجزء ' + (p === 1 ? 'الأول' : 'الثاني'), true); setNav('part/' + p);
+  const ts = TOPICS.filter(t => t.part === p);
+  app.innerHTML = `
+    <div class="card">
+      <div class="part-head">
+        <span class="code p${p}" style="width:52px;height:52px;font-size:18px;border-radius:12px">P${p}</span>
+        <div style="flex:1;min-width:0">
+          <div class="eyebrow" style="text-transform:none;letter-spacing:0">${PARTS[p].en}</div>
+          <h2 style="font-size:18px;font-weight:700;margin:2px 0 10px">${PARTS[p].ar}</h2>
+          <div class="bar"><i style="width:${partProgress(p)}%"></i></div>
+          <div class="muted" style="margin-top:6px">${partProgress(p)}% مكتمل</div>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>100</b><span>سؤال اختيار</span></div>
+        <div class="fact"><b>2</b><span>حالة عملية</span></div>
+        <div class="fact"><b>4h</b><span>مدة الامتحان</span></div>
+      </div>
+    </div>
+    <div class="h-sec"><h2>المواضيع</h2><span class="eyebrow">SECTIONS</span></div>
+    <div class="list">
+      ${ts.map(t => `
+        <div class="li" onclick="go('topic/${t.id}')">
+          ${code(t.id)}
+          <div class="info">
+            <h3>${t.ar}</h3>
+            <div class="en-sub">${t.en}</div>
+            <div class="meta"><div class="bar"><i style="width:${topicProgress(t.id)}%"></i></div><span>${topicProgress(t.id)}%</span>
+              <span class="pill">الوزن ${t.weight}%</span></div>
+          </div>
+          <span class="chev">${ic('left')}</span>
+        </div>`).join('')}
+    </div>`;
+}
+
+function viewTopic(id, sec){
+  const t = topicOf(id);
+  if(!t){ go('home'); return; }
+  setTitle(t.ar, true); setNav('part/' + t.part);
+  const s = SECTIONS.find(x => x.k === sec) || SECTIONS[0];
+  const done = (S.done[id] || {})[s.k];
+  const losList = LOS[id] || [];
+  const losDone = losList.filter((_,i) => (S.los[id] || {})[i]).length;
+  const body = (CONTENT[id] && CONTENT[id][s.k]) ? CONTENT[id][s.k] : `
+    <div class="empty">
+      <div class="ib">${ic(s.ic,'lg')}</div>
+      <h3>${s.ar}</h3>
+      <p>يجري إعداد محتوى هذا القسم، وسيُضاف قريبًا.</p>
+    </div>`;
+  app.innerHTML = `
+    <div class="card">
+      <div class="part-head">
+        ${code(id, true)}
+        <div style="flex:1;min-width:0">
+          <div class="eyebrow" style="text-transform:none;letter-spacing:0">Part ${t.part} · Section ${t.id.slice(1)} · ${t.en}</div>
+          <h2 style="font-size:18px;font-weight:700;margin:2px 0 10px">${t.ar}</h2>
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="bar" style="flex:1"><i style="width:${topicProgress(id)}%"></i></div>
+            <span class="en muted">${topicProgress(id)}%</span><span class="pill brand">الوزن ${t.weight}%</span>
+          </div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="link-row" onclick="go('los/${id}')">
+        <span class="ib">${ic('target')}</span>
+        <div style="flex:1"><b style="font-size:14px">أهداف التعلم (LOS)</b>
+          <div class="muted">${losList.length ? `أتقنت ${losDone} من ${losList.length}` : 'تُضاف مع محتوى الموضوع'}</div></div>
+        <span style="color:var(--muted)">${ic('left')}</span>
+      </div>
+    </div>
+    <div class="tabs">
+      ${SECTIONS.map(x => `
+        <button class="tab ${x.k === s.k ? 'active' : ''}" onclick="go('topic/${id}/${x.k}')">
+          ${(S.done[id] || {})[x.k] ? `<span class="dn">${ic('check')}</span>` : ic(x.ic,'sm')}${x.ar}
+        </button>`).join('')}
+    </div>
+    <div class="card">${body}</div>
+    <button class="btn ${done ? 'ghost' : 'navy'}" onclick="toggleDone('${id}','${s.k}')">
+      ${done ? 'إلغاء علامة الإكمال' : ic('check') + ' تحديد القسم كمكتمل'}
+    </button>`;
+}
+
+function toggleDone(id, k){
+  S.done[id] = S.done[id] || {};
+  S.done[id][k] = !S.done[id][k];
+  save();
+  toast(S.done[id][k] ? 'تم حفظ تقدّمك' : 'تم إلغاء العلامة');
+  viewTopic(id, k);
+}
+
+function viewLOS(id){
+  const t = topicOf(id);
+  if(!t){ go('home'); return; }
+  setTitle('أهداف التعلم', true); setNav('part/' + t.part);
+  const list = LOS[id] || [];
+  const st = S.los[id] || {};
+  const n = list.filter((_,i) => st[i]).length;
+  app.innerHTML = `
+    <div class="card">
+      <div class="part-head">${code(id)}<div style="flex:1"><h2 style="font-size:17px;font-weight:700">${t.ar}</h2>
+        <p class="muted" style="line-height:1.8;margin-top:4px">أسئلة الامتحان مبنية على أهداف تعلم محددة. حدّد كل هدف أتقنته لتعرف بدقة ما بقي عليك.</p></div></div>
+      ${list.length ? `<div class="divider"></div><div class="bar"><i style="width:${Math.round(n/list.length*100)}%"></i></div>
+      <div class="muted" style="margin-top:6px">أتقنت ${n} من ${list.length}</div>` : ''}
+    </div>
+    <div class="card">
+      ${list.length ? list.map((x,i) => `
+        <div class="los ${st[i] ? 'on' : ''}" onclick="toggleLOS('${id}',${i})">
+          <span class="cb">${st[i] ? ic('check') : ''}</span><p>${x}</p>
+        </div>`).join('') : `<div class="empty"><div class="ib">${ic('target','lg')}</div><h3>قيد الإعداد</h3><p>ستُضاف أهداف التعلم لهذا الموضوع مع محتواه.</p></div>`}
+    </div>`;
+}
+function toggleLOS(id, i){
+  S.los[id] = S.los[id] || {};
+  S.los[id][i] = !S.los[id][i];
+  save(); viewLOS(id);
+}
+
+/* =========================================================
+   7) محاكي الامتحان (واجهة Prometric)
+   ========================================================= */
+const MIN_PER_Q = 1.8;          /* 180 دقيقة ÷ 100 سؤال */
+const CBQ_MIN_PER_CASE = 30;    /* 60 دقيقة ÷ حالتين */
+let SETUP = {part:1, size:25};
+let EX = null, TICK = null;
+
+function viewExam(){
+  setTitle('وضع الامتحان', false); setNav('exam');
+  const avail = BANK.filter(q => partOfQ(q) === SETUP.part).length;
+  const cases = CASES.filter(c => c.part === SETUP.part).length;
+  const n = Math.min(SETUP.size, avail);
+  app.innerHTML = `
+    <div class="card hero">
+      <div class="eyebrow">EXAM SIMULATOR</div>
+      <h2>محاكاة الامتحان الحقيقي</h2>
+      <p>واجهة بنمط Prometric ونظام IMA الجديد: اختيار من متعدد ثم حالات عملية</p>
+    </div>
+
+    <div class="card">
+      <label class="lb" style="margin-top:0">الجزء</label>
+      <div class="seg-ctl">
+        <button class="${SETUP.part===1?'on':''}" onclick="SETUP.part=1;viewExam()">الجزء الأول</button>
+        <button class="${SETUP.part===2?'on':''}" onclick="SETUP.part=2;viewExam()">الجزء الثاني</button>
+      </div>
+      <label class="lb">عدد الأسئلة</label>
+      <div class="seg-ctl">
+        ${[10,25,50,100].map(s => `<button class="en ${SETUP.size===s?'on':''}" onclick="SETUP.size=${s};viewExam()">${s}</button>`).join('')}
+      </div>
+      <div class="divider"></div>
+      <table class="tbl">
+        <tr><td class="muted">الأسئلة</td><td><b class="num">${n}</b> <span class="muted">(المتوفر الآن ${avail})</span></td></tr>
+        <tr><td class="muted">وقت الاختيار من متعدد</td><td><b class="num">${Math.round(n*MIN_PER_Q)}</b> دقيقة</td></tr>
+        <tr><td class="muted">الحالات العملية</td><td><b class="num">${cases}</b>${cases ? ` <span class="muted">• ${cases*CBQ_MIN_PER_CASE} دقيقة</span>` : ''}</td></tr>
+      </table>
+      <button class="btn navy" style="margin-top:14px" ${n ? '' : 'disabled'} onclick="startExam()">ابدأ الامتحان</button>
+    </div>
+
+    <div class="card prose">
+      <div class="g-item"><h4>نظام الامتحان</h4><p>100 سؤال اختيار من متعدد في 3 ساعات، ثم حالتان عمليتان (CBQ) في ساعة. النتيجة من 500، والنجاح بـ 360.</p></div>
+      <div class="g-item"><h4>شرط الانتقال</h4><p>تحتاج 50% على الأقل في الاختيار من متعدد لتنتقل إلى الحالات العملية.</p></div>
+      <div class="g-item"><h4>أدوات الشاشة</h4><p>تعليم السؤال للرجوع إليه، وشطب الخيارات المستبعدة، وقائمة للتنقل بين الأسئلة، ومؤشر سرعة يخبرك إن كنت متأخرًا.</p></div>
+    </div>`;
+}
+
+function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+function startExam(){
+  const qs = shuffle(BANK.filter(q => partOfQ(q) === SETUP.part)).slice(0, SETUP.size);
+  EX = {active:true, part:SETUP.part, qs, ans:{}, struck:{}, flags:{}, i:0, phase:'mcq',
+        start:Date.now(), limit:qs.length*MIN_PER_Q*60000,
+        cases:CASES.filter(c => c.part === SETUP.part), cans:{}, cview:'ex', cex:0, ci:0};
+  clearInterval(TICK); TICK = setInterval(tick, 1000);
+  go('run');
+}
+function stopExam(){ clearInterval(TICK); EX = null; const f = document.querySelector('.xfoot'); if(f) f.remove(); }
+
+function remaining(){ return Math.max(0, EX.limit - (Date.now() - EX.start)); }
+function fmt(ms){ const s = Math.ceil(ms/1000), h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60;
+  return (h ? h + ':' : '') + String(m).padStart(2,'0') + ':' + String(x).padStart(2,'0'); }
+
+function tick(){
+  if(!EX || !EX.active) return;
+  const r = remaining();
+  const el = document.getElementById('tmr');
+  if(el){ el.textContent = fmt(r); el.parentElement.classList.toggle('low', r < 5*60000); }
+  if(EX.phase === 'mcq'){
+    const pe = document.getElementById('pace');
+    if(pe){
+      const expected = Math.floor((Date.now() - EX.start) / (MIN_PER_Q*60000));
+      const behind = expected - Object.keys(EX.ans).length;
+      pe.className = 'pace' + (behind > 1 ? ' late' : '');
+      pe.textContent = behind > 1 ? `متأخر ${behind} أسئلة` : 'سرعتك مناسبة';
+    }
+  }
+  if(r <= 0){
+    toast('انتهى الوقت');
+    EX.phase === 'mcq' ? finishMCQ(true) : finishCBQ(true);
+  }
+}
+
+function viewRun(){
+  if(!EX || !EX.active){ go('exam'); return; }
+  setTitle(`Part ${EX.part} · ${EX.phase === 'mcq' ? 'Multiple Choice' : 'Case-Based Questions'}`, false); setNav('');
+  EX.phase === 'mcq' ? renderQ() : renderCBQ();
+}
+
+function setFoot(html){
+  let f = document.querySelector('.xfoot');
+  if(!f){ f = document.createElement('div'); f.className = 'xfoot'; document.body.appendChild(f); }
+  f.innerHTML = `<div class="in">${html}</div>`;
+}
+
+function renderQ(){
+  const q = EX.qs[EX.i], n = EX.qs.length;
+  const st = EX.struck[q.id] || {};
+  const answered = Object.keys(EX.ans).length;
+  app.innerHTML = `
+    <div class="xbar">
+      <span class="tm">${ic('clock','sm')}<span id="tmr">${fmt(remaining())}</span></span>
+      <span class="qn">Question ${EX.i+1} of ${n}</span>
+      <span class="sp"></span>
+      <span class="pace" id="pace">سرعتك مناسبة</span>
+      <button class="flg ${EX.flags[q.id] ? 'on' : ''}" onclick="toggleFlag()">${ic('flag','sm')} ${EX.flags[q.id] ? 'معلَّم' : 'تعليم'}</button>
+    </div>
+    <div class="xprog"><i style="width:${answered/n*100}%"></i></div>
+    <div class="card q-card">
+      <div class="q-text">${q.q}</div>
+      <div class="opts">
+      ${q.o.map((o,k) => `
+        <div class="opt ${EX.ans[q.id] === k ? 'sel' : ''} ${st[k] ? 'struck' : ''}" onclick="pick(${k})">
+          <span class="rd"></span><span class="lt">${L[k]}.</span><span class="txt">${o}</span>
+          <button class="stk" title="شطب الخيار" onclick="event.stopPropagation();strike(${k})">${ic('scissors','sm')}</button>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div class="end-link"><button onclick="finishMCQ(false)">إنهاء قسم الاختيار من متعدد</button></div>`;
+  setFoot(`
+    <button class="btn ghost" ${EX.i === 0 ? 'disabled' : ''} onclick="move(-1)">${ic('right')} السابق</button>
+    <button class="btn ghost" onclick="openNav()">${ic('grid')} <span class="en">${answered}/${n}</span></button>
+    <button class="btn navy" ${EX.i === n-1 ? 'disabled' : ''} onclick="move(1)">التالي ${ic('left')}</button>`);
+  tick();
+}
+function pick(k){ const q = EX.qs[EX.i]; EX.ans[q.id] = k; renderQ(); }
+function strike(k){ const q = EX.qs[EX.i]; EX.struck[q.id] = EX.struck[q.id] || {}; EX.struck[q.id][k] = !EX.struck[q.id][k];
+  if(EX.struck[q.id][k] && EX.ans[q.id] === k) delete EX.ans[q.id]; renderQ(); }
+function toggleFlag(){ const q = EX.qs[EX.i]; EX.flags[q.id] = !EX.flags[q.id]; renderQ(); }
+function move(d){ EX.i = Math.min(EX.qs.length-1, Math.max(0, EX.i + d)); renderQ(); window.scrollTo(0,0); }
+
+function openNav(){
+  const m = document.createElement('div');
+  m.className = 'modal'; m.id = 'navModal';
+  m.onclick = e => { if(e.target === m) m.remove(); };
+  m.innerHTML = `<div class="box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <h3 style="font-size:16px">قائمة الأسئلة</h3><span class="eyebrow">NAVIGATOR</span></div>
+    <div class="navgrid">${EX.qs.map((q,i) => `<button class="${EX.ans[q.id] !== undefined ? 'ans' : ''} ${EX.flags[q.id] ? 'fl' : ''} ${i === EX.i ? 'cur' : ''}"
+      onclick="EX.i=${i};document.getElementById('navModal').remove();renderQ()">${i+1}</button>`).join('')}</div>
+    <div class="legend">
+      <span><i style="background:var(--brand-soft);border:1px solid var(--brand-2)"></i>مُجاب</span>
+      <span><i style="border:1px solid var(--line)"></i>غير مُجاب</span>
+      <span><i style="background:#f59e0b;border-radius:50%"></i>معلَّم</span>
+    </div>
+    <button class="btn ghost" style="margin-top:16px" onclick="document.getElementById('navModal').remove()">إغلاق</button>
+  </div>`;
+  document.body.appendChild(m);
+}
+
+function finishMCQ(auto){
+  const un = EX.qs.filter(q => EX.ans[q.id] === undefined).length;
+  const fl = EX.qs.filter(q => EX.flags[q.id]).length;
+  if(!auto && !confirm(`غير مُجاب: ${un}  •  معلَّم: ${fl}\nلن تستطيع العودة إلى هذا القسم بعد إنهائه. هل تريد الإنهاء؟`)) return;
+  const correct = EX.qs.filter(q => EX.ans[q.id] === q.a).length;
+  EX.mcq = {correct, total:EX.qs.length, pct:correct / EX.qs.length, time:Date.now() - EX.start};
+  if(EX.mcq.pct >= 0.5 && EX.cases.length){
+    EX.phase = 'cbq'; EX.start = Date.now(); EX.limit = EX.cases.length * CBQ_MIN_PER_CASE * 60000; EX.ci = 0;
+    alert(`حصلت على ${Math.round(EX.mcq.pct*100)}% في الاختيار من متعدد، وتجاوزت شرط الـ50%.\nالآن تبدأ الحالات العملية (CBQ).`);
+    viewRun();
+  } else {
+    finalize();
+  }
+}
+
+function renderCBQ(){
+  const c = EX.cases[EX.ci];
+  const a = EX.cans[c.id] = EX.cans[c.id] || {};
+  const ex = c.exhibits[EX.cex] || c.exhibits[0];
+  app.innerHTML = `
+    <div class="xbar">
+      <span class="tm">${ic('clock','sm')}<span id="tmr">${fmt(remaining())}</span></span>
+      <span class="qn">Case ${EX.ci+1} of ${EX.cases.length}</span>
+      <span class="sp"></span>
+      <span class="qn" style="direction:ltr">${c.title}</span>
+    </div>
+    <div class="seg-ctl seg-m">
+      <button class="${EX.cview==='ex'?'on':''}" onclick="EX.cview='ex';renderCBQ()">المرفقات</button>
+      <button class="${EX.cview==='qs'?'on':''}" onclick="EX.cview='qs';renderCBQ()">الأسئلة</button>
+    </div>
+    <div class="split ${EX.cview==='ex' ? 'show-ex' : 'show-qs'}">
+      <div class="pane exs card">
+        <div class="seg-ctl" style="margin-bottom:14px">${c.exhibits.map((e,i) => `<button class="${i===EX.cex?'on':''}" onclick="EX.cex=${i};renderCBQ()">${ic('clip','sm')} Exhibit ${i+1}</button>`).join('')}</div>
+        <div class="exhibit"><h4>${ex.title}</h4>${ex.html}</div>
+      </div>
+      <div class="pane qs card">
+        ${c.qs.map((q,qi) => `
+          <div class="cbq-q">
+            <div class="q-text" style="font-size:15px"><b>${qi+1}.</b> ${q.q}</div>
+            ${q.type === 'num'
+              ? `<input class="inp" style="margin-top:10px" inputmode="decimal" placeholder="Enter your answer"
+                   value="${a[qi] !== undefined ? a[qi] : ''}" oninput="EX.cans['${c.id}'][${qi}]=this.value">`
+              : `<div class="opts" style="margin-top:10px">${q.o.map((o,k) => `<div class="opt ${a[qi]===k?'sel':''}" onclick="EX.cans['${c.id}'][${qi}]=${k};renderCBQ()">
+                   <span class="rd"></span><span class="lt">${L[k]}.</span><span class="txt">${o}</span></div>`).join('')}</div>`}
+          </div>`).join('')}
+      </div>
+    </div>`;
+  setFoot(`
+    ${EX.ci > 0 ? `<button class="btn ghost" onclick="EX.ci--;EX.cex=0;renderCBQ()">${ic('right')} الحالة السابقة</button>` : ''}
+    ${EX.ci < EX.cases.length-1 ? `<button class="btn ghost" onclick="EX.ci++;EX.cex=0;renderCBQ()">الحالة التالية ${ic('left')}</button>` : ''}
+    <button class="btn navy" onclick="finishCBQ(false)">إنهاء الامتحان</button>`);
+  tick();
+}
+
+function cbqCorrect(q, v){
+  if(v === undefined || v === '') return false;
+  if(q.type === 'num'){ const x = parseFloat(String(v).replace(/[,$\s]/g,'')); return !isNaN(x) && Math.abs(x - q.a) <= q.tol; }
+  return v === q.a;
+}
+function finishCBQ(auto){
+  if(!auto && !confirm('هل تريد إنهاء الامتحان وعرض النتيجة؟')) return;
+  let c = 0, t = 0;
+  EX.cases.forEach(cs => cs.qs.forEach((q,qi) => { t++; if(cbqCorrect(q, (EX.cans[cs.id]||{})[qi])) c++; }));
+  EX.cbq = {correct:c, total:t, pct:t ? c/t : 0};
+  finalize();
+}
+
+function finalize(){
+  clearInterval(TICK);
+  const m = EX.mcq, gate = m.pct >= 0.5, hasCases = EX.cases.length > 0;
+  /* تقدير الدرجة: الاختيار من متعدد 75% والحالات 25% */
+  const score = hasCases ? Math.round(500 * (0.75*m.pct + 0.25*(gate && EX.cbq ? EX.cbq.pct : 0))) : Math.round(500 * m.pct);
+  EX.result = {score, pass:score >= 360, gate, hasCases};
+  EX.qs.forEach(q => {
+    const i = S.mistakes.indexOf(q.id);
+    if(EX.ans[q.id] === q.a){ if(i > -1) S.mistakes.splice(i,1); }
+    else if(i === -1) S.mistakes.push(q.id);
+  });
+  S.history.push({date:new Date().toISOString().slice(0,10), part:EX.part, score, mcq:Math.round(m.pct*100)});
+  save();
+  EX.active = false;
+  go('result');
+}
+
+function viewResult(){
+  if(!EX || !EX.result){ go('exam'); return; }
+  setTitle('نتيجة الامتحان', false); setNav('exam');
+  const r = EX.result, m = EX.mcq;
+  const by = {};
+  EX.qs.forEach(q => { by[q.t] = by[q.t] || {c:0,n:0}; by[q.t].n++; if(EX.ans[q.id] === q.a) by[q.t].c++; });
+  app.innerHTML = `
+    <div class="card" style="text-align:center;padding:26px 18px">
+      <div class="eyebrow">ESTIMATED SCALED SCORE</div>
+      <div class="score-ring" style="--p:${r.score/5};--c:${r.pass ? 'var(--ok)' : 'var(--bad)'};margin-top:14px">
+        <div><b>${r.score}</b><span>من 500</span></div>
+      </div>
+      <span class="pill ${r.pass ? 'ok' : 'bad'}" style="font-size:14px;padding:4px 14px">${r.pass ? 'ناجح' : 'دون درجة النجاح'}</span>
+      <p class="muted" style="margin-top:10px">درجة النجاح 360. هذه درجة تقديرية، وطريقة IMA في احتساب الدرجات مختلفة.</p>
+    </div>
+    <div class="card">
+      <table class="tbl">
+        <tr><td>الاختيار من متعدد</td><td><b class="num">${m.correct}/${m.total}</b> <span class="muted num">(${Math.round(m.pct*100)}%)</span></td></tr>
+        <tr><td>الوقت المستغرق</td><td class="num">${fmt(m.time)}</td></tr>
+        <tr><td>شرط الـ50%</td><td>${r.gate ? '<span class="pill ok">تجاوزته</span>' : '<span class="pill bad">لم تتجاوزه</span>'}</td></tr>
+        ${r.hasCases ? `<tr><td>الحالات العملية</td><td>${EX.cbq ? `<b class="num">${EX.cbq.correct}/${EX.cbq.total}</b>` : '<span class="muted">لم تُفتح</span>'}</td></tr>` : ''}
+      </table>
+    </div>
+    <div class="h-sec"><h2>الأداء حسب الموضوع</h2><span class="eyebrow">BY SECTION</span></div>
+    <div class="card">
+      <table class="tbl">
+        <tr><th>الموضوع</th><th>الصحيح</th><th>النسبة</th></tr>
+        ${Object.keys(by).sort().map(k => { const p = Math.round(by[k].c/by[k].n*100); return `<tr>
+          <td><span style="display:flex;align-items:center;gap:10px">${code(k)}${topicOf(k).ar}</span></td>
+          <td class="num">${by[k].c}/${by[k].n}</td>
+          <td><span class="pill ${p >= 70 ? 'ok' : 'bad'} num">${p}%</span></td></tr>`; }).join('')}
+      </table>
+    </div>
+    <div class="h-sec"><h2>مراجعة الإجابات</h2><span class="eyebrow">REVIEW</span></div>
+    ${EX.qs.map((q,i) => reviewCard(q, EX.ans[q.id], i+1)).join('')}
+    ${EX.cbq ? EX.cases.map(cs => `
+      <div class="h-sec"><h2 class="en" style="font-size:15px">${cs.title}</h2><span class="eyebrow">CBQ</span></div>
+      ${cs.qs.map((q,qi) => { const v = (EX.cans[cs.id]||{})[qi]; const ok = cbqCorrect(q,v);
+        return `<div class="rev ${ok ? 'good' : 'badq'}">
+          <div class="hd"><span class="muted">سؤال ${qi+1}</span><span class="pill ${ok ? 'ok' : 'bad'}">${ok ? 'صحيح' : 'خطأ'}</span></div>
+          <div class="q-text" style="font-size:14px">${q.q}</div>
+          <div class="ans">Your answer: <b>${v === undefined || v === '' ? '—' : (q.type==='num' ? v : L[v])}</b> · Correct: <b style="color:var(--ok)">${q.type==='num' ? q.a.toLocaleString('en-US') : L[q.a]}</b></div>
+          <div class="exp">${q.ex}</div></div>`; }).join('')}`).join('') : ''}
+    <div class="row" style="margin-top:14px">
+      <button class="btn navy" onclick="EX=null;go('exam')">امتحان جديد</button>
+      <button class="btn ghost" onclick="EX=null;go('home')">الرئيسية</button>
+    </div>`;
+}
+
+function reviewCard(q, v, num){
+  const ok = v === q.a;
+  return `<div class="rev ${ok ? 'good' : 'badq'}">
+    <div class="hd"><span style="display:flex;align-items:center;gap:8px">${code(q.t)}<span class="muted">${num ? 'سؤال ' + num + ' · ' : ''}${topicOf(q.t).ar}</span></span>
+      ${v === undefined && !num ? '' : `<span class="pill ${ok ? 'ok' : 'bad'}">${ok ? 'صحيح' : (v === undefined ? 'لم يُجب' : 'خطأ')}</span>`}</div>
+    <div class="q-text" style="font-size:14px">${q.q}</div>
+    <div class="ans">
+      ${v !== undefined ? `Your answer: <b style="color:${ok?'var(--ok)':'var(--bad)'}">${L[v]}. ${q.o[v]}</b><br>` : ''}
+      ${!ok ? `Correct answer: <b style="color:var(--ok)">${L[q.a]}. ${q.o[q.a]}</b>` : ''}
+    </div>
+    <div class="exp">${q.ex}</div>
+  </div>`;
+}
+
+function viewMistakes(){
+  setTitle('أخطائي', true); setNav('mistakes');
+  const qs = S.mistakes.map(id => BANK.find(q => q.id === id)).filter(Boolean);
+  app.innerHTML = `
+    <div class="card"><p class="muted" style="line-height:1.9">تُجمع هنا الأسئلة التي أخطأت فيها في الامتحانات. عندما تجيب عنها صحيحًا في امتحان لاحق تُحذف من القائمة تلقائيًا.</p></div>
+    ${qs.length ? qs.map(q => reviewCard(q, undefined, 0)).join('')
+      : `<div class="card"><div class="empty"><div class="ib">${ic('check','lg')}</div><h3>لا توجد أخطاء محفوظة</h3><p>ادخل وضع الامتحان، وستظهر هنا الأسئلة التي تخطئ فيها.</p></div></div>`}`;
+}
+
+/* =========================================================
+   8) ورقة القوانين
+   ========================================================= */
+function viewFormulas(){
+  setTitle('ورقة القوانين', true); setNav('formulas');
+  app.innerHTML = `
+    <div class="card">
+      <div class="note" style="margin-bottom:12px">${ic('info','sm')}<span>الامتحان لا يعطيك أي قانون، فهذه الورقة يجب أن تحفظها.</span></div>
+      <input class="inp rtl" placeholder="ابحث عن قانون... مثال: EOQ أو التعادل" oninput="filterF(this.value)">
+    </div>
+    <div id="fList">${formulasHTML('')}</div>`;
+}
+function formulasHTML(s){
+  s = s.trim().toLowerCase();
+  const out = FORMULAS.map(g => {
+    const items = g.items.filter(x => !s || (x.n + x.f + x.p).toLowerCase().includes(s));
+    if(!items.length) return '';
+    const m = g.g.match(/\((\w+)\)/), id = m ? m[1] : '';
+    return `<details class="card f-group" ${s ? 'open' : ''}><summary>${id ? code(id) : ''}<span>${g.g.replace(/\s*\(\w+\)/,'')}</span>
+      <span class="pill cnt en">${items.length}</span><span class="chev">${ic('left','sm')}</span></summary>
+      <div class="f-body">${items.map(x => `<div class="f-item"><h4>${x.n}</h4><div class="fx">${x.f}</div>${x.p ? `<p>${x.p}</p>` : ''}</div>`).join('')}</div>
+    </details>`;
+  }).join('');
+  return out || `<div class="card"><div class="empty"><div class="ib">${ic('search','lg')}</div><p>لا توجد نتائج</p></div></div>`;
+}
+function filterF(v){ document.getElementById('fList').innerHTML = formulasHTML(v); }
+
+/* =========================================================
+   9) الحاسبة المالية
+   ========================================================= */
+let CALC = {expr:'', last:''};
+let TVM = {N:'', IY:'', PV:'', PMT:'', FV:''};
+
+function viewCalc(tab){
+  setTitle('الحاسبة المالية', true); setNav('calc');
+  const tabs = `<div class="seg-ctl" style="margin-bottom:14px">
+    <button class="${tab==='basic'?'on':''}" onclick="go('calc/basic')">عادية</button>
+    <button class="${tab==='tvm'?'on':''}" onclick="go('calc/tvm')">القيمة الزمنية <span class="en">TVM</span></button>
+    <button class="${tab==='npv'?'on':''}" onclick="go('calc/npv')"><span class="en">NPV · IRR</span></button></div>`;
+  app.innerHTML = tabs + (tab === 'tvm' ? tvmHTML() : tab === 'npv' ? npvHTML() : basicHTML());
+}
+
+function basicHTML(){
+  const k = ['C','(',')','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','.','⌫','='];
+  return `<div class="card" style="max-width:420px">
+    <div class="calc-screen"><small id="cLast">${CALC.last}</small><span id="cExpr">${CALC.expr || '0'}</span></div>
+    <div class="keys">${k.map(x => `<button class="${'÷×−+'.includes(x)?'op':''} ${x==='='?'eq':''}" onclick="ck('${x}')">${x}</button>`).join('')}</div>
+  </div>`;
+}
+function ck(x){
+  if(x === 'C'){ CALC.expr = ''; CALC.last = ''; }
+  else if(x === '⌫') CALC.expr = CALC.expr.slice(0,-1);
+  else if(x === '='){
+    const e = CALC.expr.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');
+    if(!/^[0-9+\-*/().\s]+$/.test(e)) return;
+    try{ const r = Function('"use strict";return (' + e + ')')();
+      if(isFinite(r)){ CALC.last = CALC.expr + ' ='; CALC.expr = String(Math.round(r*1e8)/1e8); } }
+    catch(err){ toast('عملية غير صحيحة'); }
+  }
+  else CALC.expr += x;
+  document.getElementById('cExpr').textContent = CALC.expr || '0';
+  document.getElementById('cLast').textContent = CALC.last;
+}
+
+function tvmHTML(){
+  const rows = [['N','عدد الفترات'],['IY','معدل الفائدة % للفترة'],['PV','القيمة الحالية'],['PMT','الدفعة الدورية'],['FV','القيمة المستقبلية']];
+  return `<div class="card">
+    <p class="muted" style="line-height:1.9;margin-bottom:10px">أدخل أربع قيم، ثم اضغط «احسب» بجانب القيمة الخامسة.</p>
+    <div class="note" style="margin-bottom:14px">${ic('alert','sm')}<span>مثل حاسبة BA II Plus: المبلغ المدفوع يُكتب بالسالب (−)، والمبلغ المستلَم بالموجب.</span></div>
+    ${rows.map(([k,ar]) => `<div class="tvm-row"><label>${k === 'IY' ? 'I/Y' : k}</label>
+      <input class="inp" id="t_${k}" inputmode="decimal" placeholder="${ar}" value="${TVM[k]}" oninput="TVM['${k}']=this.value">
+      <button onclick="solveTVM('${k}')">CPT</button></div>`).join('')}
+    <div style="margin-top:6px"><button class="btn ghost sm" onclick="TVM={N:'',IY:'',PV:'',PMT:'',FV:''};viewCalc('tvm')">${ic('trash','sm')} مسح</button></div>
+    <div class="result-box" id="tvmRes"><span class="muted">النتيجة تظهر هنا</span></div>
+  </div>
+  <div class="card prose"><h4>مثال</h4>
+    <p class="muted">كم تصبح 1,000$ بعد 5 سنوات بفائدة 6%؟<br><span class="en">N = 5 · I/Y = 6 · PV = −1000 · PMT = 0 → CPT FV = 1,338.23</span></p></div>`;
+}
+function num(v){ const x = parseFloat(String(v).replace(/,/g,'')); return isNaN(x) ? null : x; }
+function solveTVM(k){
+  const v = {N:num(TVM.N), i:num(TVM.IY), PV:num(TVM.PV), PMT:num(TVM.PMT), FV:num(TVM.FV)};
+  if(v.PMT === null && k !== 'PMT') v.PMT = 0;
+  if(v.FV === null && k !== 'FV') v.FV = 0;
+  if(v.PV === null && k !== 'PV') v.PV = 0;
+  if(k !== 'N' && v.N === null){ toast('أدخل N'); return; }
+  if(k !== 'IY' && v.i === null){ toast('أدخل I/Y'); return; }
+  const i = v.i !== null ? v.i/100 : null, n = v.N;
+  const ann = (r, n) => r === 0 ? n : (1 - Math.pow(1+r,-n))/r;
+  const f = (r, n, pv, pmt, fv) => pv + pmt*ann(r,n) + fv*Math.pow(1+r,-n);
+  let res = null;
+  if(k === 'FV') res = -(v.PV + v.PMT*ann(i,n)) * Math.pow(1+i,n);
+  else if(k === 'PV') res = -(v.PMT*ann(i,n) + v.FV*Math.pow(1+i,-n));
+  else if(k === 'PMT') res = -(v.PV + v.FV*Math.pow(1+i,-n)) / ann(i,n);
+  else if(k === 'N') res = i === 0 ? -(v.PV + v.FV)/v.PMT : Math.log((v.PMT - v.FV*i)/(v.PMT + v.PV*i)) / Math.log(1+i);
+  else if(k === 'IY'){ const r = findRoot(x => f(x, n, v.PV, v.PMT, v.FV)); res = r === null ? null : r*100; }
+  if(res === null || !isFinite(res)){ document.getElementById('tvmRes').innerHTML = '<span style="color:var(--bad)">لا يوجد حل. تأكد من إشارات المبالغ (+ و −)</span>'; return; }
+  res = Math.round(res*100)/100;
+  TVM[k] = String(res);
+  document.getElementById('t_' + k).value = res;
+  document.getElementById('tvmRes').innerHTML = `<span class="en">${k === 'IY' ? 'I/Y' : k} = ${res.toLocaleString('en-US')}${k === 'IY' ? '%' : ''}</span>`;
+}
+function findRoot(fn){
+  let a = -0.99, fa = fn(a);
+  for(let x = -0.98; x <= 10; x += 0.01){
+    const fx = fn(x);
+    if(isFinite(fa) && isFinite(fx) && fa*fx <= 0){
+      let lo = a, hi = x;
+      for(let k = 0; k < 100; k++){ const mid = (lo+hi)/2; if(fn(lo)*fn(mid) <= 0) hi = mid; else lo = mid; }
+      return (lo+hi)/2;
+    }
+    a = x; fa = fx;
+  }
+  return null;
+}
+
+function npvHTML(){
+  return `<div class="card">
+    <p class="muted" style="line-height:1.9">اكتب الاستثمار المبدئي بالسالب، ثم التدفقات النقدية للسنوات مفصولة بفواصل.</p>
+    <label class="lb">معدل الخصم %</label>
+    <input class="inp" id="nRate" inputmode="decimal" placeholder="10">
+    <label class="lb">الاستثمار المبدئي <span class="en">CF0</span></label>
+    <input class="inp" id="nCF0" inputmode="decimal" placeholder="-100000">
+    <label class="lb">التدفقات النقدية <span class="en">(CF1, CF2, CF3 …)</span></label>
+    <input class="inp" id="nCFs" placeholder="30000, 40000, 50000, 20000">
+    <div class="row" style="margin-top:16px"><button class="btn navy" onclick="calcNPV()">احسب NPV</button><button class="btn" onclick="calcIRR()">احسب IRR</button></div>
+    <div class="result-box" id="npvRes"><span class="muted">النتيجة تظهر هنا</span></div>
+  </div>`;
+}
+function readCF(){
+  const cf0 = num(document.getElementById('nCF0').value);
+  const cfs = document.getElementById('nCFs').value.split(/[,،]/).map(x => num(x)).filter(x => x !== null);
+  if(cf0 === null || !cfs.length){ toast('أدخل CF0 والتدفقات'); return null; }
+  return [cf0, ...cfs];
+}
+const npvAt = (r, cf) => cf.reduce((s,c,t) => s + c/Math.pow(1+r,t), 0);
+function calcNPV(){
+  const cf = readCF(); if(!cf) return;
+  const r = num(document.getElementById('nRate').value); if(r === null){ toast('أدخل معدل الخصم'); return; }
+  const v = npvAt(r/100, cf);
+  document.getElementById('npvRes').innerHTML = `<span class="en">NPV = ${(Math.round(v*100)/100).toLocaleString('en-US')}</span><br>
+    <span class="pill ${v > 0 ? 'ok' : 'bad'}" style="margin-top:8px">${v > 0 ? 'المشروع مقبول: NPV أكبر من صفر' : 'المشروع مرفوض: NPV أقل من صفر'}</span>`;
+}
+function calcIRR(){
+  const cf = readCF(); if(!cf) return;
+  const r = findRoot(x => npvAt(x, cf));
+  document.getElementById('npvRes').innerHTML = r === null ? '<span style="color:var(--bad)">لا يوجد IRR لهذه التدفقات</span>'
+    : `<span class="en">IRR = ${(Math.round(r*10000)/100).toLocaleString('en-US')}%</span>`;
+}
+
+/* =========================================================
+   10) شاشات أخرى
+   ========================================================= */
+function viewGuide(){
+  setTitle('دليل المتقدّم', true); setNav('guide');
+  app.innerHTML = `
+    <div class="card prose">
+      <div class="g-item"><h4>ما هي شهادة CMA؟</h4>
+        <p>شهادة المحاسب الإداري المعتمد، يمنحها معهد المحاسبين الإداريين الأمريكي (IMA)، وهي معروفة عالميًا ومطلوبة في الشركات والبنوك.</p></div>
+      <div class="g-item"><h4>تركيب الامتحان</h4>
+        <ul>
+          <li>جزءان، ويمكنك البدء بأيّ منهما.</li>
+          <li>كل جزء 4 ساعات: 100 سؤال اختيار من متعدد ثم حالتان عمليتان (CBQ).</li>
+          <li>تحتاج 50% في الاختيار من متعدد لتنتقل إلى الحالات العملية.</li>
+          <li>النتيجة من 500، والنجاح بـ 360.</li>
+        </ul></div>
+      <div class="g-item"><h4>الشروط</h4>
+        <ul>
+          <li>شهادة بكالوريوس.</li>
+          <li>خبرة عملية سنتان في المجال، ويمكن إكمال الشهادة أو الخبرة بعد اجتياز الامتحان.</li>
+          <li>عضوية في معهد IMA.</li>
+        </ul></div>
+      <div class="g-item"><h4>خطوات التسجيل</h4>
+        <ul>
+          <li>سجّل عضوية في موقع IMA.</li>
+          <li>ادفع رسوم الدخول إلى برنامج CMA.</li>
+          <li>سجّل للجزء الذي تريده وادفع رسومه.</li>
+          <li>احجز موعدك في مركز Prometric في عمّان.</li>
+        </ul></div>
+      <div class="g-item"><h4>كم ساعة أدرس؟</h4>
+        <p>يوصي معهد IMA بما بين 150 و170 ساعة دراسة لكل جزء.</p></div>
+    </div>
+    <div class="note">${ic('info','sm')}<span>الرسوم والشروط قد تتغير، فراجعها دائمًا في موقع IMA الرسمي قبل التسجيل.</span></div>`;
+}
+
+function viewSoon(k){
+  const names = {review:['مراجعة البطاقات','repeat'], plan:['خطة الدراسة','calendar'], stats:['مؤشر الجاهزية','gauge'], day:['يوم الامتحان','checklist']};
+  const [t, i] = names[k] || ['قريبًا','info'];
+  setTitle(t, true); setNav('');
+  app.innerHTML = `<div class="card"><div class="empty"><div class="ib">${ic(i,'lg')}</div>
+    <h3>${t}</h3><p>هذه الميزة قيد الإعداد، وستُضاف في الخطوات القادمة.</p></div></div>`;
+}
+
+function viewSettings(){
+  setTitle('المزيد', false); setNav('settings');
+  app.innerHTML = `
+    <div class="list lg-only" style="margin-bottom:14px">
+      ${[['calc','calc','الحاسبة المالية'],['formulas','sigma','ورقة القوانين'],['mistakes','xcircle','أخطائي'],['guide','file','دليل المتقدّم']]
+        .map(([r,i,t]) => `<div class="li" onclick="go('${r}')"><span class="tool" style="padding:0;border:none;box-shadow:none"><span class="ib" style="margin:0">${ic(i)}</span></span>
+          <div class="info"><h3>${t}</h3></div><span class="chev">${ic('left')}</span></div>`).join('')}
+    </div>
+    <div class="card">
+      <div class="set-row"><span class="lbl">${ic('moon')}الوضع الليلي</span>
+        <button class="switch ${S.dark ? 'on' : ''}" onclick="toggleDark(this)"></button></div>
+      <div class="set-row"><span class="lbl">${ic('calendar')}موعد امتحاني</span>
+        <input type="date" class="inp" value="${S.examDate}" onchange="S.examDate=this.value;save();toast('تم حفظ الموعد')"></div>
+      <div class="set-row"><span class="lbl">${ic('trash')}مسح كل التقدّم</span>
+        <button class="btn danger sm" onclick="resetAll()">مسح</button></div>
+    </div>
+    <div class="card dev">
+      <div class="mark">DS</div>
+      <div class="muted">تطوير</div>
+      <div class="name">Dahshan Soft</div>
+      <div class="links">
+        <a href="https://wa.me/962779221235" target="_blank">واتساب</a>
+        <a href="https://instagram.com/dahshansoft" target="_blank">إنستغرام</a>
+      </div>
+      <div class="muted en" style="margin-top:12px;font-size:12px">Version 1.2</div>
+    </div>`;
+}
+
+function toggleDark(el){
+  S.dark = !S.dark; save();
+  document.body.classList.toggle('dark', S.dark);
+  el.classList.toggle('on', S.dark);
+}
+function resetAll(){
+  if(confirm('هل تريد مسح كل التقدّم والأخطاء ونتائج الامتحانات؟')){
+    S.done = {}; S.los = {}; S.mistakes = []; S.history = []; save(); toast('تم مسح التقدّم');
+  }
+}
+
+render();
+</script>
+</body>
+</html>
