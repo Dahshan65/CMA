@@ -9,6 +9,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -39,6 +41,7 @@ jobs:
         run: |
           rm -f play/local.properties
           cp -r play/app/build/outputs/apk/debug/app-debug.apk CMA-Play-test.apk
+          cp play/app/build/outputs/bundle/release/app-release.aab CMA-Play-unsigned.aab
           rm -rf play/.gradle play/build play/app/build
           cd play && zip -qr ../CMA-Play-Project.zip .
 
@@ -48,3 +51,11 @@ jobs:
           path: |
             CMA-Play-Project.zip
             CMA-Play-test.apk
+
+      - name: Publish unsigned bundle (for signing)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete play-build -y --cleanup-tag || true
+          gh release create play-build CMA-Play-unsigned.aab CMA-Play-test.apk \
+            --title "Google Play build (unsigned)" --notes "Unsigned bundle for signing with the upload key." --prerelease
