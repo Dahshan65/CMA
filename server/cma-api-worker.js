@@ -61,7 +61,7 @@ async function verifyDodo(req, body, secret) {
   const id = req.headers.get('webhook-id'), ts = req.headers.get('webhook-timestamp'), sig = req.headers.get('webhook-signature');
   if (!id || !ts || !sig || !secret) return false;
   if (Math.abs(Date.now() / 1000 - Number(ts)) > 600) return false;
-  const raw = secret.startsWith('whsec_') ? secret.slice(6) : secret;
+  const sec = String(secret).trim(), raw = sec.startsWith('whsec_') ? sec.slice(6) : sec;
   const key = await crypto.subtle.importKey('raw', b64ToBytes(raw), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   const mac = bytesToB64(new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(`${id}.${ts}.${body}`))));
   return sig.split(' ').some(p => p.split(',')[1] === mac);
@@ -71,10 +71,10 @@ async function verifyDodo(req, body, secret) {
 async function ppToken(env) {
   const r = await fetch(PAYPAL_API + '/v1/oauth2/token', {
     method: 'POST',
-    headers: { Authorization: 'Basic ' + btoa(env.PAYPAL_CLIENT_ID + ':' + env.PAYPAL_SECRET), 'Content-Type': 'application/x-www-form-urlencoded' },
+    headers: { Authorization: 'Basic ' + btoa(String(env.PAYPAL_CLIENT_ID || '').trim() + ':' + String(env.PAYPAL_SECRET || '').trim()), 'Content-Type': 'application/x-www-form-urlencoded' },
     body: 'grant_type=client_credentials'
   });
-  const j = await r.json(); if (!j.access_token) throw new Error('paypal auth'); return j.access_token;
+  const j = await r.json(); if (!j.access_token) throw new Error('paypal auth: ' + (j.error_description || j.error || r.status)); return j.access_token;
 }
 
 /* ---------- صفحة نتيجة بسيطة ---------- */
