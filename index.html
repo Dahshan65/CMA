@@ -411,6 +411,13 @@ body.dark .exm .hd .n{background:var(--brand-2)}
 .fb{border-radius:10px;padding:12px 14px;margin-top:4px;font-size:14px;line-height:1.9}
 .fb.ok{background:var(--ok-soft)} .fb.bad{background:var(--bad-soft)}
 .fb b{display:block;margin-bottom:4px}
+.lic-b{display:flex;align-items:center;gap:12px;border-color:var(--brand-2);background:var(--brand-soft)}
+.lic-b .ib{width:42px;height:42px;border-radius:12px;background:var(--surface);color:var(--brand);display:grid;place-items:center;flex-shrink:0}
+.price{text-align:center;margin:4px 0 16px}.price b{display:block;font-size:40px;font-weight:700;color:var(--brand)}.price span{font-size:13px;color:var(--text2)}
+.btn.pay-card{background:#0f766e}.btn.pay-pp{background:#ffc439;color:#003087;font-size:20px}.btn.pay-cliq{background:#5b2c83}.btn.wa-btn{background:#16a34a}
+.cliq{display:none;margin-top:12px;border:2px solid #5b2c83;border-radius:12px;padding:14px}.cliq.open{display:block}
+.code-box{font-size:26px;font-weight:700;letter-spacing:3px;text-align:center;background:var(--surface2);border-radius:10px;padding:12px;margin:8px 0}
+.code-in{font-size:28px;text-align:center;letter-spacing:8px;height:56px}
 </style>
 </head>
 <body>
@@ -3992,11 +3999,12 @@ function toast(msg){
 
 function render(){
   const h = (location.hash || '#home').slice(1);
-  const [page, arg, sub] = h.split('/');
+  let [page, arg, sub] = h.split('/');
   if(EX && EX.active && page !== 'run'){
     if(confirm('الخروج الآن سينهي الامتحان ولن تُحفظ نتيجته. هل أنت متأكد؟')) stopExam();
     else { location.hash = 'run'; return; }
   }
+  if(licLocked(page)){ page = 'activate'; if(location.hash !== '#activate') history.replaceState(null, '', '#activate'); }
   document.body.classList.toggle('exam-mode', page === 'run');
   document.body.classList.toggle('wide', page === 'run');
   const old = document.querySelector('.xfoot'); if(old && page !== 'run') old.remove();
@@ -4016,6 +4024,7 @@ function render(){
   else if(page === 'plan')     viewPlan();
   else if(page === 'ready')    viewReady();
   else if(page === 'day')      viewDay();
+  else if(page === 'activate') viewActivate();
   else if(page === 'soon')     viewSoon(arg);
   else                         viewHome();
   app.classList.remove('fade'); void app.offsetWidth; app.classList.add('fade');
@@ -4039,7 +4048,7 @@ function viewHome(){
     ['day','checklist','يوم الامتحان','قائمة تحقق'],
     ['guide','file','دليل المتقدّم','الشروط والتسجيل']
   ];
-  app.innerHTML = `
+  app.innerHTML = licBanner() + `
     <div class="card hero">
       <div class="eyebrow">CERTIFIED MANAGEMENT ACCOUNTANT</div>
       <h2>واصل طريقك نحو شهادة CMA</h2>
@@ -4993,6 +5002,175 @@ function viewDay(){
 }
 
 /* =========================================================
+   9.8) التجربة المجانية والتفعيل (أسبوع ثم اشتراك)
+   ========================================================= */
+const LIC_KEY = 'cma_lic', TRIAL_DAYS = 7, VENDOR = '962779221235';
+const PRICE_USD = 99, PRICE_JOD = 70;
+const CLIQ_ALIAS = 'ZAKERLEE', CLIQ_NAME = 'Wael Ahmad', PAYPAL_EMAIL = 'waeldahshan@gmail.com';
+const DEV_AB = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const isoDay = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+const dayDiff = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
+function addMonths(iso, m){ const d = new Date(iso); d.setMonth(d.getMonth() + m); return isoDay(d); }
+function licLoad(){
+  let L; try{ L = JSON.parse(localStorage.getItem(LIC_KEY)); }catch(e){}
+  if(!L || !L.dev){
+    const a = new Uint32Array(8); crypto.getRandomValues(a);
+    L = {dev:[...a].map(n => DEV_AB[n % DEV_AB.length]).join(''), first:isoDay(), last:isoDay(), tn:0};
+    try{ localStorage.setItem(LIC_KEY, JSON.stringify(L)); }catch(e){}
+  }
+  return L;
+}
+let LIC = licLoad();
+function licSave(){ try{ localStorage.setItem(LIC_KEY, JSON.stringify(LIC)); }catch(e){} }
+const devFmt = () => LIC.dev.slice(0,4) + '-' + LIC.dev.slice(4);
+const licReqN = () => (LIC.tn || 0) + 1;
+/* يمنع إرجاع تاريخ الجهاز للخلف لإطالة التجربة */
+function licToday(){ const t = isoDay(); if(t > LIC.last){ LIC.last = t; licSave(); } return LIC.last > t ? LIC.last : t; }
+const _ck = ['d954ab18bb44d68c','2f03fa21d1026517','93bf4c39e821cace','3836da43d17b4704'].map(s => s.split('').reverse().join('')).join('');
+async function shortCode(dev, plan, n){
+  const key = await crypto.subtle.importKey('raw', Uint8Array.from(_ck.match(/../g).map(x => parseInt(x,16))), {name:'HMAC', hash:'SHA-256'}, false, ['sign']);
+  const s = new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode('CMA-S|' + dev + '|' + plan + '|' + n)));
+  const o = s[s.length-1] & 15; const v = ((s[o]&127)<<24 | s[o+1]<<16 | s[o+2]<<8 | s[o+3]) % 1000000;
+  return String(v).padStart(6,'0');
+}
+/* رمز من رقمين مرتبط برمز الجهاز ورقم الطلب، والخطط الثلاث لا تتشابه رموزها: 1 = سنة، 2 = سنتان، L = مدى الحياة */
+async function tinyCodes(dev, n){
+  const out = {};
+  for(const plan of ['1','2','L']){
+    let k = 0, c;
+    do{ const h = await shortCode(dev, 'T' + plan + (k ? '#' + k : ''), n); c = h.slice(-2); k++; } while(Object.values(out).includes(c));
+    out[plan] = c;
+  }
+  return out;
+}
+async function licVerify(code){
+  try{
+    const d = String(code).replace(/[\s\-]/g,'');
+    if(!/^\d{2}$/.test(d)) return null;
+    const tc = await tinyCodes(LIC.dev, licReqN());
+    for(const plan of ['1','2','L']) if(tc[plan] === d){
+      if(plan === 'L') return 'L';
+      const t = licToday(), base = LIC.exp && LIC.exp !== 'L' && LIC.exp > t ? LIC.exp : t;
+      return addMonths(base, 12 * (+plan));
+    }
+    return null;
+  }catch(e){ return null; }
+}
+function licState(){
+  const t = licToday();
+  if(LIC.exp){
+    if(LIC.exp === 'L') return {st:'active', life:true};
+    if(t <= LIC.exp) return {st:'active', exp:LIC.exp, left:dayDiff(t, LIC.exp)};
+    return {st:'expired', was:'sub'};
+  }
+  const left = TRIAL_DAYS - dayDiff(LIC.first, t);
+  return left > 0 ? {st:'trial', left} : {st:'expired', was:'trial'};
+}
+const LIC_FREE = ['activate','settings','guide'];
+function licLocked(page){ return licState().st === 'expired' && !LIC_FREE.includes(page); }
+
+function licBanner(){
+  const s = licState();
+  if(s.st === 'trial') return `<div class="card lic-b"><div class="ib">${ic('award')}</div>
+    <div style="flex:1"><b>النسخة التجريبية المجانية</b><div class="muted">باقي <span class="en">${s.left}</span> ${s.left === 1 ? 'يوم' : 'أيام'} على انتهاء التجربة</div></div>
+    <button class="btn navy sm" onclick="go('activate')">تفعيل</button></div>`;
+  if(s.st === 'active' && !s.life && s.left <= 30) return `<div class="card lic-b"><div class="ib">${ic('calendar')}</div>
+    <div style="flex:1"><b>اشتراكك ينتهي قريبًا</b><div class="muted">باقي <span class="en">${s.left}</span> يومًا</div></div>
+    <button class="btn navy sm" onclick="go('activate')">تجديد</button></div>`;
+  return '';
+}
+function licStatusHtml(){
+  const s = licState();
+  if(s.st === 'trial') return `<span class="pill warn">نسخة تجريبية • باقي <span class="en">${s.left}</span> ${s.left === 1 ? 'يوم' : 'أيام'}</span>`;
+  if(s.st === 'active') return s.life ? `<span class="pill ok">مفعّل مدى الحياة</span>` : `<span class="pill ok">مفعّل حتى <span class="en">${s.exp}</span></span>`;
+  return `<span class="pill bad">غير مفعّل</span>`;
+}
+function paypalUrl(){
+  const p = new URLSearchParams({cmd:'_xclick', business:PAYPAL_EMAIL, item_name:'CMA Arabic - 1 Year (' + devFmt() + ')', amount:PRICE_USD.toFixed(2), currency_code:'USD', no_shipping:'1'});
+  return 'https://www.paypal.com/cgi-bin/webscr?' + p.toString();
+}
+function openExt(url){ const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); }
+function payOpen(kind){
+  LIC.payWait = {kind, t:Date.now(), n:licReqN()}; licSave();
+  openExt(paypalUrl());
+  setTimeout(() => go('activate'), 300);
+}
+function payMsg(kind){
+  const how = {card:'بالبطاقة البنكية', paypal:'عبر PayPal', cliq:'عبر CliQ'}[kind] || '';
+  const amt = kind === 'cliq' ? PRICE_JOD + ' دينار' : PRICE_USD + '$';
+  return `السلام عليكم،\nدفعت ${amt} ${how} لتفعيل تطبيق «CMA بالعربي» لمدة سنة.\nرمز جهازي: ${devFmt()}\nرقم الطلب: ${licReqN()}\n(أرفق صورة إيصال الدفع)`;
+}
+function sendReceipt(kind){ openExt('https://wa.me/' + VENDOR + '?text=' + encodeURIComponent(payMsg(kind))); }
+function askActivation(){
+  const msg = `السلام عليكم،\nأريد تفعيل تطبيق «CMA بالعربي».\nرمز جهازي: ${devFmt()}\nرقم الطلب: ${licReqN()}`;
+  openExt('https://wa.me/' + VENDOR + '?text=' + encodeURIComponent(msg));
+}
+async function copyText(v, okMsg){ try{ await navigator.clipboard.writeText(v); toast(okMsg); }catch(e){ toast(v); } }
+
+function viewActivate(){
+  setTitle('تفعيل التطبيق', false); setNav('activate');
+  const s = licState(), w = LIC.payWait && LIC.payWait.n === licReqN();
+  const expiredBox = s.st === 'expired' ? `<div class="card" style="border-color:var(--bad)"><div style="display:flex;gap:12px;align-items:center">
+      <div class="ib" style="width:44px;height:44px;border-radius:12px;background:var(--bad-soft);color:var(--bad);display:grid;place-items:center">${ic('clock')}</div>
+      <div><b>${s.was === 'trial' ? 'انتهت الفترة التجريبية المجانية' : 'انتهى اشتراكك'}</b><div class="muted">فعّل التطبيق لتتابع الدراسة. تقدّمك وإجاباتك محفوظة كما هي.</div></div></div></div>` : '';
+  app.innerHTML = `
+    ${expiredBox}
+    <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <div><div class="eyebrow">SUBSCRIPTION</div><b style="font-size:16px">حالة التطبيق</b></div>${licStatusHtml()}</div></div>
+
+    <div class="h-sec"><h2>1. ادفع الاشتراك</h2><span class="eyebrow">PAYMENT</span></div>
+    <div class="card">
+      <div class="price"><b class="en">$${PRICE_USD}</b><span>لسنة كاملة • كل المنهج وكل الأدوات</span></div>
+      <button class="btn pay-card" onclick="payOpen('card')">${ic('cards','sm')} الدفع بالبطاقة البنكية</button>
+      <p class="muted" style="text-align:center;margin:4px 0 10px">Visa و Mastercard عبر بوابة PayPal الآمنة، دون الحاجة إلى حساب PayPal</p>
+      <button class="btn pay-pp" onclick="payOpen('paypal')"><b class="en" style="font-style:italic"><span style="color:#003087">Pay</span><span style="color:#0079C1">Pal</span></b></button>
+      <button class="btn pay-cliq" style="margin-top:10px" onclick="document.getElementById('cliqBox').classList.toggle('open')">الدفع من داخل الأردن (CliQ)</button>
+      <div id="cliqBox" class="cliq">
+        <p>المبلغ: <b>${PRICE_JOD} دينارًا</b> لسنة كاملة</p>
+        <p style="margin-top:6px">حوّل إلى الاسم المستعار (Alias):</p>
+        <div class="code-box en">${CLIQ_ALIAS}</div>
+        <p class="muted">باسم المستفيد: <b class="en">${CLIQ_NAME}</b></p>
+        <button class="btn ghost" style="margin-top:8px" onclick="copyText(CLIQ_ALIAS,'تم نسخ الاسم المستعار')">${ic('cards','sm')} نسخ الاسم المستعار</button>
+        <p class="muted" style="margin-top:8px">يمكنك التحويل من أي بنك أو محفظة إلكترونية (أورنج موني، زين كاش...).</p>
+        <button class="btn wa-btn" style="margin-top:10px" onclick="sendReceipt('cliq')">أرسل صورة الحوالة عبر واتساب</button>
+      </div>
+      ${w ? `<div class="note" style="margin-top:12px">${ic('info','sm')}<span>بعد إتمام الدفع، أرسل الإيصال عبر واتساب ليصلك رمز التفعيل.</span></div>
+        <button class="btn wa-btn" style="margin-top:10px" onclick="sendReceipt('${LIC.payWait.kind}')">أرسل إيصال الدفع عبر واتساب</button>` : ''}
+    </div>
+
+    <div class="h-sec"><h2>2. رمز جهازك</h2><span class="eyebrow">DEVICE</span></div>
+    <div class="card">
+      <div class="code-box en">${devFmt()}</div>
+      <p class="muted" style="text-align:center">رقم الطلب: <b class="en">${licReqN()}</b></p>
+      <div class="row" style="margin-top:10px">
+        <button class="btn ghost" onclick="copyText(devFmt(),'تم نسخ رمز الجهاز')">${ic('cards','sm')} نسخ</button>
+        <button class="btn wa-btn" onclick="askActivation()">اطلب التفعيل عبر واتساب</button>
+      </div>
+    </div>
+
+    <div class="h-sec"><h2>3. أدخل رمز التفعيل</h2><span class="eyebrow">ACTIVATE</span></div>
+    <div class="card">
+      <p class="muted">رمز من رقمين يصلك عبر واتساب بعد تأكيد الدفع.</p>
+      <input id="actCode" class="inp code-in" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="00">
+      <button class="btn navy" style="margin-top:10px" onclick="doActivate()">${ic('check','sm')} تفعيل التطبيق</button>
+    </div>`;
+}
+async function doActivate(){
+  const v = (document.getElementById('actCode').value || '').trim();
+  if(!v){ toast('اكتب رمز التفعيل أولًا'); return; }
+  if(LIC.lockUntil && Date.now() < LIC.lockUntil){ toast('محاولات كثيرة، حاول بعد قليل'); return; }
+  const exp = await licVerify(v);
+  if(!exp){
+    LIC.bad = (LIC.bad || 0) + 1;
+    if(LIC.bad >= 3){ LIC.bad = 0; LIC.lockUntil = Date.now() + 30 * 60000; }
+    licSave(); toast('رمز التفعيل غير صحيح لهذا الجهاز'); return;
+  }
+  LIC.tn = licReqN(); LIC.exp = exp; LIC.bad = 0; delete LIC.lockUntil; delete LIC.payWait; licSave();
+  toast(exp === 'L' ? 'تم تفعيل التطبيق مدى الحياة، شكرًا لك' : 'تم التفعيل حتى ' + exp + '، شكرًا لك');
+  go('home');
+}
+
+/* =========================================================
    10) شاشات أخرى
    ========================================================= */
 function viewGuide(){
@@ -5044,6 +5222,7 @@ function viewSettings(){
           <div class="info"><h3>${t}</h3></div><span class="chev">${ic('left')}</span></div>`).join('')}
     </div>
     <div class="card">
+      <div class="set-row" style="cursor:pointer" onclick="go('activate')"><span class="lbl">${ic('award')}تفعيل التطبيق</span>${licStatusHtml()}</div>
       <div class="set-row"><span class="lbl">${ic('moon')}الوضع الليلي</span>
         <button class="switch ${S.dark ? 'on' : ''}" onclick="toggleDark(this)"></button></div>
       <div class="set-row"><span class="lbl">${ic('calendar')}موعد امتحاني</span>
@@ -5059,7 +5238,7 @@ function viewSettings(){
         <a href="https://wa.me/962779221235" target="_blank">واتساب</a>
         <a href="https://instagram.com/dahshansoft" target="_blank">إنستغرام</a>
       </div>
-      <div class="muted en" style="margin-top:12px;font-size:12px">Version 2.0</div>
+      <div class="muted en" style="margin-top:12px;font-size:12px">Version 2.1</div>
     </div>`;
 }
 
